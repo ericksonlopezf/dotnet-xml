@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>EricksonLopez.Xml.Validation.Benchmarks.XmlValidationBenchmarks-20261129-094959</title>
+<title>EricksonLopez.Xml.Validation.Benchmarks.XmlValidationBenchmarks-20261206-095210</title>
 
 <style type="text/css">
 	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -14,7 +14,7 @@
 <body>
 <pre><code>
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
-INTEL XEON PLATINUM 8573C 2.99GHz, 1 CPU, 4 logical and 2 physical cores
+AMD EPYC 9V45 4.28GHz, 1 CPU, 4 logical and 2 physical cores
 .NET SDK 10.0.404
   [Host]    : .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4
   .NET 10.0 : .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4
@@ -23,12 +23,12 @@ INTEL XEON PLATINUM 8573C 2.99GHz, 1 CPU, 4 logical and 2 physical cores
 <pre><code></code></pre>
 
 <table>
-<thead><tr><th>Method             </th><th>Job</th><th>Runtime</th><th>IterationCount</th><th>LaunchCount</th><th>WarmupCount</th><th>Mean  </th><th>Error </th><th>StdDev</th><th>Ratio</th><th>RatioSD</th><th>Gen0</th><th>Gen1</th><th>Allocated</th><th>Alloc Ratio</th>
+<thead><tr><th>Method             </th><th>Job</th><th>Runtime</th><th>IterationCount</th><th>LaunchCount</th><th>WarmupCount</th><th>Mean  </th><th>Error</th><th>StdDev</th><th>Ratio</th><th>RatioSD</th><th>Gen0</th><th>Gen1</th><th>Allocated</th><th>Alloc Ratio</th>
 </tr>
-</thead><tbody><tr><td>ValidateFromString</td><td>.NET 10.0</td><td>.NET 10.0</td><td>Default</td><td>Default</td><td>Default</td><td>8,951.44 ns</td><td>132.245 ns</td><td>117.232 ns</td><td>?</td><td>?</td><td>0.9003</td><td>0.1678</td><td>75680 B</td><td>?</td>
-</tr><tr><td>ValidateFromStream</td><td>.NET 10.0</td><td>.NET 10.0</td><td>Default</td><td>Default</td><td>Default</td><td>11,362.99 ns</td><td>202.332 ns</td><td>189.262 ns</td><td>?</td><td>?</td><td>1.2817</td><td>0.3052</td><td>108528 B</td><td>?</td>
-</tr><tr><td>ValidateFromSpan</td><td>.NET 10.0</td><td>.NET 10.0</td><td>Default</td><td>Default</td><td>Default</td><td>11,645.93 ns</td><td>231.660 ns</td><td>568.265 ns</td><td>?</td><td>?</td><td>1.2817</td><td>0.2136</td><td>108616 B</td><td>?</td>
-</tr><tr><td>CacheLookupContainsSchema</td><td>.NET 10.0</td><td>.NET 10.0</td><td>Default</td><td>Default</td><td>Default</td><td>12.00 ns</td><td>0.024 ns</td><td>0.022 ns</td><td>?</td><td>?</td><td>-</td><td>-</td><td>-</td><td>?</td>
+</thead><tbody><tr><td>ValidateFromString</td><td>.NET 10.0</td><td>.NET 10.0</td><td>Default</td><td>Default</td><td>Default</td><td>3,457.807 ns</td><td>66.6852 ns</td><td>79.3840 ns</td><td>?</td><td>?</td><td>4.5013</td><td>0.8965</td><td>75680 B</td><td>?</td>
+</tr><tr><td>ValidateFromStream</td><td>.NET 10.0</td><td>.NET 10.0</td><td>Default</td><td>Default</td><td>Default</td><td>4,169.920 ns</td><td>80.6899 ns</td><td>99.0945 ns</td><td>?</td><td>?</td><td>6.4697</td><td>1.6098</td><td>108528 B</td><td>?</td>
+</tr><tr><td>ValidateFromSpan</td><td>.NET 10.0</td><td>.NET 10.0</td><td>Default</td><td>Default</td><td>Default</td><td>3,913.115 ns</td><td>35.5224 ns</td><td>31.4896 ns</td><td>?</td><td>?</td><td>6.4697</td><td>1.6098</td><td>108616 B</td><td>?</td>
+</tr><tr><td>CacheLookupContainsSchema</td><td>.NET 10.0</td><td>.NET 10.0</td><td>Default</td><td>Default</td><td>Default</td><td>6.475 ns</td><td>0.0783 ns</td><td>0.0654 ns</td><td>?</td><td>?</td><td>-</td><td>-</td><td>-</td><td>?</td>
 </tr><tr><td>ValidateFromString</td><td>.NET 8.0</td><td>.NET 8.0</td><td>Default</td><td>Default</td><td>Default</td><td>NA</td><td>NA</td><td>NA</td><td>?</td><td>?</td><td>NA</td><td>NA</td><td>NA</td><td>?</td>
 </tr><tr><td>ValidateFromStream</td><td>.NET 8.0</td><td>.NET 8.0</td><td>Default</td><td>Default</td><td>Default</td><td>NA</td><td>NA</td><td>NA</td><td>?</td><td>?</td><td>NA</td><td>NA</td><td>NA</td><td>?</td>
 </tr><tr><td>ValidateFromSpan</td><td>.NET 8.0</td><td>.NET 8.0</td><td>Default</td><td>Default</td><td>Default</td><td>NA</td><td>NA</td><td>NA</td><td>?</td><td>?</td><td>NA</td><td>NA</td><td>NA</td><td>?</td>
@@ -37,10 +37,10 @@ INTEL XEON PLATINUM 8573C 2.99GHz, 1 CPU, 4 logical and 2 physical cores
 </tr><tr><td>ValidateFromStream</td><td>.NET 9.0</td><td>.NET 9.0</td><td>Default</td><td>Default</td><td>Default</td><td>NA</td><td>NA</td><td>NA</td><td>?</td><td>?</td><td>NA</td><td>NA</td><td>NA</td><td>?</td>
 </tr><tr><td>ValidateFromSpan</td><td>.NET 9.0</td><td>.NET 9.0</td><td>Default</td><td>Default</td><td>Default</td><td>NA</td><td>NA</td><td>NA</td><td>?</td><td>?</td><td>NA</td><td>NA</td><td>NA</td><td>?</td>
 </tr><tr><td>CacheLookupContainsSchema</td><td>.NET 9.0</td><td>.NET 9.0</td><td>Default</td><td>Default</td><td>Default</td><td>NA</td><td>NA</td><td>NA</td><td>?</td><td>?</td><td>NA</td><td>NA</td><td>NA</td><td>?</td>
-</tr><tr><td>ValidateFromString</td><td>ShortRun</td><td>.NET 10.0</td><td>3</td><td>1</td><td>3</td><td>8,869.49 ns</td><td>1,948.606 ns</td><td>106.810 ns</td><td>?</td><td>?</td><td>0.9003</td><td>0.1678</td><td>75680 B</td><td>?</td>
-</tr><tr><td>ValidateFromStream</td><td>ShortRun</td><td>.NET 10.0</td><td>3</td><td>1</td><td>3</td><td>11,595.60 ns</td><td>1,810.475 ns</td><td>99.238 ns</td><td>?</td><td>?</td><td>1.2817</td><td>0.3052</td><td>108528 B</td><td>?</td>
-</tr><tr><td>ValidateFromSpan</td><td>ShortRun</td><td>.NET 10.0</td><td>3</td><td>1</td><td>3</td><td>11,407.26 ns</td><td>2,454.015 ns</td><td>134.513 ns</td><td>?</td><td>?</td><td>1.2817</td><td>0.2136</td><td>108616 B</td><td>?</td>
-</tr><tr><td>CacheLookupContainsSchema</td><td>ShortRun</td><td>.NET 10.0</td><td>3</td><td>1</td><td>3</td><td>12.46 ns</td><td>0.568 ns</td><td>0.031 ns</td><td>?</td><td>?</td><td>-</td><td>-</td><td>-</td><td>?</td>
+</tr><tr><td>ValidateFromString</td><td>ShortRun</td><td>.NET 10.0</td><td>3</td><td>1</td><td>3</td><td>3,326.847 ns</td><td>325.9412 ns</td><td>17.8659 ns</td><td>?</td><td>?</td><td>4.5013</td><td>0.8965</td><td>75680 B</td><td>?</td>
+</tr><tr><td>ValidateFromStream</td><td>ShortRun</td><td>.NET 10.0</td><td>3</td><td>1</td><td>3</td><td>3,937.366 ns</td><td>60.4581 ns</td><td>3.3139 ns</td><td>?</td><td>?</td><td>6.4697</td><td>1.6098</td><td>108528 B</td><td>?</td>
+</tr><tr><td>ValidateFromSpan</td><td>ShortRun</td><td>.NET 10.0</td><td>3</td><td>1</td><td>3</td><td>3,851.823 ns</td><td>448.8473 ns</td><td>24.6028 ns</td><td>?</td><td>?</td><td>6.4697</td><td>1.6098</td><td>108616 B</td><td>?</td>
+</tr><tr><td>CacheLookupContainsSchema</td><td>ShortRun</td><td>.NET 10.0</td><td>3</td><td>1</td><td>3</td><td>6.412 ns</td><td>1.4717 ns</td><td>0.0807 ns</td><td>?</td><td>?</td><td>-</td><td>-</td><td>-</td><td>?</td>
 </tr></tbody></table>
 </body>
 </html>

@@ -1,0 +1,1193 @@
+// Validating benchmarks:
+//    * Job(ShortRun) doesn't have a Runtime characteristic. It's recommended to specify runtime by using WithRuntime explicitly.
+
+// ***** BenchmarkRunner: Start   *****
+// ***** Found 16 benchmark(s) in total *****
+// ***** Building 3 exe(s) in Parallel: Start   *****
+// ***** Done, took 00:00:07 (7.86 sec)   *****
+// ***** Failed to build in Parallel, switching to sequential build   *****
+// ***** Done, took 00:00:01 (1.78 sec)   *****
+// Found 16 benchmarks:
+//   XmlValidationBenchmarks.ValidateFromString: .NET 10.0(Runtime=.NET 10.0, Toolchain=net10.0)
+//   XmlValidationBenchmarks.ValidateFromStream: .NET 10.0(Runtime=.NET 10.0, Toolchain=net10.0)
+//   XmlValidationBenchmarks.ValidateFromSpan: .NET 10.0(Runtime=.NET 10.0, Toolchain=net10.0)
+//   XmlValidationBenchmarks.CacheLookupContainsSchema: .NET 10.0(Runtime=.NET 10.0, Toolchain=net10.0)
+//   XmlValidationBenchmarks.ValidateFromString: .NET 8.0(Runtime=.NET 8.0, Toolchain=net8.0)
+//   XmlValidationBenchmarks.ValidateFromStream: .NET 8.0(Runtime=.NET 8.0, Toolchain=net8.0)
+//   XmlValidationBenchmarks.ValidateFromSpan: .NET 8.0(Runtime=.NET 8.0, Toolchain=net8.0)
+//   XmlValidationBenchmarks.CacheLookupContainsSchema: .NET 8.0(Runtime=.NET 8.0, Toolchain=net8.0)
+//   XmlValidationBenchmarks.ValidateFromString: .NET 9.0(Runtime=.NET 9.0, Toolchain=net9.0)
+//   XmlValidationBenchmarks.ValidateFromStream: .NET 9.0(Runtime=.NET 9.0, Toolchain=net9.0)
+//   XmlValidationBenchmarks.ValidateFromSpan: .NET 9.0(Runtime=.NET 9.0, Toolchain=net9.0)
+//   XmlValidationBenchmarks.CacheLookupContainsSchema: .NET 9.0(Runtime=.NET 9.0, Toolchain=net9.0)
+//   XmlValidationBenchmarks.ValidateFromString: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3)
+//   XmlValidationBenchmarks.ValidateFromStream: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3)
+//   XmlValidationBenchmarks.ValidateFromSpan: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3)
+//   XmlValidationBenchmarks.CacheLookupContainsSchema: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3)
+
+// **************************
+// Benchmark: XmlValidationBenchmarks.ValidateFromString: .NET 10.0(Runtime=.NET 10.0, Toolchain=net10.0)
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet "EricksonLopez.Xml.Validation.Benchmarks-.NET 10.0-1.dll" --anonymousPipes 140 141 --benchmarkName EricksonLopez.Xml.Validation.Benchmarks.XmlValidationBenchmarks.ValidateFromString --job ".NET 10.0" --benchmarkId 0 in /home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 10.0-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: .NET 10.0
+
+OverheadJitting  1: 1 op, 201655.00 ns, 201.6550 us/op
+WorkloadJitting  1: 1 op, 3603707.00 ns, 3.6037 ms/op
+
+OverheadJitting  2: 16 op, 223227.00 ns, 13.9517 us/op
+WorkloadJitting  2: 16 op, 858618.00 ns, 53.6636 us/op
+
+WorkloadPilot    1: 16 op, 620347.00 ns, 38.7717 us/op
+WorkloadPilot    2: 32 op, 787610.00 ns, 24.6128 us/op
+WorkloadPilot    3: 64 op, 1801092.00 ns, 28.1421 us/op
+WorkloadPilot    4: 128 op, 3633122.00 ns, 28.3838 us/op
+WorkloadPilot    5: 256 op, 6226683.00 ns, 24.3230 us/op
+WorkloadPilot    6: 512 op, 3885314.00 ns, 7.5885 us/op
+WorkloadPilot    7: 1024 op, 6946311.00 ns, 6.7835 us/op
+WorkloadPilot    8: 2048 op, 13650565.00 ns, 6.6653 us/op
+WorkloadPilot    9: 4096 op, 26894897.00 ns, 6.5661 us/op
+WorkloadPilot   10: 8192 op, 64583130.00 ns, 7.8837 us/op
+WorkloadPilot   11: 16384 op, 156298826.00 ns, 9.5397 us/op
+WorkloadPilot   12: 32768 op, 280270765.00 ns, 8.5532 us/op
+WorkloadPilot   13: 65536 op, 287530629.00 ns, 4.3874 us/op
+WorkloadPilot   14: 131072 op, 445194860.00 ns, 3.3966 us/op
+WorkloadPilot   15: 262144 op, 889825112.00 ns, 3.3944 us/op
+
+OverheadWarmup   1: 262144 op, 395738.00 ns, 1.5096 ns/op
+OverheadWarmup   2: 262144 op, 395417.00 ns, 1.5084 ns/op
+OverheadWarmup   3: 262144 op, 394817.00 ns, 1.5061 ns/op
+OverheadWarmup   4: 262144 op, 395928.00 ns, 1.5103 ns/op
+OverheadWarmup   5: 262144 op, 398803.00 ns, 1.5213 ns/op
+OverheadWarmup   6: 262144 op, 426785.00 ns, 1.6281 ns/op
+OverheadWarmup   7: 262144 op, 411512.00 ns, 1.5698 ns/op
+OverheadWarmup   8: 262144 op, 397060.00 ns, 1.5147 ns/op
+OverheadWarmup   9: 262144 op, 395679.00 ns, 1.5094 ns/op
+OverheadWarmup  10: 262144 op, 396289.00 ns, 1.5117 ns/op
+
+OverheadActual   1: 262144 op, 399795.00 ns, 1.5251 ns/op
+OverheadActual   2: 262144 op, 418192.00 ns, 1.5953 ns/op
+OverheadActual   3: 262144 op, 402669.00 ns, 1.5361 ns/op
+OverheadActual   4: 262144 op, 415057.00 ns, 1.5833 ns/op
+OverheadActual   5: 262144 op, 395879.00 ns, 1.5102 ns/op
+OverheadActual   6: 262144 op, 410711.00 ns, 1.5667 ns/op
+OverheadActual   7: 262144 op, 410481.00 ns, 1.5659 ns/op
+OverheadActual   8: 262144 op, 394015.00 ns, 1.5030 ns/op
+OverheadActual   9: 262144 op, 393455.00 ns, 1.5009 ns/op
+OverheadActual  10: 262144 op, 394026.00 ns, 1.5031 ns/op
+OverheadActual  11: 262144 op, 407707.00 ns, 1.5553 ns/op
+OverheadActual  12: 262144 op, 407957.00 ns, 1.5562 ns/op
+OverheadActual  13: 262144 op, 393425.00 ns, 1.5008 ns/op
+OverheadActual  14: 262144 op, 708712.00 ns, 2.7035 ns/op
+OverheadActual  15: 262144 op, 394026.00 ns, 1.5031 ns/op
+
+WorkloadWarmup   1: 262144 op, 899124974.00 ns, 3.4299 us/op
+WorkloadWarmup   2: 262144 op, 903877740.00 ns, 3.4480 us/op
+WorkloadWarmup   3: 262144 op, 873066184.00 ns, 3.3305 us/op
+WorkloadWarmup   4: 262144 op, 885000468.00 ns, 3.3760 us/op
+WorkloadWarmup   5: 262144 op, 884980558.00 ns, 3.3759 us/op
+WorkloadWarmup   6: 262144 op, 891941092.00 ns, 3.4025 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 262144 op, 937513036.00 ns, 3.5763 us/op
+WorkloadActual   2: 262144 op, 885629844.00 ns, 3.3784 us/op
+WorkloadActual   3: 262144 op, 873362083.00 ns, 3.3316 us/op
+WorkloadActual   4: 262144 op, 902752153.00 ns, 3.4437 us/op
+WorkloadActual   5: 262144 op, 891730037.00 ns, 3.4017 us/op
+WorkloadActual   6: 262144 op, 923326162.00 ns, 3.5222 us/op
+WorkloadActual   7: 262144 op, 892710129.00 ns, 3.4054 us/op
+WorkloadActual   8: 262144 op, 900979342.00 ns, 3.4370 us/op
+WorkloadActual   9: 262144 op, 983878839.00 ns, 3.7532 us/op
+WorkloadActual  10: 262144 op, 915192232.00 ns, 3.4912 us/op
+WorkloadActual  11: 262144 op, 901887982.00 ns, 3.4404 us/op
+WorkloadActual  12: 262144 op, 954247100.00 ns, 3.6402 us/op
+WorkloadActual  13: 262144 op, 921895980.00 ns, 3.5168 us/op
+WorkloadActual  14: 262144 op, 923085939.00 ns, 3.5213 us/op
+WorkloadActual  15: 262144 op, 909973527.00 ns, 3.4713 us/op
+WorkloadActual  16: 262144 op, 929918912.00 ns, 3.5474 us/op
+WorkloadActual  17: 262144 op, 887688707.00 ns, 3.3863 us/op
+WorkloadActual  18: 262144 op, 886612241.00 ns, 3.3822 us/op
+WorkloadActual  19: 262144 op, 897789778.00 ns, 3.4248 us/op
+WorkloadActual  20: 262144 op, 877799379.00 ns, 3.3485 us/op
+WorkloadActual  21: 262144 op, 924710213.00 ns, 3.5275 us/op
+WorkloadActual  22: 262144 op, 904959292.00 ns, 3.4521 us/op
+
+// AfterActualRun
+WorkloadResult   1: 262144 op, 937110367.00 ns, 3.5748 us/op
+WorkloadResult   2: 262144 op, 885227175.00 ns, 3.3769 us/op
+WorkloadResult   3: 262144 op, 872959414.00 ns, 3.3301 us/op
+WorkloadResult   4: 262144 op, 902349484.00 ns, 3.4422 us/op
+WorkloadResult   5: 262144 op, 891327368.00 ns, 3.4001 us/op
+WorkloadResult   6: 262144 op, 922923493.00 ns, 3.5207 us/op
+WorkloadResult   7: 262144 op, 892307460.00 ns, 3.4039 us/op
+WorkloadResult   8: 262144 op, 900576673.00 ns, 3.4354 us/op
+WorkloadResult   9: 262144 op, 914789563.00 ns, 3.4896 us/op
+WorkloadResult  10: 262144 op, 901485313.00 ns, 3.4389 us/op
+WorkloadResult  11: 262144 op, 953844431.00 ns, 3.6386 us/op
+WorkloadResult  12: 262144 op, 921493311.00 ns, 3.5152 us/op
+WorkloadResult  13: 262144 op, 922683270.00 ns, 3.5198 us/op
+WorkloadResult  14: 262144 op, 909570858.00 ns, 3.4697 us/op
+WorkloadResult  15: 262144 op, 929516243.00 ns, 3.5458 us/op
+WorkloadResult  16: 262144 op, 887286038.00 ns, 3.3847 us/op
+WorkloadResult  17: 262144 op, 886209572.00 ns, 3.3806 us/op
+WorkloadResult  18: 262144 op, 897387109.00 ns, 3.4233 us/op
+WorkloadResult  19: 262144 op, 877396710.00 ns, 3.3470 us/op
+WorkloadResult  20: 262144 op, 924307544.00 ns, 3.5260 us/op
+WorkloadResult  21: 262144 op, 904556623.00 ns, 3.4506 us/op
+// GC:  1180 235 0 19838963440 262144
+// Threading:  0 0 262144
+
+// AfterAll
+// Benchmark Process 3383 has exited with code 0.
+
+Mean = 3.458 μs, StdErr = 0.017 μs (0.50%), N = 21, StdDev = 0.079 μs
+Min = 3.330 μs, Q1 = 3.400 μs, Median = 3.442 μs, Q3 = 3.520 μs, Max = 3.639 μs
+IQR = 0.120 μs, LowerFence = 3.221 μs, UpperFence = 3.699 μs
+ConfidenceInterval = [3.391 μs; 3.524 μs] (CI 99.9%), Margin = 0.067 μs (1.93% of Mean)
+Skewness = 0.38, Kurtosis = 2.31, MValue = 2
+
+// ** Remained 15 (93.8 %) benchmark(s) to run. Estimated finish 2026-12-06 9:59 (0h 7m from now) **
+// **************************
+// Benchmark: XmlValidationBenchmarks.ValidateFromStream: .NET 10.0(Runtime=.NET 10.0, Toolchain=net10.0)
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet "EricksonLopez.Xml.Validation.Benchmarks-.NET 10.0-1.dll" --anonymousPipes 140 141 --benchmarkName EricksonLopez.Xml.Validation.Benchmarks.XmlValidationBenchmarks.ValidateFromStream --job ".NET 10.0" --benchmarkId 1 in /home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 10.0-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: .NET 10.0
+
+OverheadJitting  1: 1 op, 180343.00 ns, 180.3430 us/op
+WorkloadJitting  1: 1 op, 3806777.00 ns, 3.8068 ms/op
+
+OverheadJitting  2: 16 op, 173493.00 ns, 10.8433 us/op
+WorkloadJitting  2: 16 op, 1179163.00 ns, 73.6977 us/op
+
+WorkloadPilot    1: 16 op, 787761.00 ns, 49.2351 us/op
+WorkloadPilot    2: 32 op, 981925.00 ns, 30.6852 us/op
+WorkloadPilot    3: 64 op, 2403254.00 ns, 37.5508 us/op
+WorkloadPilot    4: 128 op, 4660949.00 ns, 36.4137 us/op
+WorkloadPilot    5: 256 op, 3548978.00 ns, 13.8632 us/op
+WorkloadPilot    6: 512 op, 4092369.00 ns, 7.9929 us/op
+WorkloadPilot    7: 1024 op, 10324394.00 ns, 10.0824 us/op
+WorkloadPilot    8: 2048 op, 17501920.00 ns, 8.5459 us/op
+WorkloadPilot    9: 4096 op, 30307527.00 ns, 7.3993 us/op
+WorkloadPilot   10: 8192 op, 75349942.00 ns, 9.1980 us/op
+WorkloadPilot   11: 16384 op, 176239041.00 ns, 10.7568 us/op
+WorkloadPilot   12: 32768 op, 387722884.00 ns, 11.8324 us/op
+WorkloadPilot   13: 65536 op, 329981378.00 ns, 5.0351 us/op
+WorkloadPilot   14: 131072 op, 541687467.00 ns, 4.1327 us/op
+
+OverheadWarmup   1: 131072 op, 190128.00 ns, 1.4506 ns/op
+OverheadWarmup   2: 131072 op, 195206.00 ns, 1.4893 ns/op
+OverheadWarmup   3: 131072 op, 195486.00 ns, 1.4914 ns/op
+OverheadWarmup   4: 131072 op, 211240.00 ns, 1.6116 ns/op
+OverheadWarmup   5: 131072 op, 193813.00 ns, 1.4787 ns/op
+OverheadWarmup   6: 131072 op, 195766.00 ns, 1.4936 ns/op
+OverheadWarmup   7: 131072 op, 194034.00 ns, 1.4804 ns/op
+
+OverheadActual   1: 131072 op, 196628.00 ns, 1.5002 ns/op
+OverheadActual   2: 131072 op, 214504.00 ns, 1.6365 ns/op
+OverheadActual   3: 131072 op, 195796.00 ns, 1.4938 ns/op
+OverheadActual   4: 131072 op, 195405.00 ns, 1.4908 ns/op
+OverheadActual   5: 131072 op, 195245.00 ns, 1.4896 ns/op
+OverheadActual   6: 131072 op, 194604.00 ns, 1.4847 ns/op
+OverheadActual   7: 131072 op, 210789.00 ns, 1.6082 ns/op
+OverheadActual   8: 131072 op, 245201.00 ns, 1.8707 ns/op
+OverheadActual   9: 131072 op, 294726.00 ns, 2.2486 ns/op
+OverheadActual  10: 131072 op, 194594.00 ns, 1.4846 ns/op
+OverheadActual  11: 131072 op, 195536.00 ns, 1.4918 ns/op
+OverheadActual  12: 131072 op, 194113.00 ns, 1.4810 ns/op
+OverheadActual  13: 131072 op, 196126.00 ns, 1.4963 ns/op
+OverheadActual  14: 131072 op, 194033.00 ns, 1.4804 ns/op
+OverheadActual  15: 131072 op, 193944.00 ns, 1.4797 ns/op
+
+WorkloadWarmup   1: 131072 op, 552001345.00 ns, 4.2114 us/op
+WorkloadWarmup   2: 131072 op, 555390141.00 ns, 4.2373 us/op
+WorkloadWarmup   3: 131072 op, 539090560.00 ns, 4.1129 us/op
+WorkloadWarmup   4: 131072 op, 523129681.00 ns, 3.9912 us/op
+WorkloadWarmup   5: 131072 op, 522509463.00 ns, 3.9864 us/op
+WorkloadWarmup   6: 131072 op, 549319381.00 ns, 4.1910 us/op
+WorkloadWarmup   7: 131072 op, 566679731.00 ns, 4.3234 us/op
+WorkloadWarmup   8: 131072 op, 585530341.00 ns, 4.4672 us/op
+WorkloadWarmup   9: 131072 op, 570009003.00 ns, 4.3488 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 131072 op, 572081908.00 ns, 4.3646 us/op
+WorkloadActual   2: 131072 op, 574604222.00 ns, 4.3839 us/op
+WorkloadActual   3: 131072 op, 551733994.00 ns, 4.2094 us/op
+WorkloadActual   4: 131072 op, 535553311.00 ns, 4.0859 us/op
+WorkloadActual   5: 131072 op, 542624812.00 ns, 4.1399 us/op
+WorkloadActual   6: 131072 op, 558418250.00 ns, 4.2604 us/op
+WorkloadActual   7: 131072 op, 558614207.00 ns, 4.2619 us/op
+WorkloadActual   8: 131072 op, 545889999.00 ns, 4.1648 us/op
+WorkloadActual   9: 131072 op, 537369166.00 ns, 4.0998 us/op
+WorkloadActual  10: 131072 op, 529204563.00 ns, 4.0375 us/op
+WorkloadActual  11: 131072 op, 555486807.00 ns, 4.2380 us/op
+WorkloadActual  12: 131072 op, 554644331.00 ns, 4.2316 us/op
+WorkloadActual  13: 131072 op, 558357454.00 ns, 4.2599 us/op
+WorkloadActual  14: 131072 op, 596154936.00 ns, 4.5483 us/op
+WorkloadActual  15: 131072 op, 525779013.00 ns, 4.0114 us/op
+WorkloadActual  16: 131072 op, 534742734.00 ns, 4.0798 us/op
+WorkloadActual  17: 131072 op, 541064621.00 ns, 4.1280 us/op
+WorkloadActual  18: 131072 op, 533413104.00 ns, 4.0696 us/op
+WorkloadActual  19: 131072 op, 541875317.00 ns, 4.1342 us/op
+WorkloadActual  20: 131072 op, 549697402.00 ns, 4.1939 us/op
+WorkloadActual  21: 131072 op, 538462268.00 ns, 4.1081 us/op
+WorkloadActual  22: 131072 op, 551768394.00 ns, 4.2097 us/op
+WorkloadActual  23: 131072 op, 537231728.00 ns, 4.0988 us/op
+
+// AfterActualRun
+WorkloadResult   1: 131072 op, 571886372.00 ns, 4.3631 us/op
+WorkloadResult   2: 131072 op, 574408686.00 ns, 4.3824 us/op
+WorkloadResult   3: 131072 op, 551538458.00 ns, 4.2079 us/op
+WorkloadResult   4: 131072 op, 535357775.00 ns, 4.0845 us/op
+WorkloadResult   5: 131072 op, 542429276.00 ns, 4.1384 us/op
+WorkloadResult   6: 131072 op, 558222714.00 ns, 4.2589 us/op
+WorkloadResult   7: 131072 op, 558418671.00 ns, 4.2604 us/op
+WorkloadResult   8: 131072 op, 545694463.00 ns, 4.1633 us/op
+WorkloadResult   9: 131072 op, 537173630.00 ns, 4.0983 us/op
+WorkloadResult  10: 131072 op, 529009027.00 ns, 4.0360 us/op
+WorkloadResult  11: 131072 op, 555291271.00 ns, 4.2365 us/op
+WorkloadResult  12: 131072 op, 554448795.00 ns, 4.2301 us/op
+WorkloadResult  13: 131072 op, 558161918.00 ns, 4.2584 us/op
+WorkloadResult  14: 131072 op, 525583477.00 ns, 4.0099 us/op
+WorkloadResult  15: 131072 op, 534547198.00 ns, 4.0783 us/op
+WorkloadResult  16: 131072 op, 540869085.00 ns, 4.1265 us/op
+WorkloadResult  17: 131072 op, 533217568.00 ns, 4.0681 us/op
+WorkloadResult  18: 131072 op, 541679781.00 ns, 4.1327 us/op
+WorkloadResult  19: 131072 op, 549501866.00 ns, 4.1924 us/op
+WorkloadResult  20: 131072 op, 538266732.00 ns, 4.1066 us/op
+WorkloadResult  21: 131072 op, 551572858.00 ns, 4.2082 us/op
+WorkloadResult  22: 131072 op, 537036192.00 ns, 4.0973 us/op
+// GC:  848 211 0 14224982016 131072
+// Threading:  0 0 131072
+
+// AfterAll
+// Benchmark Process 3410 has exited with code 0.
+
+Mean = 4.170 μs, StdErr = 0.021 μs (0.51%), N = 22, StdDev = 0.099 μs
+Min = 4.010 μs, Q1 = 4.098 μs, Median = 4.151 μs, Q3 = 4.235 μs, Max = 4.382 μs
+IQR = 0.137 μs, LowerFence = 3.891 μs, UpperFence = 4.441 μs
+ConfidenceInterval = [4.089 μs; 4.251 μs] (CI 99.9%), Margin = 0.081 μs (1.94% of Mean)
+Skewness = 0.44, Kurtosis = 2.33, MValue = 2
+
+// ** Remained 14 (87.5 %) benchmark(s) to run. Estimated finish 2026-12-06 9:58 (0h 5m from now) **
+// **************************
+// Benchmark: XmlValidationBenchmarks.ValidateFromSpan: .NET 10.0(Runtime=.NET 10.0, Toolchain=net10.0)
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet "EricksonLopez.Xml.Validation.Benchmarks-.NET 10.0-1.dll" --anonymousPipes 140 141 --benchmarkName EricksonLopez.Xml.Validation.Benchmarks.XmlValidationBenchmarks.ValidateFromSpan --job ".NET 10.0" --benchmarkId 2 in /home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 10.0-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: .NET 10.0
+
+OverheadJitting  1: 1 op, 180653.00 ns, 180.6530 us/op
+WorkloadJitting  1: 1 op, 4195393.00 ns, 4.1954 ms/op
+
+OverheadJitting  2: 16 op, 175295.00 ns, 10.9559 us/op
+WorkloadJitting  2: 16 op, 1140774.00 ns, 71.2984 us/op
+
+WorkloadPilot    1: 16 op, 761482.00 ns, 47.5926 us/op
+WorkloadPilot    2: 32 op, 941633.00 ns, 29.4260 us/op
+WorkloadPilot    3: 64 op, 2534712.00 ns, 39.6049 us/op
+WorkloadPilot    4: 128 op, 4890323.00 ns, 38.2056 us/op
+WorkloadPilot    5: 256 op, 4031715.00 ns, 15.7489 us/op
+WorkloadPilot    6: 512 op, 4791594.00 ns, 9.3586 us/op
+WorkloadPilot    7: 1024 op, 8220067.00 ns, 8.0274 us/op
+WorkloadPilot    8: 2048 op, 16313964.00 ns, 7.9658 us/op
+WorkloadPilot    9: 4096 op, 31442995.00 ns, 7.6765 us/op
+WorkloadPilot   10: 8192 op, 61664744.00 ns, 7.5274 us/op
+WorkloadPilot   11: 16384 op, 149804042.00 ns, 9.1433 us/op
+WorkloadPilot   12: 32768 op, 416273169.00 ns, 12.7036 us/op
+WorkloadPilot   13: 65536 op, 377387633.00 ns, 5.7585 us/op
+WorkloadPilot   14: 131072 op, 578354163.00 ns, 4.4125 us/op
+
+OverheadWarmup   1: 131072 op, 200003.00 ns, 1.5259 ns/op
+OverheadWarmup   2: 131072 op, 206512.00 ns, 1.5756 ns/op
+OverheadWarmup   3: 131072 op, 206091.00 ns, 1.5723 ns/op
+OverheadWarmup   4: 131072 op, 206392.00 ns, 1.5746 ns/op
+OverheadWarmup   5: 131072 op, 206252.00 ns, 1.5736 ns/op
+
+OverheadActual   1: 131072 op, 208916.00 ns, 1.5939 ns/op
+OverheadActual   2: 131072 op, 207583.00 ns, 1.5837 ns/op
+OverheadActual   3: 131072 op, 209076.00 ns, 1.5951 ns/op
+OverheadActual   4: 131072 op, 205841.00 ns, 1.5704 ns/op
+OverheadActual   5: 131072 op, 206472.00 ns, 1.5753 ns/op
+OverheadActual   6: 131072 op, 205891.00 ns, 1.5708 ns/op
+OverheadActual   7: 131072 op, 204529.00 ns, 1.5604 ns/op
+OverheadActual   8: 131072 op, 206472.00 ns, 1.5753 ns/op
+OverheadActual   9: 131072 op, 206713.00 ns, 1.5771 ns/op
+OverheadActual  10: 131072 op, 221604.00 ns, 1.6907 ns/op
+OverheadActual  11: 131072 op, 205390.00 ns, 1.5670 ns/op
+OverheadActual  12: 131072 op, 205832.00 ns, 1.5704 ns/op
+OverheadActual  13: 131072 op, 271530.00 ns, 2.0716 ns/op
+OverheadActual  14: 131072 op, 252302.00 ns, 1.9249 ns/op
+OverheadActual  15: 131072 op, 198259.00 ns, 1.5126 ns/op
+
+WorkloadWarmup   1: 131072 op, 535154019.00 ns, 4.0829 us/op
+WorkloadWarmup   2: 131072 op, 531420525.00 ns, 4.0544 us/op
+WorkloadWarmup   3: 131072 op, 522088791.00 ns, 3.9832 us/op
+WorkloadWarmup   4: 131072 op, 522623930.00 ns, 3.9873 us/op
+WorkloadWarmup   5: 131072 op, 523582478.00 ns, 3.9946 us/op
+WorkloadWarmup   6: 131072 op, 538383860.00 ns, 4.1075 us/op
+WorkloadWarmup   7: 131072 op, 526460239.00 ns, 4.0166 us/op
+WorkloadWarmup   8: 131072 op, 523727408.00 ns, 3.9957 us/op
+WorkloadWarmup   9: 131072 op, 528435754.00 ns, 4.0316 us/op
+WorkloadWarmup  10: 131072 op, 538909214.00 ns, 4.1116 us/op
+WorkloadWarmup  11: 131072 op, 530514076.00 ns, 4.0475 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 131072 op, 515740185.00 ns, 3.9348 us/op
+WorkloadActual   2: 131072 op, 515761922.00 ns, 3.9350 us/op
+WorkloadActual   3: 131072 op, 513480189.00 ns, 3.9175 us/op
+WorkloadActual   4: 131072 op, 509110716.00 ns, 3.8842 us/op
+WorkloadActual   5: 131072 op, 521980285.00 ns, 3.9824 us/op
+WorkloadActual   6: 131072 op, 534612766.00 ns, 4.0788 us/op
+WorkloadActual   7: 131072 op, 508899797.00 ns, 3.8826 us/op
+WorkloadActual   8: 131072 op, 511691987.00 ns, 3.9039 us/op
+WorkloadActual   9: 131072 op, 510723062.00 ns, 3.8965 us/op
+WorkloadActual  10: 131072 op, 513836628.00 ns, 3.9203 us/op
+WorkloadActual  11: 131072 op, 516476127.00 ns, 3.9404 us/op
+WorkloadActual  12: 131072 op, 514176391.00 ns, 3.9229 us/op
+WorkloadActual  13: 131072 op, 508308744.00 ns, 3.8781 us/op
+WorkloadActual  14: 131072 op, 516496498.00 ns, 3.9406 us/op
+WorkloadActual  15: 131072 op, 506805421.00 ns, 3.8666 us/op
+
+// AfterActualRun
+WorkloadResult   1: 131072 op, 515533713.00 ns, 3.9332 us/op
+WorkloadResult   2: 131072 op, 515555450.00 ns, 3.9334 us/op
+WorkloadResult   3: 131072 op, 513273717.00 ns, 3.9160 us/op
+WorkloadResult   4: 131072 op, 508904244.00 ns, 3.8826 us/op
+WorkloadResult   5: 131072 op, 521773813.00 ns, 3.9808 us/op
+WorkloadResult   6: 131072 op, 508693325.00 ns, 3.8810 us/op
+WorkloadResult   7: 131072 op, 511485515.00 ns, 3.9023 us/op
+WorkloadResult   8: 131072 op, 510516590.00 ns, 3.8949 us/op
+WorkloadResult   9: 131072 op, 513630156.00 ns, 3.9187 us/op
+WorkloadResult  10: 131072 op, 516269655.00 ns, 3.9388 us/op
+WorkloadResult  11: 131072 op, 513969919.00 ns, 3.9213 us/op
+WorkloadResult  12: 131072 op, 508102272.00 ns, 3.8765 us/op
+WorkloadResult  13: 131072 op, 516290026.00 ns, 3.9390 us/op
+WorkloadResult  14: 131072 op, 506598949.00 ns, 3.8650 us/op
+// GC:  848 211 0 14236516352 131072
+// Threading:  0 0 131072
+
+// AfterAll
+// Benchmark Process 3429 has exited with code 0.
+
+Mean = 3.913 μs, StdErr = 0.008 μs (0.22%), N = 14, StdDev = 0.031 μs
+Min = 3.865 μs, Q1 = 3.886 μs, Median = 3.917 μs, Q3 = 3.933 μs, Max = 3.981 μs
+IQR = 0.048 μs, LowerFence = 3.814 μs, UpperFence = 4.005 μs
+ConfidenceInterval = [3.878 μs; 3.949 μs] (CI 99.9%), Margin = 0.036 μs (0.91% of Mean)
+Skewness = 0.3, Kurtosis = 2.28, MValue = 2
+
+// ** Remained 13 (81.2 %) benchmark(s) to run. Estimated finish 2026-12-06 9:57 (0h 4m from now) **
+// **************************
+// Benchmark: XmlValidationBenchmarks.CacheLookupContainsSchema: .NET 10.0(Runtime=.NET 10.0, Toolchain=net10.0)
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet "EricksonLopez.Xml.Validation.Benchmarks-.NET 10.0-1.dll" --anonymousPipes 140 141 --benchmarkName EricksonLopez.Xml.Validation.Benchmarks.XmlValidationBenchmarks.CacheLookupContainsSchema --job ".NET 10.0" --benchmarkId 3 in /home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 10.0-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: .NET 10.0
+
+OverheadJitting  1: 1 op, 173712.00 ns, 173.7120 us/op
+WorkloadJitting  1: 1 op, 202656.00 ns, 202.6560 us/op
+
+OverheadJitting  2: 16 op, 243809.00 ns, 15.2381 us/op
+WorkloadJitting  2: 16 op, 251420.00 ns, 15.7138 us/op
+
+WorkloadPilot    1: 16 op, 1562.00 ns, 97.6250 ns/op
+WorkloadPilot    2: 32 op, 1162.00 ns, 36.3125 ns/op
+WorkloadPilot    3: 64 op, 1332.00 ns, 20.8125 ns/op
+WorkloadPilot    4: 128 op, 2093.00 ns, 16.3516 ns/op
+WorkloadPilot    5: 256 op, 3886.00 ns, 15.1797 ns/op
+WorkloadPilot    6: 512 op, 7201.00 ns, 14.0645 ns/op
+WorkloadPilot    7: 1024 op, 14402.00 ns, 14.0645 ns/op
+WorkloadPilot    8: 2048 op, 28273.00 ns, 13.8052 ns/op
+WorkloadPilot    9: 4096 op, 56676.00 ns, 13.8369 ns/op
+WorkloadPilot   10: 8192 op, 115514.00 ns, 14.1008 ns/op
+WorkloadPilot   11: 16384 op, 225080.00 ns, 13.7378 ns/op
+WorkloadPilot   12: 32768 op, 465443.00 ns, 14.2042 ns/op
+WorkloadPilot   13: 65536 op, 926821.00 ns, 14.1422 ns/op
+WorkloadPilot   14: 131072 op, 1848694.00 ns, 14.1044 ns/op
+WorkloadPilot   15: 262144 op, 3535604.00 ns, 13.4873 ns/op
+WorkloadPilot   16: 524288 op, 7164107.00 ns, 13.6644 ns/op
+WorkloadPilot   17: 1048576 op, 14409597.00 ns, 13.7421 ns/op
+WorkloadPilot   18: 2097152 op, 29789079.00 ns, 14.2045 ns/op
+WorkloadPilot   19: 4194304 op, 59025733.00 ns, 14.0728 ns/op
+WorkloadPilot   20: 8388608 op, 63885797.00 ns, 7.6158 ns/op
+WorkloadPilot   21: 16777216 op, 127794149.00 ns, 7.6171 ns/op
+WorkloadPilot   22: 33554432 op, 256260325.00 ns, 7.6372 ns/op
+WorkloadPilot   23: 67108864 op, 509108707.00 ns, 7.5863 ns/op
+
+OverheadWarmup   1: 67108864 op, 108974834.00 ns, 1.6239 ns/op
+OverheadWarmup   2: 67108864 op, 121457184.00 ns, 1.8099 ns/op
+OverheadWarmup   3: 67108864 op, 98342951.00 ns, 1.4654 ns/op
+OverheadWarmup   4: 67108864 op, 96974792.00 ns, 1.4450 ns/op
+OverheadWarmup   5: 67108864 op, 87839512.00 ns, 1.3089 ns/op
+OverheadWarmup   6: 67108864 op, 87232364.00 ns, 1.2999 ns/op
+OverheadWarmup   7: 67108864 op, 85700018.00 ns, 1.2770 ns/op
+OverheadWarmup   8: 67108864 op, 85916715.00 ns, 1.2803 ns/op
+OverheadWarmup   9: 67108864 op, 86139822.00 ns, 1.2836 ns/op
+OverheadWarmup  10: 67108864 op, 81755644.00 ns, 1.2183 ns/op
+
+OverheadActual   1: 67108864 op, 80080453.00 ns, 1.1933 ns/op
+OverheadActual   2: 67108864 op, 85261004.00 ns, 1.2705 ns/op
+OverheadActual   3: 67108864 op, 96386583.00 ns, 1.4363 ns/op
+OverheadActual   4: 67108864 op, 81041856.00 ns, 1.2076 ns/op
+OverheadActual   5: 67108864 op, 80749684.00 ns, 1.2033 ns/op
+OverheadActual   6: 67108864 op, 80549251.00 ns, 1.2003 ns/op
+OverheadActual   7: 67108864 op, 79795993.00 ns, 1.1891 ns/op
+OverheadActual   8: 67108864 op, 80669433.00 ns, 1.2021 ns/op
+OverheadActual   9: 67108864 op, 86711978.00 ns, 1.2921 ns/op
+OverheadActual  10: 67108864 op, 80517323.00 ns, 1.1998 ns/op
+OverheadActual  11: 67108864 op, 80192321.00 ns, 1.1950 ns/op
+OverheadActual  12: 67108864 op, 80442720.00 ns, 1.1987 ns/op
+OverheadActual  13: 67108864 op, 95035201.00 ns, 1.4161 ns/op
+OverheadActual  14: 67108864 op, 89403296.00 ns, 1.3322 ns/op
+OverheadActual  15: 67108864 op, 80679959.00 ns, 1.2022 ns/op
+
+WorkloadWarmup   1: 67108864 op, 524233274.00 ns, 7.8117 ns/op
+WorkloadWarmup   2: 67108864 op, 524846360.00 ns, 7.8208 ns/op
+WorkloadWarmup   3: 67108864 op, 526502203.00 ns, 7.8455 ns/op
+WorkloadWarmup   4: 67108864 op, 523839899.00 ns, 7.8058 ns/op
+WorkloadWarmup   5: 67108864 op, 532036039.00 ns, 7.9280 ns/op
+WorkloadWarmup   6: 67108864 op, 520475383.00 ns, 7.7557 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 67108864 op, 524244540.00 ns, 7.8119 ns/op
+WorkloadActual   2: 67108864 op, 517084887.00 ns, 7.7052 ns/op
+WorkloadActual   3: 67108864 op, 518403781.00 ns, 7.7248 ns/op
+WorkloadActual   4: 67108864 op, 519076828.00 ns, 7.7348 ns/op
+WorkloadActual   5: 67108864 op, 530974982.00 ns, 7.9121 ns/op
+WorkloadActual   6: 67108864 op, 514221735.00 ns, 7.6625 ns/op
+WorkloadActual   7: 67108864 op, 510587530.00 ns, 7.6083 ns/op
+WorkloadActual   8: 67108864 op, 512302283.00 ns, 7.6339 ns/op
+WorkloadActual   9: 67108864 op, 519711743.00 ns, 7.7443 ns/op
+WorkloadActual  10: 67108864 op, 512365038.00 ns, 7.6348 ns/op
+WorkloadActual  11: 67108864 op, 511802307.00 ns, 7.6264 ns/op
+WorkloadActual  12: 67108864 op, 511434401.00 ns, 7.6210 ns/op
+WorkloadActual  13: 67108864 op, 517265386.00 ns, 7.7079 ns/op
+WorkloadActual  14: 67108864 op, 509589341.00 ns, 7.5935 ns/op
+WorkloadActual  15: 67108864 op, 544941656.00 ns, 8.1203 ns/op
+
+// AfterActualRun
+WorkloadResult   1: 67108864 op, 443564581.00 ns, 6.6096 ns/op
+WorkloadResult   2: 67108864 op, 436404928.00 ns, 6.5029 ns/op
+WorkloadResult   3: 67108864 op, 437723822.00 ns, 6.5226 ns/op
+WorkloadResult   4: 67108864 op, 438396869.00 ns, 6.5326 ns/op
+WorkloadResult   5: 67108864 op, 433541776.00 ns, 6.4603 ns/op
+WorkloadResult   6: 67108864 op, 429907571.00 ns, 6.4061 ns/op
+WorkloadResult   7: 67108864 op, 431622324.00 ns, 6.4317 ns/op
+WorkloadResult   8: 67108864 op, 439031784.00 ns, 6.5421 ns/op
+WorkloadResult   9: 67108864 op, 431685079.00 ns, 6.4326 ns/op
+WorkloadResult  10: 67108864 op, 431122348.00 ns, 6.4242 ns/op
+WorkloadResult  11: 67108864 op, 430754442.00 ns, 6.4187 ns/op
+WorkloadResult  12: 67108864 op, 436585427.00 ns, 6.5056 ns/op
+WorkloadResult  13: 67108864 op, 428909382.00 ns, 6.3912 ns/op
+// GC:  0 0 0 0 67108864
+// Threading:  0 0 67108864
+
+// AfterAll
+// Benchmark Process 3446 has exited with code 0.
+
+Mean = 6.475 ns, StdErr = 0.018 ns (0.28%), N = 13, StdDev = 0.065 ns
+Min = 6.391 ns, Q1 = 6.424 ns, Median = 6.460 ns, Q3 = 6.523 ns, Max = 6.610 ns
+IQR = 0.098 ns, LowerFence = 6.277 ns, UpperFence = 6.670 ns
+ConfidenceInterval = [6.397 ns; 6.554 ns] (CI 99.9%), Margin = 0.078 ns (1.21% of Mean)
+Skewness = 0.45, Kurtosis = 1.93, MValue = 2
+
+// ** Remained 12 (75.0 %) benchmark(s) to run. Estimated finish 2026-12-06 9:57 (0h 3m from now) **
+// Build Error: Standard output: 
+  
+ Standard error: 
+   Determining projects to restore...
+/home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 8.0-2/BenchmarkDotNet.Autogenerated.csproj : error NU1201: Project EricksonLopez.Xml.Validation.Benchmarks is not compatible with net8.0 (.NETCoreApp,Version=v8.0). Project EricksonLopez.Xml.Validation.Benchmarks supports: net10.0 (.NETCoreApp,Version=v10.0)
+  Failed to restore /home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 8.0-2/BenchmarkDotNet.Autogenerated.csproj (in 176 ms).
+  2 of 3 projects are up-to-date for restore.
+
+// BenchmarkDotNet has failed to build the auto-generated boilerplate code.
+// It can be found in /home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 8.0-2
+// Please follow the troubleshooting guide: https://benchmarkdotnet.org/articles/guides/troubleshooting.html
+
+// ** Remained 11 (68.8 %) benchmark(s) to run. Estimated finish 2026-12-06 9:56 (0h 2m from now) **
+// Build Error: Standard output: 
+  
+ Standard error: 
+   Determining projects to restore...
+/home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 8.0-2/BenchmarkDotNet.Autogenerated.csproj : error NU1201: Project EricksonLopez.Xml.Validation.Benchmarks is not compatible with net8.0 (.NETCoreApp,Version=v8.0). Project EricksonLopez.Xml.Validation.Benchmarks supports: net10.0 (.NETCoreApp,Version=v10.0)
+  Failed to restore /home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 8.0-2/BenchmarkDotNet.Autogenerated.csproj (in 176 ms).
+  2 of 3 projects are up-to-date for restore.
+
+// BenchmarkDotNet has failed to build the auto-generated boilerplate code.
+// It can be found in /home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 8.0-2
+// Please follow the troubleshooting guide: https://benchmarkdotnet.org/articles/guides/troubleshooting.html
+
+// ** Remained 10 (62.5 %) benchmark(s) to run. Estimated finish 2026-12-06 9:55 (0h 2m from now) **
+// Build Error: Standard output: 
+  
+ Standard error: 
+   Determining projects to restore...
+/home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 8.0-2/BenchmarkDotNet.Autogenerated.csproj : error NU1201: Project EricksonLopez.Xml.Validation.Benchmarks is not compatible with net8.0 (.NETCoreApp,Version=v8.0). Project EricksonLopez.Xml.Validation.Benchmarks supports: net10.0 (.NETCoreApp,Version=v10.0)
+  Failed to restore /home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 8.0-2/BenchmarkDotNet.Autogenerated.csproj (in 176 ms).
+  2 of 3 projects are up-to-date for restore.
+
+// BenchmarkDotNet has failed to build the auto-generated boilerplate code.
+// It can be found in /home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 8.0-2
+// Please follow the troubleshooting guide: https://benchmarkdotnet.org/articles/guides/troubleshooting.html
+
+// ** Remained 9 (56.2 %) benchmark(s) to run. Estimated finish 2026-12-06 9:55 (0h 1m from now) **
+// Build Error: Standard output: 
+  
+ Standard error: 
+   Determining projects to restore...
+/home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 8.0-2/BenchmarkDotNet.Autogenerated.csproj : error NU1201: Project EricksonLopez.Xml.Validation.Benchmarks is not compatible with net8.0 (.NETCoreApp,Version=v8.0). Project EricksonLopez.Xml.Validation.Benchmarks supports: net10.0 (.NETCoreApp,Version=v10.0)
+  Failed to restore /home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 8.0-2/BenchmarkDotNet.Autogenerated.csproj (in 176 ms).
+  2 of 3 projects are up-to-date for restore.
+
+// BenchmarkDotNet has failed to build the auto-generated boilerplate code.
+// It can be found in /home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 8.0-2
+// Please follow the troubleshooting guide: https://benchmarkdotnet.org/articles/guides/troubleshooting.html
+
+// ** Remained 8 (50.0 %) benchmark(s) to run. Estimated finish 2026-12-06 9:54 (0h 1m from now) **
+// Build Error: Standard output: 
+  
+ Standard error: 
+   Determining projects to restore...
+/home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 9.0-3/BenchmarkDotNet.Autogenerated.csproj : error NU1201: Project EricksonLopez.Xml.Validation.Benchmarks is not compatible with net9.0 (.NETCoreApp,Version=v9.0). Project EricksonLopez.Xml.Validation.Benchmarks supports: net10.0 (.NETCoreApp,Version=v10.0)
+  Failed to restore /home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 9.0-3/BenchmarkDotNet.Autogenerated.csproj (in 174 ms).
+  2 of 3 projects are up-to-date for restore.
+
+// BenchmarkDotNet has failed to build the auto-generated boilerplate code.
+// It can be found in /home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 9.0-3
+// Please follow the troubleshooting guide: https://benchmarkdotnet.org/articles/guides/troubleshooting.html
+
+// ** Remained 7 (43.8 %) benchmark(s) to run. Estimated finish 2026-12-06 9:54 (0h 1m from now) **
+// Build Error: Standard output: 
+  
+ Standard error: 
+   Determining projects to restore...
+/home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 9.0-3/BenchmarkDotNet.Autogenerated.csproj : error NU1201: Project EricksonLopez.Xml.Validation.Benchmarks is not compatible with net9.0 (.NETCoreApp,Version=v9.0). Project EricksonLopez.Xml.Validation.Benchmarks supports: net10.0 (.NETCoreApp,Version=v10.0)
+  Failed to restore /home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 9.0-3/BenchmarkDotNet.Autogenerated.csproj (in 174 ms).
+  2 of 3 projects are up-to-date for restore.
+
+// BenchmarkDotNet has failed to build the auto-generated boilerplate code.
+// It can be found in /home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 9.0-3
+// Please follow the troubleshooting guide: https://benchmarkdotnet.org/articles/guides/troubleshooting.html
+
+// ** Remained 6 (37.5 %) benchmark(s) to run. Estimated finish 2026-12-06 9:54 (0h 0m from now) **
+// Build Error: Standard output: 
+  
+ Standard error: 
+   Determining projects to restore...
+/home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 9.0-3/BenchmarkDotNet.Autogenerated.csproj : error NU1201: Project EricksonLopez.Xml.Validation.Benchmarks is not compatible with net9.0 (.NETCoreApp,Version=v9.0). Project EricksonLopez.Xml.Validation.Benchmarks supports: net10.0 (.NETCoreApp,Version=v10.0)
+  Failed to restore /home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 9.0-3/BenchmarkDotNet.Autogenerated.csproj (in 174 ms).
+  2 of 3 projects are up-to-date for restore.
+
+// BenchmarkDotNet has failed to build the auto-generated boilerplate code.
+// It can be found in /home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 9.0-3
+// Please follow the troubleshooting guide: https://benchmarkdotnet.org/articles/guides/troubleshooting.html
+
+// ** Remained 5 (31.2 %) benchmark(s) to run. Estimated finish 2026-12-06 9:54 (0h 0m from now) **
+// Build Error: Standard output: 
+  
+ Standard error: 
+   Determining projects to restore...
+/home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 9.0-3/BenchmarkDotNet.Autogenerated.csproj : error NU1201: Project EricksonLopez.Xml.Validation.Benchmarks is not compatible with net9.0 (.NETCoreApp,Version=v9.0). Project EricksonLopez.Xml.Validation.Benchmarks supports: net10.0 (.NETCoreApp,Version=v10.0)
+  Failed to restore /home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 9.0-3/BenchmarkDotNet.Autogenerated.csproj (in 174 ms).
+  2 of 3 projects are up-to-date for restore.
+
+// BenchmarkDotNet has failed to build the auto-generated boilerplate code.
+// It can be found in /home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 9.0-3
+// Please follow the troubleshooting guide: https://benchmarkdotnet.org/articles/guides/troubleshooting.html
+
+// ** Remained 4 (25.0 %) benchmark(s) to run. Estimated finish 2026-12-06 9:53 (0h 0m from now) **
+// **************************
+// Benchmark: XmlValidationBenchmarks.ValidateFromString: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3)
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet "EricksonLopez.Xml.Validation.Benchmarks-.NET 10.0-1.dll" --anonymousPipes 140 141 --benchmarkName EricksonLopez.Xml.Validation.Benchmarks.XmlValidationBenchmarks.ValidateFromString --job ShortRun --benchmarkId 4 in /home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 10.0-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3)
+
+OverheadJitting  1: 1 op, 166953.00 ns, 166.9530 us/op
+WorkloadJitting  1: 1 op, 3793775.00 ns, 3.7938 ms/op
+
+OverheadJitting  2: 16 op, 178840.00 ns, 11.1775 us/op
+WorkloadJitting  2: 16 op, 904327.00 ns, 56.5204 us/op
+
+WorkloadPilot    1: 16 op, 473336.00 ns, 29.5835 us/op
+WorkloadPilot    2: 32 op, 721251.00 ns, 22.5391 us/op
+WorkloadPilot    3: 64 op, 1840252.00 ns, 28.7539 us/op
+WorkloadPilot    4: 128 op, 3588285.00 ns, 28.0335 us/op
+WorkloadPilot    5: 256 op, 4900118.00 ns, 19.1411 us/op
+WorkloadPilot    6: 512 op, 4870824.00 ns, 9.5133 us/op
+WorkloadPilot    7: 1024 op, 7597515.00 ns, 7.4194 us/op
+WorkloadPilot    8: 2048 op, 14431567.00 ns, 7.0467 us/op
+WorkloadPilot    9: 4096 op, 27528867.00 ns, 6.7209 us/op
+WorkloadPilot   10: 8192 op, 65577878.00 ns, 8.0051 us/op
+WorkloadPilot   11: 16384 op, 155080493.00 ns, 9.4654 us/op
+WorkloadPilot   12: 32768 op, 269578805.00 ns, 8.2269 us/op
+WorkloadPilot   13: 65536 op, 288695275.00 ns, 4.4051 us/op
+WorkloadPilot   14: 131072 op, 443434603.00 ns, 3.3831 us/op
+WorkloadPilot   15: 262144 op, 885420377.00 ns, 3.3776 us/op
+
+OverheadWarmup   1: 262144 op, 376119.00 ns, 1.4348 ns/op
+OverheadWarmup   2: 262144 op, 383190.00 ns, 1.4618 ns/op
+OverheadWarmup   3: 262144 op, 382739.00 ns, 1.4600 ns/op
+OverheadWarmup   4: 262144 op, 402048.00 ns, 1.5337 ns/op
+OverheadWarmup   5: 262144 op, 405534.00 ns, 1.5470 ns/op
+OverheadWarmup   6: 262144 op, 385764.00 ns, 1.4716 ns/op
+
+OverheadActual   1: 262144 op, 391101.00 ns, 1.4919 ns/op
+OverheadActual   2: 262144 op, 392794.00 ns, 1.4984 ns/op
+OverheadActual   3: 262144 op, 464582.00 ns, 1.7722 ns/op
+OverheadActual   4: 262144 op, 396981.00 ns, 1.5144 ns/op
+OverheadActual   5: 262144 op, 389499.00 ns, 1.4858 ns/op
+OverheadActual   6: 262144 op, 388187.00 ns, 1.4808 ns/op
+OverheadActual   7: 262144 op, 387836.00 ns, 1.4795 ns/op
+OverheadActual   8: 262144 op, 404792.00 ns, 1.5442 ns/op
+OverheadActual   9: 262144 op, 405052.00 ns, 1.5452 ns/op
+OverheadActual  10: 262144 op, 387746.00 ns, 1.4791 ns/op
+OverheadActual  11: 262144 op, 387125.00 ns, 1.4768 ns/op
+OverheadActual  12: 262144 op, 387996.00 ns, 1.4801 ns/op
+OverheadActual  13: 262144 op, 401487.00 ns, 1.5316 ns/op
+OverheadActual  14: 262144 op, 386986.00 ns, 1.4762 ns/op
+OverheadActual  15: 262144 op, 385944.00 ns, 1.4723 ns/op
+
+WorkloadWarmup   1: 262144 op, 900002224.00 ns, 3.4332 us/op
+WorkloadWarmup   2: 262144 op, 874474601.00 ns, 3.3359 us/op
+WorkloadWarmup   3: 262144 op, 892606463.00 ns, 3.4050 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 262144 op, 876464621.00 ns, 3.3434 us/op
+WorkloadActual   2: 262144 op, 873709013.00 ns, 3.3329 us/op
+WorkloadActual   3: 262144 op, 867333815.00 ns, 3.3086 us/op
+
+// AfterActualRun
+WorkloadResult   1: 262144 op, 876075122.00 ns, 3.3420 us/op
+WorkloadResult   2: 262144 op, 873319514.00 ns, 3.3314 us/op
+WorkloadResult   3: 262144 op, 866944316.00 ns, 3.3071 us/op
+// GC:  1180 235 0 19838963520 262144
+// Threading:  0 0 262144
+
+// AfterAll
+// Benchmark Process 3463 has exited with code 0.
+
+Mean = 3.327 μs, StdErr = 0.010 μs (0.31%), N = 3, StdDev = 0.018 μs
+Min = 3.307 μs, Q1 = 3.319 μs, Median = 3.331 μs, Q3 = 3.337 μs, Max = 3.342 μs
+IQR = 0.017 μs, LowerFence = 3.293 μs, UpperFence = 3.363 μs
+ConfidenceInterval = [3.001 μs; 3.653 μs] (CI 99.9%), Margin = 0.326 μs (9.80% of Mean)
+Skewness = -0.24, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 3 (18.8 %) benchmark(s) to run. Estimated finish 2026-12-06 9:53 (0h 0m from now) **
+// **************************
+// Benchmark: XmlValidationBenchmarks.ValidateFromStream: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3)
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet "EricksonLopez.Xml.Validation.Benchmarks-.NET 10.0-1.dll" --anonymousPipes 140 141 --benchmarkName EricksonLopez.Xml.Validation.Benchmarks.XmlValidationBenchmarks.ValidateFromStream --job ShortRun --benchmarkId 5 in /home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 10.0-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3)
+
+OverheadJitting  1: 1 op, 151238.00 ns, 151.2380 us/op
+WorkloadJitting  1: 1 op, 3646503.00 ns, 3.6465 ms/op
+
+OverheadJitting  2: 16 op, 163127.00 ns, 10.1954 us/op
+WorkloadJitting  2: 16 op, 1045020.00 ns, 65.3138 us/op
+
+WorkloadPilot    1: 16 op, 737245.00 ns, 46.0778 us/op
+WorkloadPilot    2: 32 op, 855353.00 ns, 26.7298 us/op
+WorkloadPilot    3: 64 op, 2349742.00 ns, 36.7147 us/op
+WorkloadPilot    4: 128 op, 5540416.00 ns, 43.2845 us/op
+WorkloadPilot    5: 256 op, 5327744.00 ns, 20.8115 us/op
+WorkloadPilot    6: 512 op, 6677916.00 ns, 13.0428 us/op
+WorkloadPilot    7: 1024 op, 8285025.00 ns, 8.0908 us/op
+WorkloadPilot    8: 2048 op, 14816319.00 ns, 7.2345 us/op
+WorkloadPilot    9: 4096 op, 28613598.00 ns, 6.9857 us/op
+WorkloadPilot   10: 8192 op, 68202008.00 ns, 8.3254 us/op
+WorkloadPilot   11: 16384 op, 163947376.00 ns, 10.0066 us/op
+WorkloadPilot   12: 32768 op, 376774698.00 ns, 11.4983 us/op
+WorkloadPilot   13: 65536 op, 305523912.00 ns, 4.6619 us/op
+WorkloadPilot   14: 131072 op, 520962307.00 ns, 3.9746 us/op
+
+OverheadWarmup   1: 131072 op, 195395.00 ns, 1.4907 ns/op
+OverheadWarmup   2: 131072 op, 201575.00 ns, 1.5379 ns/op
+OverheadWarmup   3: 131072 op, 216298.00 ns, 1.6502 ns/op
+OverheadWarmup   4: 131072 op, 200974.00 ns, 1.5333 ns/op
+OverheadWarmup   5: 131072 op, 199862.00 ns, 1.5248 ns/op
+OverheadWarmup   6: 131072 op, 206452.00 ns, 1.5751 ns/op
+OverheadWarmup   7: 131072 op, 199772.00 ns, 1.5241 ns/op
+
+OverheadActual   1: 131072 op, 212652.00 ns, 1.6224 ns/op
+OverheadActual   2: 131072 op, 198900.00 ns, 1.5175 ns/op
+OverheadActual   3: 131072 op, 203968.00 ns, 1.5562 ns/op
+OverheadActual   4: 131072 op, 199592.00 ns, 1.5228 ns/op
+OverheadActual   5: 131072 op, 200533.00 ns, 1.5299 ns/op
+OverheadActual   6: 131072 op, 216948.00 ns, 1.6552 ns/op
+OverheadActual   7: 131072 op, 199401.00 ns, 1.5213 ns/op
+OverheadActual   8: 131072 op, 199642.00 ns, 1.5231 ns/op
+OverheadActual   9: 131072 op, 199542.00 ns, 1.5224 ns/op
+OverheadActual  10: 131072 op, 199021.00 ns, 1.5184 ns/op
+OverheadActual  11: 131072 op, 213002.00 ns, 1.6251 ns/op
+OverheadActual  12: 131072 op, 198760.00 ns, 1.5164 ns/op
+OverheadActual  13: 131072 op, 199692.00 ns, 1.5235 ns/op
+OverheadActual  14: 131072 op, 198891.00 ns, 1.5174 ns/op
+OverheadActual  15: 131072 op, 199081.00 ns, 1.5189 ns/op
+
+WorkloadWarmup   1: 131072 op, 530734438.00 ns, 4.0492 us/op
+WorkloadWarmup   2: 131072 op, 519891273.00 ns, 3.9665 us/op
+WorkloadWarmup   3: 131072 op, 523151342.00 ns, 3.9913 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 131072 op, 516742672.00 ns, 3.9424 us/op
+WorkloadActual   2: 131072 op, 515882141.00 ns, 3.9359 us/op
+WorkloadActual   3: 131072 op, 516209335.00 ns, 3.9384 us/op
+
+// AfterActualRun
+WorkloadResult   1: 131072 op, 516543080.00 ns, 3.9409 us/op
+WorkloadResult   2: 131072 op, 515682549.00 ns, 3.9343 us/op
+WorkloadResult   3: 131072 op, 516009743.00 ns, 3.9368 us/op
+// GC:  848 211 0 14224982016 131072
+// Threading:  0 0 131072
+
+// AfterAll
+// Benchmark Process 3474 has exited with code 0.
+
+Mean = 3.937 μs, StdErr = 0.002 μs (0.05%), N = 3, StdDev = 0.003 μs
+Min = 3.934 μs, Q1 = 3.936 μs, Median = 3.937 μs, Q3 = 3.939 μs, Max = 3.941 μs
+IQR = 0.003 μs, LowerFence = 3.931 μs, UpperFence = 3.944 μs
+ConfidenceInterval = [3.877 μs; 3.998 μs] (CI 99.9%), Margin = 0.060 μs (1.54% of Mean)
+Skewness = 0.15, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 2 (12.5 %) benchmark(s) to run. Estimated finish 2026-12-06 9:53 (0h 0m from now) **
+// **************************
+// Benchmark: XmlValidationBenchmarks.ValidateFromSpan: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3)
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet "EricksonLopez.Xml.Validation.Benchmarks-.NET 10.0-1.dll" --anonymousPipes 140 141 --benchmarkName EricksonLopez.Xml.Validation.Benchmarks.XmlValidationBenchmarks.ValidateFromSpan --job ShortRun --benchmarkId 6 in /home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 10.0-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3)
+
+OverheadJitting  1: 1 op, 172241.00 ns, 172.2410 us/op
+WorkloadJitting  1: 1 op, 3792625.00 ns, 3.7926 ms/op
+
+OverheadJitting  2: 16 op, 172701.00 ns, 10.7938 us/op
+WorkloadJitting  2: 16 op, 1153985.00 ns, 72.1241 us/op
+
+WorkloadPilot    1: 16 op, 738387.00 ns, 46.1492 us/op
+WorkloadPilot    2: 32 op, 916746.00 ns, 28.6483 us/op
+WorkloadPilot    3: 64 op, 2307069.00 ns, 36.0480 us/op
+WorkloadPilot    4: 128 op, 4632155.00 ns, 36.1887 us/op
+WorkloadPilot    5: 256 op, 3466011.00 ns, 13.5391 us/op
+WorkloadPilot    6: 512 op, 4046518.00 ns, 7.9034 us/op
+WorkloadPilot    7: 1024 op, 7326678.00 ns, 7.1550 us/op
+WorkloadPilot    8: 2048 op, 14342877.00 ns, 7.0034 us/op
+WorkloadPilot    9: 4096 op, 28594677.00 ns, 6.9811 us/op
+WorkloadPilot   10: 8192 op, 68044137.00 ns, 8.3062 us/op
+WorkloadPilot   11: 16384 op, 166971620.00 ns, 10.1911 us/op
+WorkloadPilot   12: 32768 op, 394966099.00 ns, 12.0534 us/op
+WorkloadPilot   13: 65536 op, 295592341.00 ns, 4.5104 us/op
+WorkloadPilot   14: 131072 op, 505079457.00 ns, 3.8535 us/op
+
+OverheadWarmup   1: 131072 op, 195385.00 ns, 1.4907 ns/op
+OverheadWarmup   2: 131072 op, 193223.00 ns, 1.4742 ns/op
+OverheadWarmup   3: 131072 op, 194193.00 ns, 1.4816 ns/op
+OverheadWarmup   4: 131072 op, 192932.00 ns, 1.4720 ns/op
+OverheadWarmup   5: 131072 op, 199371.00 ns, 1.5211 ns/op
+OverheadWarmup   6: 131072 op, 205711.00 ns, 1.5695 ns/op
+OverheadWarmup   7: 131072 op, 193212.00 ns, 1.4741 ns/op
+
+OverheadActual   1: 131072 op, 193983.00 ns, 1.4800 ns/op
+OverheadActual   2: 131072 op, 193372.00 ns, 1.4753 ns/op
+OverheadActual   3: 131072 op, 216547.00 ns, 1.6521 ns/op
+OverheadActual   4: 131072 op, 194364.00 ns, 1.4829 ns/op
+OverheadActual   5: 131072 op, 193363.00 ns, 1.4752 ns/op
+OverheadActual   6: 131072 op, 192541.00 ns, 1.4690 ns/op
+OverheadActual   7: 131072 op, 185220.00 ns, 1.4131 ns/op
+OverheadActual   8: 131072 op, 204770.00 ns, 1.5623 ns/op
+OverheadActual   9: 131072 op, 185190.00 ns, 1.4129 ns/op
+OverheadActual  10: 131072 op, 213723.00 ns, 1.6306 ns/op
+OverheadActual  11: 131072 op, 185481.00 ns, 1.4151 ns/op
+OverheadActual  12: 131072 op, 185060.00 ns, 1.4119 ns/op
+OverheadActual  13: 131072 op, 187303.00 ns, 1.4290 ns/op
+OverheadActual  14: 131072 op, 185040.00 ns, 1.4117 ns/op
+OverheadActual  15: 131072 op, 200404.00 ns, 1.5290 ns/op
+OverheadActual  16: 131072 op, 185160.00 ns, 1.4127 ns/op
+
+WorkloadWarmup   1: 131072 op, 518448541.00 ns, 3.9554 us/op
+WorkloadWarmup   2: 131072 op, 512467508.00 ns, 3.9098 us/op
+WorkloadWarmup   3: 131072 op, 510172477.00 ns, 3.8923 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 131072 op, 508295439.00 ns, 3.8780 us/op
+WorkloadActual   2: 131072 op, 505035883.00 ns, 3.8531 us/op
+WorkloadActual   3: 131072 op, 501846079.00 ns, 3.8288 us/op
+
+// AfterActualRun
+WorkloadResult   1: 131072 op, 508102487.00 ns, 3.8765 us/op
+WorkloadResult   2: 131072 op, 504842931.00 ns, 3.8516 us/op
+WorkloadResult   3: 131072 op, 501653127.00 ns, 3.8273 us/op
+// GC:  848 211 0 14236516352 131072
+// Threading:  0 0 131072
+
+// AfterAll
+// Benchmark Process 3483 has exited with code 0.
+
+Mean = 3.852 μs, StdErr = 0.014 μs (0.37%), N = 3, StdDev = 0.025 μs
+Min = 3.827 μs, Q1 = 3.839 μs, Median = 3.852 μs, Q3 = 3.864 μs, Max = 3.877 μs
+IQR = 0.025 μs, LowerFence = 3.803 μs, UpperFence = 3.901 μs
+ConfidenceInterval = [3.403 μs; 4.301 μs] (CI 99.9%), Margin = 0.449 μs (11.65% of Mean)
+Skewness = 0.01, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 1 (6.2 %) benchmark(s) to run. Estimated finish 2026-12-06 9:53 (0h 0m from now) **
+// **************************
+// Benchmark: XmlValidationBenchmarks.CacheLookupContainsSchema: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3)
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet "EricksonLopez.Xml.Validation.Benchmarks-.NET 10.0-1.dll" --anonymousPipes 140 141 --benchmarkName EricksonLopez.Xml.Validation.Benchmarks.XmlValidationBenchmarks.CacheLookupContainsSchema --job ShortRun --benchmarkId 7 in /home/runner/work/dotnet-xml/dotnet-xml/benchmarks/EricksonLopez.Xml.Validation.Benchmarks/bin/Release/net10.0/EricksonLopez.Xml.Validation.Benchmarks-.NET 10.0-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3)
+
+OverheadJitting  1: 1 op, 162856.00 ns, 162.8560 us/op
+WorkloadJitting  1: 1 op, 284430.00 ns, 284.4300 us/op
+
+OverheadJitting  2: 16 op, 300895.00 ns, 18.8059 us/op
+WorkloadJitting  2: 16 op, 259252.00 ns, 16.2033 us/op
+
+WorkloadPilot    1: 16 op, 3706.00 ns, 231.6250 ns/op
+WorkloadPilot    2: 32 op, 3345.00 ns, 104.5313 ns/op
+WorkloadPilot    3: 64 op, 1542.00 ns, 24.0938 ns/op
+WorkloadPilot    4: 128 op, 2444.00 ns, 19.0938 ns/op
+WorkloadPilot    5: 256 op, 8423.00 ns, 32.9023 ns/op
+WorkloadPilot    6: 512 op, 8132.00 ns, 15.8828 ns/op
+WorkloadPilot    7: 1024 op, 15574.00 ns, 15.2090 ns/op
+WorkloadPilot    8: 2048 op, 39149.00 ns, 19.1157 ns/op
+WorkloadPilot    9: 4096 op, 59650.00 ns, 14.5630 ns/op
+WorkloadPilot   10: 8192 op, 126731.00 ns, 15.4701 ns/op
+WorkloadPilot   11: 16384 op, 256838.00 ns, 15.6761 ns/op
+WorkloadPilot   12: 32768 op, 493256.00 ns, 15.0530 ns/op
+WorkloadPilot   13: 65536 op, 977638.00 ns, 14.9176 ns/op
+WorkloadPilot   14: 131072 op, 1937779.00 ns, 14.7841 ns/op
+WorkloadPilot   15: 262144 op, 4101892.00 ns, 15.6475 ns/op
+WorkloadPilot   16: 524288 op, 7733252.00 ns, 14.7500 ns/op
+WorkloadPilot   17: 1048576 op, 15856753.00 ns, 15.1222 ns/op
+WorkloadPilot   18: 2097152 op, 30863030.00 ns, 14.7166 ns/op
+WorkloadPilot   19: 4194304 op, 56564326.00 ns, 13.4860 ns/op
+WorkloadPilot   20: 8388608 op, 68110161.00 ns, 8.1194 ns/op
+WorkloadPilot   21: 16777216 op, 135718124.00 ns, 8.0894 ns/op
+WorkloadPilot   22: 33554432 op, 278284591.00 ns, 8.2935 ns/op
+WorkloadPilot   23: 67108864 op, 523595149.00 ns, 7.8022 ns/op
+
+OverheadWarmup   1: 67108864 op, 98422489.00 ns, 1.4666 ns/op
+OverheadWarmup   2: 67108864 op, 98050135.00 ns, 1.4611 ns/op
+OverheadWarmup   3: 67108864 op, 112411818.00 ns, 1.6751 ns/op
+OverheadWarmup   4: 67108864 op, 81462248.00 ns, 1.2139 ns/op
+OverheadWarmup   5: 67108864 op, 80281683.00 ns, 1.1963 ns/op
+OverheadWarmup   6: 67108864 op, 81224849.00 ns, 1.2103 ns/op
+OverheadWarmup   7: 67108864 op, 80867378.00 ns, 1.2050 ns/op
+
+OverheadActual   1: 67108864 op, 80419691.00 ns, 1.1983 ns/op
+OverheadActual   2: 67108864 op, 80595176.00 ns, 1.2010 ns/op
+OverheadActual   3: 67108864 op, 82494828.00 ns, 1.2293 ns/op
+OverheadActual   4: 67108864 op, 80439581.00 ns, 1.1986 ns/op
+OverheadActual   5: 67108864 op, 80476287.00 ns, 1.1992 ns/op
+OverheadActual   6: 67108864 op, 80494665.00 ns, 1.1995 ns/op
+OverheadActual   7: 67108864 op, 80604070.00 ns, 1.2011 ns/op
+OverheadActual   8: 67108864 op, 80140800.00 ns, 1.1942 ns/op
+OverheadActual   9: 67108864 op, 81899259.00 ns, 1.2204 ns/op
+OverheadActual  10: 67108864 op, 79692933.00 ns, 1.1875 ns/op
+OverheadActual  11: 67108864 op, 78932063.00 ns, 1.1762 ns/op
+OverheadActual  12: 67108864 op, 80168161.00 ns, 1.1946 ns/op
+OverheadActual  13: 67108864 op, 82166182.00 ns, 1.2244 ns/op
+OverheadActual  14: 67108864 op, 81241724.00 ns, 1.2106 ns/op
+OverheadActual  15: 67108864 op, 80480634.00 ns, 1.1993 ns/op
+
+WorkloadWarmup   1: 67108864 op, 513062616.00 ns, 7.6452 ns/op
+WorkloadWarmup   2: 67108864 op, 515571189.00 ns, 7.6826 ns/op
+WorkloadWarmup   3: 67108864 op, 513279634.00 ns, 7.6485 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 67108864 op, 506189625.00 ns, 7.5428 ns/op
+WorkloadActual   2: 67108864 op, 516752555.00 ns, 7.7002 ns/op
+WorkloadActual   3: 67108864 op, 509412017.00 ns, 7.5908 ns/op
+
+// AfterActualRun
+WorkloadResult   1: 67108864 op, 425708991.00 ns, 6.3436 ns/op
+WorkloadResult   2: 67108864 op, 436271921.00 ns, 6.5010 ns/op
+WorkloadResult   3: 67108864 op, 428931383.00 ns, 6.3916 ns/op
+// GC:  0 0 0 0 67108864
+// Threading:  0 0 67108864
+
+// AfterAll
+// Benchmark Process 3494 has exited with code 0.
+
+Mean = 6.412 ns, StdErr = 0.047 ns (0.73%), N = 3, StdDev = 0.081 ns
+Min = 6.344 ns, Q1 = 6.368 ns, Median = 6.392 ns, Q3 = 6.446 ns, Max = 6.501 ns
+IQR = 0.079 ns, LowerFence = 6.250 ns, UpperFence = 6.564 ns
+ConfidenceInterval = [4.940 ns; 7.884 ns] (CI 99.9%), Margin = 1.472 ns (22.95% of Mean)
+Skewness = 0.24, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 0 (0.0 %) benchmark(s) to run. Estimated finish 2026-12-06 9:53 (0h 0m from now) **
+// ***** BenchmarkRunner: Finish  *****
+
+// * Export *
+  benchmarks/results/results/EricksonLopez.Xml.Validation.Benchmarks.XmlValidationBenchmarks-report.csv
+  benchmarks/results/results/EricksonLopez.Xml.Validation.Benchmarks.XmlValidationBenchmarks-report-github.md
+  benchmarks/results/results/EricksonLopez.Xml.Validation.Benchmarks.XmlValidationBenchmarks-report.html
+  benchmarks/results/results/EricksonLopez.Xml.Validation.Benchmarks.XmlValidationBenchmarks-report-full-compressed.json
+  benchmarks/results/results/EricksonLopez.Xml.Validation.Benchmarks.XmlValidationBenchmarks-report-default.md
+
+// * Detailed results *
+XmlValidationBenchmarks.ValidateFromString: .NET 10.0(Runtime=.NET 10.0, Toolchain=net10.0)
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4; GC = Concurrent Workstation
+Mean = 3.458 μs, StdErr = 0.017 μs (0.50%), N = 21, StdDev = 0.079 μs
+Min = 3.330 μs, Q1 = 3.400 μs, Median = 3.442 μs, Q3 = 3.520 μs, Max = 3.639 μs
+IQR = 0.120 μs, LowerFence = 3.221 μs, UpperFence = 3.699 μs
+ConfidenceInterval = [3.391 μs; 3.524 μs] (CI 99.9%), Margin = 0.067 μs (1.93% of Mean)
+Skewness = 0.38, Kurtosis = 2.31, MValue = 2
+-------------------- Histogram --------------------
+[3.292 μs ; 3.376 μs) | @@
+[3.376 μs ; 3.452 μs) | @@@@@@@@@@
+[3.452 μs ; 3.555 μs) | @@@@@@@
+[3.555 μs ; 3.644 μs) | @@
+---------------------------------------------------
+
+XmlValidationBenchmarks.ValidateFromStream: .NET 10.0(Runtime=.NET 10.0, Toolchain=net10.0)
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4; GC = Concurrent Workstation
+Mean = 4.170 μs, StdErr = 0.021 μs (0.51%), N = 22, StdDev = 0.099 μs
+Min = 4.010 μs, Q1 = 4.098 μs, Median = 4.151 μs, Q3 = 4.235 μs, Max = 4.382 μs
+IQR = 0.137 μs, LowerFence = 3.891 μs, UpperFence = 4.441 μs
+ConfidenceInterval = [4.089 μs; 4.251 μs] (CI 99.9%), Margin = 0.081 μs (1.94% of Mean)
+Skewness = 0.44, Kurtosis = 2.33, MValue = 2
+-------------------- Histogram --------------------
+[3.963 μs ; 4.057 μs) | @@
+[4.057 μs ; 4.150 μs) | @@@@@@@@@
+[4.150 μs ; 4.273 μs) | @@@@@@@@@
+[4.273 μs ; 4.429 μs) | @@
+---------------------------------------------------
+
+XmlValidationBenchmarks.ValidateFromSpan: .NET 10.0(Runtime=.NET 10.0, Toolchain=net10.0)
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4; GC = Concurrent Workstation
+Mean = 3.913 μs, StdErr = 0.008 μs (0.22%), N = 14, StdDev = 0.031 μs
+Min = 3.865 μs, Q1 = 3.886 μs, Median = 3.917 μs, Q3 = 3.933 μs, Max = 3.981 μs
+IQR = 0.048 μs, LowerFence = 3.814 μs, UpperFence = 4.005 μs
+ConfidenceInterval = [3.878 μs; 3.949 μs] (CI 99.9%), Margin = 0.036 μs (0.91% of Mean)
+Skewness = 0.3, Kurtosis = 2.28, MValue = 2
+-------------------- Histogram --------------------
+[3.848 μs ; 3.998 μs) | @@@@@@@@@@@@@@
+---------------------------------------------------
+
+XmlValidationBenchmarks.CacheLookupContainsSchema: .NET 10.0(Runtime=.NET 10.0, Toolchain=net10.0)
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4; GC = Concurrent Workstation
+Mean = 6.475 ns, StdErr = 0.018 ns (0.28%), N = 13, StdDev = 0.065 ns
+Min = 6.391 ns, Q1 = 6.424 ns, Median = 6.460 ns, Q3 = 6.523 ns, Max = 6.610 ns
+IQR = 0.098 ns, LowerFence = 6.277 ns, UpperFence = 6.670 ns
+ConfidenceInterval = [6.397 ns; 6.554 ns] (CI 99.9%), Margin = 0.078 ns (1.21% of Mean)
+Skewness = 0.45, Kurtosis = 1.93, MValue = 2
+-------------------- Histogram --------------------
+[6.355 ns ; 6.490 ns) | @@@@@@@
+[6.490 ns ; 6.646 ns) | @@@@@@
+---------------------------------------------------
+
+XmlValidationBenchmarks.ValidateFromString: .NET 8.0(Runtime=.NET 8.0, Toolchain=net8.0)
+Runtime = ; GC = 
+There are not any results runs
+
+XmlValidationBenchmarks.ValidateFromStream: .NET 8.0(Runtime=.NET 8.0, Toolchain=net8.0)
+Runtime = ; GC = 
+There are not any results runs
+
+XmlValidationBenchmarks.ValidateFromSpan: .NET 8.0(Runtime=.NET 8.0, Toolchain=net8.0)
+Runtime = ; GC = 
+There are not any results runs
+
+XmlValidationBenchmarks.CacheLookupContainsSchema: .NET 8.0(Runtime=.NET 8.0, Toolchain=net8.0)
+Runtime = ; GC = 
+There are not any results runs
+
+XmlValidationBenchmarks.ValidateFromString: .NET 9.0(Runtime=.NET 9.0, Toolchain=net9.0)
+Runtime = ; GC = 
+There are not any results runs
+
+XmlValidationBenchmarks.ValidateFromStream: .NET 9.0(Runtime=.NET 9.0, Toolchain=net9.0)
+Runtime = ; GC = 
+There are not any results runs
+
+XmlValidationBenchmarks.ValidateFromSpan: .NET 9.0(Runtime=.NET 9.0, Toolchain=net9.0)
+Runtime = ; GC = 
+There are not any results runs
+
+XmlValidationBenchmarks.CacheLookupContainsSchema: .NET 9.0(Runtime=.NET 9.0, Toolchain=net9.0)
+Runtime = ; GC = 
+There are not any results runs
+
+XmlValidationBenchmarks.ValidateFromString: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3)
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4; GC = Concurrent Workstation
+Mean = 3.327 μs, StdErr = 0.010 μs (0.31%), N = 3, StdDev = 0.018 μs
+Min = 3.307 μs, Q1 = 3.319 μs, Median = 3.331 μs, Q3 = 3.337 μs, Max = 3.342 μs
+IQR = 0.017 μs, LowerFence = 3.293 μs, UpperFence = 3.363 μs
+ConfidenceInterval = [3.001 μs; 3.653 μs] (CI 99.9%), Margin = 0.326 μs (9.80% of Mean)
+Skewness = -0.24, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[3.303 μs ; 3.358 μs) | @@@
+---------------------------------------------------
+
+XmlValidationBenchmarks.ValidateFromStream: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3)
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4; GC = Concurrent Workstation
+Mean = 3.937 μs, StdErr = 0.002 μs (0.05%), N = 3, StdDev = 0.003 μs
+Min = 3.934 μs, Q1 = 3.936 μs, Median = 3.937 μs, Q3 = 3.939 μs, Max = 3.941 μs
+IQR = 0.003 μs, LowerFence = 3.931 μs, UpperFence = 3.944 μs
+ConfidenceInterval = [3.877 μs; 3.998 μs] (CI 99.9%), Margin = 0.060 μs (1.54% of Mean)
+Skewness = 0.15, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[3.931 μs ; 3.944 μs) | @@@
+---------------------------------------------------
+
+XmlValidationBenchmarks.ValidateFromSpan: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3)
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4; GC = Concurrent Workstation
+Mean = 3.852 μs, StdErr = 0.014 μs (0.37%), N = 3, StdDev = 0.025 μs
+Min = 3.827 μs, Q1 = 3.839 μs, Median = 3.852 μs, Q3 = 3.864 μs, Max = 3.877 μs
+IQR = 0.025 μs, LowerFence = 3.803 μs, UpperFence = 3.901 μs
+ConfidenceInterval = [3.403 μs; 4.301 μs] (CI 99.9%), Margin = 0.449 μs (11.65% of Mean)
+Skewness = 0.01, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[3.805 μs ; 3.878 μs) | @@@
+---------------------------------------------------
+
+XmlValidationBenchmarks.CacheLookupContainsSchema: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3)
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4; GC = Concurrent Workstation
+Mean = 6.412 ns, StdErr = 0.047 ns (0.73%), N = 3, StdDev = 0.081 ns
+Min = 6.344 ns, Q1 = 6.368 ns, Median = 6.392 ns, Q3 = 6.446 ns, Max = 6.501 ns
+IQR = 0.079 ns, LowerFence = 6.250 ns, UpperFence = 6.564 ns
+ConfidenceInterval = [4.940 ns; 7.884 ns] (CI 99.9%), Margin = 1.472 ns (22.95% of Mean)
+Skewness = 0.24, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[6.294 ns ; 6.441 ns) | @@
+[6.441 ns ; 6.575 ns) | @
+---------------------------------------------------
+
+// * Summary *
+
+BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
+AMD EPYC 9V45 4.28GHz, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.404
+  [Host]    : .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4
+  .NET 10.0 : .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4
+  ShortRun  : .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4
+
+
+| Method                    | Job       | Runtime   | IterationCount | LaunchCount | WarmupCount | Mean         | Error       | StdDev     | Ratio | RatioSD | Gen0   | Gen1   | Allocated | Alloc Ratio |
+|-------------------------- |---------- |---------- |--------------- |------------ |------------ |-------------:|------------:|-----------:|------:|--------:|-------:|-------:|----------:|------------:|
+| ValidateFromString        | .NET 10.0 | .NET 10.0 | Default        | Default     | Default     | 3,457.807 ns |  66.6852 ns | 79.3840 ns |     ? |       ? | 4.5013 | 0.8965 |   75680 B |           ? |
+| ValidateFromStream        | .NET 10.0 | .NET 10.0 | Default        | Default     | Default     | 4,169.920 ns |  80.6899 ns | 99.0945 ns |     ? |       ? | 6.4697 | 1.6098 |  108528 B |           ? |
+| ValidateFromSpan          | .NET 10.0 | .NET 10.0 | Default        | Default     | Default     | 3,913.115 ns |  35.5224 ns | 31.4896 ns |     ? |       ? | 6.4697 | 1.6098 |  108616 B |           ? |
+| CacheLookupContainsSchema | .NET 10.0 | .NET 10.0 | Default        | Default     | Default     |     6.475 ns |   0.0783 ns |  0.0654 ns |     ? |       ? |      - |      - |         - |           ? |
+| ValidateFromString        | .NET 8.0  | .NET 8.0  | Default        | Default     | Default     |           NA |          NA |         NA |     ? |       ? |     NA |     NA |        NA |           ? |
+| ValidateFromStream        | .NET 8.0  | .NET 8.0  | Default        | Default     | Default     |           NA |          NA |         NA |     ? |       ? |     NA |     NA |        NA |           ? |
+| ValidateFromSpan          | .NET 8.0  | .NET 8.0  | Default        | Default     | Default     |           NA |          NA |         NA |     ? |       ? |     NA |     NA |        NA |           ? |
+| CacheLookupContainsSchema | .NET 8.0  | .NET 8.0  | Default        | Default     | Default     |           NA |          NA |         NA |     ? |       ? |     NA |     NA |        NA |           ? |
+| ValidateFromString        | .NET 9.0  | .NET 9.0  | Default        | Default     | Default     |           NA |          NA |         NA |     ? |       ? |     NA |     NA |        NA |           ? |
+| ValidateFromStream        | .NET 9.0  | .NET 9.0  | Default        | Default     | Default     |           NA |          NA |         NA |     ? |       ? |     NA |     NA |        NA |           ? |
+| ValidateFromSpan          | .NET 9.0  | .NET 9.0  | Default        | Default     | Default     |           NA |          NA |         NA |     ? |       ? |     NA |     NA |        NA |           ? |
+| CacheLookupContainsSchema | .NET 9.0  | .NET 9.0  | Default        | Default     | Default     |           NA |          NA |         NA |     ? |       ? |     NA |     NA |        NA |           ? |
+| ValidateFromString        | ShortRun  | .NET 10.0 | 3              | 1           | 3           | 3,326.847 ns | 325.9412 ns | 17.8659 ns |     ? |       ? | 4.5013 | 0.8965 |   75680 B |           ? |
+| ValidateFromStream        | ShortRun  | .NET 10.0 | 3              | 1           | 3           | 3,937.366 ns |  60.4581 ns |  3.3139 ns |     ? |       ? | 6.4697 | 1.6098 |  108528 B |           ? |
+| ValidateFromSpan          | ShortRun  | .NET 10.0 | 3              | 1           | 3           | 3,851.823 ns | 448.8473 ns | 24.6028 ns |     ? |       ? | 6.4697 | 1.6098 |  108616 B |           ? |
+| CacheLookupContainsSchema | ShortRun  | .NET 10.0 | 3              | 1           | 3           |     6.412 ns |   1.4717 ns |  0.0807 ns |     ? |       ? |      - |      - |         - |           ? |
+
+Benchmarks with issues:
+  XmlValidationBenchmarks.ValidateFromString: .NET 8.0(Runtime=.NET 8.0, Toolchain=net8.0)
+  XmlValidationBenchmarks.ValidateFromStream: .NET 8.0(Runtime=.NET 8.0, Toolchain=net8.0)
+  XmlValidationBenchmarks.ValidateFromSpan: .NET 8.0(Runtime=.NET 8.0, Toolchain=net8.0)
+  XmlValidationBenchmarks.CacheLookupContainsSchema: .NET 8.0(Runtime=.NET 8.0, Toolchain=net8.0)
+  XmlValidationBenchmarks.ValidateFromString: .NET 9.0(Runtime=.NET 9.0, Toolchain=net9.0)
+  XmlValidationBenchmarks.ValidateFromStream: .NET 9.0(Runtime=.NET 9.0, Toolchain=net9.0)
+  XmlValidationBenchmarks.ValidateFromSpan: .NET 9.0(Runtime=.NET 9.0, Toolchain=net9.0)
+  XmlValidationBenchmarks.CacheLookupContainsSchema: .NET 9.0(Runtime=.NET 9.0, Toolchain=net9.0)
+
+// * Warnings *
+BaselineCustomAnalyzer
+  Summary -> A question mark '?' symbol indicates that it was not possible to compute the (Ratio, RatioSD, Alloc Ratio) column(s) because the baseline or benchmark could not be found, or the baseline value is too close to zero.
+
+// * Hints *
+Outliers
+  XmlValidationBenchmarks.ValidateFromString: .NET 10.0        -> 1 outlier  was  removed (3.75 μs)
+  XmlValidationBenchmarks.ValidateFromStream: .NET 10.0        -> 1 outlier  was  removed (4.55 μs)
+  XmlValidationBenchmarks.ValidateFromSpan: .NET 10.0          -> 1 outlier  was  removed (4.08 μs)
+  XmlValidationBenchmarks.CacheLookupContainsSchema: .NET 10.0 -> 2 outliers were removed (7.91 ns, 8.12 ns)
+
+// * Legends *
+  Mean        : Arithmetic mean of all measurements
+  Error       : Half of 99.9% confidence interval
+  StdDev      : Standard deviation of all measurements
+  Ratio       : Mean of the ratio distribution ([Current]/[Baseline])
+  RatioSD     : Standard deviation of the ratio distribution ([Current]/[Baseline])
+  Gen0        : GC Generation 0 collects per 1000 operations
+  Gen1        : GC Generation 1 collects per 1000 operations
+  Allocated   : Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)
+  Alloc Ratio : Allocated memory ratio distribution ([Current]/[Baseline])
+  1 ns        : 1 Nanosecond (0.000000001 sec)
+
+// * Diagnostic Output - MemoryDiagnoser *
+
+
+// ***** BenchmarkRunner: End *****
+Run time: 00:01:45 (105.16 sec), executed benchmarks: 8
+
+Global total time: 00:01:54 (114.96 sec), executed benchmarks: 8
+// * Artifacts cleanup *
+Artifacts cleanup is finished
