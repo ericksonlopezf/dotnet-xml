@@ -58,10 +58,10 @@ Rationale for the default:
 
 - When `IncludeWarnings = false` (default), schema warnings are invisible. Developers must opt-in to see them.
 - Warning messages are appended to the error description string (same field as errors). No separate warning collection in `Result<bool>`.
-  - A future `Result<ValidationReport>` (planned for v2.0) would provide distinct `Errors` and `Warnings` collections.
+  - A separate `Result<ValidationReport>` contract was evaluated and not adopted in the v1.0/v2.0 API; `Result<bool>` remains the canonical validation return type.
 
 ### Rejected alternatives
 
 - **Always capture warnings:** Rejected. Would be a breaking change for consumers relying on clean pass/fail behavior.
-- **Separate `IList<string> Warnings` out-param:** Rejected. Does not fit the `Result<T>` return type contract. Deferred to v2.0 `Result<ValidationReport>`.
+- **Separate `IList<string> Warnings` out-param:** Rejected. Does not fit the `Result<T>` return type contract.
 - **Warning-specific event:** Rejected. Adds complexity without benefit over the options pattern.

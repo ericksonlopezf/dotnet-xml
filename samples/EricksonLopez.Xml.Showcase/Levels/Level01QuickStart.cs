@@ -7,9 +7,6 @@ using EricksonLopez.Xml.Validation;
 
 namespace EricksonLopez.Xml.Showcase.Levels;
 
-/// <summary>
-/// Demonstrates minimal standalone XML schema validation and caching without dependency injection.
-/// </summary>
 public static class Level01QuickStart
 {
     private const string TargetNamespace = "https://ericksonlopez.dev/schemas/orders";
@@ -50,10 +47,6 @@ public static class Level01QuickStart
         </Order>
         """;
 
-    /// <summary>
-    /// Executes the quick start showcase demonstration asynchronously.
-    /// </summary>
-    /// <returns>A task representing the asynchronous operation.</returns>
     public static Task RunAsync()
     {
         Console.WriteLine("\n================================================================================");

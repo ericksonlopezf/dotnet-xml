@@ -15,19 +15,19 @@ Architectural design principles, system invariants, boundaries, and internal rel
 ```mermaid
 graph TD
     subgraph SolutionProjects ["Solution Projects (EricksonLopez.Xml.slnx)"]
-        Core["src/EricksonLopez.Xml.Validation\n(Core NuGet Library - net8.0;net9.0;net10.0)"]
+        Core["src/EricksonLopez.Xml.Validation\n(Core NuGet Library - net10.0)"]
         Showcase["samples/EricksonLopez.Xml.Showcase\n(Interactive Reference Showcase - net10.0)"]
-        Tests["tests/EricksonLopez.Xml.Validation.Tests\n(Unit & Integration Suite - net8.0;net9.0;net10.0)"]
-        ArchTests["tests/EricksonLopez.Xml.Validation.ArchitectureTests\n(NetArchTest Architecture Suite - net8.0;net9.0;net10.0)"]
+        Tests["tests/EricksonLopez.Xml.Validation.Tests\n(Unit & Integration Suite - net10.0)"]
+        ArchTests["tests/EricksonLopez.Xml.Validation.ArchitectureTests\n(System.Reflection Architecture Suite - net10.0)"]
         AotTest["tests/EricksonLopez.Xml.Validation.AotTest\n(Native AOT Smoke Test Executable - net10.0)"]
         Benchmarks["benchmarks/EricksonLopez.Xml.Validation.Benchmarks\n(BenchmarkDotNet Suite - net10.0)"]
     end
 
     subgraph DirectDependencies ["Direct NuGet Dependencies (Central Package Management)"]
-        ResultPkg["EricksonLopez.Result (v2.0.0)"]
-        DiAbstractions["Microsoft.Extensions.DependencyInjection.Abstractions (v10.0.11)"]
-        LoggingAbstractions["Microsoft.Extensions.Logging.Abstractions (v10.0.11)"]
-        OptionsPkg["Microsoft.Extensions.Options (v10.0.11)"]
+        ResultPkg["EricksonLopez.Result (v4.0.0)"]
+        DiAbstractions["Microsoft.Extensions.DependencyInjection.Abstractions (v10.0.12)"]
+        LoggingAbstractions["Microsoft.Extensions.Logging.Abstractions (v10.0.12)"]
+        OptionsPkg["Microsoft.Extensions.Options (v10.0.12)"]
     end
 
     Showcase --> Core
@@ -64,8 +64,8 @@ The architectural decisions governing `EricksonLopez.Xml.Validation` are formali
 | [**ADR-012**](adr/adr-012-error-taxonomy-code-structure.md) | Structured Error Taxonomy | Standardized error codes (`XmlValidation.SchemaNotRegistered`, `XmlValidation.SchemaViolation`, `XmlValidation.XmlMalformed`). |
 | [**ADR-013**](adr/adr-013-thread-safe-precompiled-schema-cache.md) | Thread-Safe Precompiled Schema Cache | Atomic precompilation and immutable cache entries guarantee thread safety under extreme concurrent load. |
 | [**ADR-014**](adr/adr-014-benchmark-regression-policy.md) | Continuous Benchmark Regression Policy | Pull requests must maintain zero heap allocations on hot paths and $\le 5\%$ latency variance vs baseline. |
-| [**ADR-015**](adr/adr-015-multi-targeting-strategy.md) | Multi-Targeting Strategy | Native targeting for `.NET 8.0`, `.NET 9.0`, and `.NET 10.0` with identical API surface and feature parity. |
-| [**ADR-016**](adr/adr-016-architecture-testing-and-ci-cd-quality-gates.md) | Architecture Testing Suite & CI/CD Gates | NetArchTest rules enforce type sealing, interface naming, namespace isolation, and zero `[Obsolete]` APIs. |
+| [**ADR-015**](adr/adr-015-multi-targeting-strategy.md) | Pure `.NET 10 LTS` Runtime Floor | Exclusive targeting for `.NET 10.0 LTS` (`net10.0`) with C# 14, zero legacy polyfills, and deterministic Native AOT parity. |
+| [**ADR-016**](adr/adr-016-architecture-testing-and-ci-cd-quality-gates.md) | Architecture Testing Suite & CI/CD Gates | Deterministic BCL `System.Reflection` and `System.Reflection.Metadata` rules enforce type sealing, interface naming, namespace isolation, dependency hygiene, and zero `[Obsolete]` APIs. |
 | [**ADR-017**](adr/adr-017-extensibility-boundary-and-schema-cache-contract-segregation.md) | Extensibility Boundary & Schema Cache Segregation | Segregates public `IXmlSchemaCache` from internal `IXmlSchemaSetProvider` to preserve cache immutability and Anti-XXE invariants. |
 
 ---

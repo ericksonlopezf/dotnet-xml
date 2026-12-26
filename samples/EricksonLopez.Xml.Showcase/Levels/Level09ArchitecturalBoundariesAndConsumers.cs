@@ -4,14 +4,12 @@ using System.IO;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Xml;
 using EricksonLopez.Result;
 using EricksonLopez.Xml.Validation;
 
 namespace EricksonLopez.Xml.Showcase.Levels;
 
-/// <summary>
-/// Demonstrates message-driven pipeline integration and architectural boundary composition.
-/// </summary>
 public static class Level09ArchitecturalBoundariesAndConsumers
 {
     private const string TargetNamespace = "https://ericksonlopez.dev/schemas/orders";
@@ -32,10 +30,6 @@ public static class Level09ArchitecturalBoundariesAndConsumers
         </xs:schema>
         """;
 
-    /// <summary>
-    /// Executes the architectural boundaries showcase demonstration asynchronously.
-    /// </summary>
-    /// <returns>A task representing the asynchronous operation.</returns>
     public static async Task RunAsync()
     {
         Console.WriteLine("\n================================================================================");
@@ -73,10 +67,6 @@ public static class Level09ArchitecturalBoundariesAndConsumers
         Console.WriteLine("\n✔ Level 09 completed successfully.\n");
     }
 
-    /// <summary>
-    /// Simulates a message queue consumer composing <see cref="IXmlSchemaValidator"/> as an ingress filter.
-    /// Encapsulated privately inside Level09 to enforce One-Type-Per-File.
-    /// </summary>
     private sealed class MessageQueueXmlConsumer
     {
         private readonly IXmlSchemaValidator _validator;
@@ -101,7 +91,16 @@ public static class Level09ArchitecturalBoundariesAndConsumers
                 return validationResult;
             }
 
-            Console.WriteLine("    [QueueConsumer] Message verified conforming to XSD schema. Accepted for domain processing.");
+            // Step 2: Because CloseInput = false, the stream remains open and can be rewound for downstream consumers
+            stream.Position = 0;
+            using var downstreamReader = XmlReader.Create(stream, new XmlReaderSettings
+            {
+                DtdProcessing = DtdProcessing.Prohibit,
+                XmlResolver = null
+            });
+            downstreamReader.MoveToContent();
+
+            Console.WriteLine($"    [QueueConsumer] Message verified conforming to XSD schema and rewound for downstream consumer (Root='<Order>': {downstreamReader.LocalName}).");
             return Result<bool>.Success(true);
         }
     }

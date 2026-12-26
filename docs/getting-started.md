@@ -6,7 +6,7 @@ A step-by-step developer guide for architects and software engineers integrating
 
 ## 1. Prerequisites
 
-- **.NET SDK:** Version 8.0, 9.0, or 10.0 installed.
+- **.NET SDK:** .NET 10.0 LTS (`net10.0`) SDK installed.
 - **NuGet Package:** `EricksonLopez.Xml.Validation`.
 
 Install the package via the .NET CLI:

@@ -11,19 +11,18 @@ High-throughput systems processing tens of thousands of XML messages per minute 
 In standard BCL usage, developers frequently construct and compile `XmlSchemaSet` instances per request:
 
 ```csharp
-// ANTI-PATTERN: Recompiles schema graph on every incoming request
-using var reader = new StringReader(xsdContent);
-using var xmlReader = XmlReader.Create(reader);
-var set = new XmlSchemaSet { XmlResolver = null };
-set.Add(targetNamespace, xmlReader);
-set.Compile(); // Up to 47 ms per 1,000 iterations wasted in CPU
+// ANTI-PATTERN: Recompiles schema graph on every incoming request (even with Anti-XXE enforced)
+var adHocCache = new XmlSchemaCache();
+adHocCache.RegisterSchema(targetNamespace, xsdContent);
+var adHocValidator = new XmlSchemaValidator(adHocCache);
+adHocValidator.Validate(sampleXml, targetNamespace); // ~14.0 us and ~79 KB allocated per call
 ```
 
-With `IXmlSchemaCache`:
+With precompiled `IXmlSchemaCache`:
 ```csharp
 // BEST PRACTICE: Compiled once at boot, lock-free O(1) concurrent reuse
 cache.RegisterSchema(targetNamespace, xsdContent);
-validator.Validate(sampleXml, targetNamespace); // ~9 ms per 1,000 iterations (5x to 100x faster)
+validator.Validate(sampleXml, targetNamespace); // ~1.6 us and ~6.1 KB on Stream/Span (~8.8x faster)
 ```
 
 ---
@@ -40,7 +39,7 @@ ReadOnlySpan<byte> utf8Bytes = messageBuffer.Span;
 Result<bool> result = validator.Validate(utf8Bytes, targetNamespace);
 ```
 
-- **Heap Allocation Profile**: **0 B** managed-string allocations on hot paths. BCL `XmlReader` internal parsing buffers (~2.16 KB Gen 0) still apply.
+- **Heap Allocation Profile**: **0 B** managed-string or payload buffer copies on hot paths. BCL `XmlReader` internal parsing buffers (`~6.18 KB` Gen 0 on .NET 10 vs `~13.55 KB` for `Validate(string)`) still apply.
 - **Large Object Heap (LOH)**: Prevents multi-megabyte XML payloads from fragmenting Gen 2 / LOH.
 
 ---

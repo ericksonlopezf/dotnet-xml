@@ -7,7 +7,7 @@ using Xunit;
 
 namespace EricksonLopez.Xml.Validation.Tests;
 
-public class ConcurrencyRegressionTests
+public sealed class ConcurrencyRegressionTests
 {
     private const string TargetNamespace = "http://ericksonlopez.dev/xml/concurrency";
     private const string ValidXml = """

@@ -15,13 +15,8 @@ using static EricksonLopez.Xml.Validation.Tests.Common.XmlTestSamples;
 
 namespace EricksonLopez.Xml.Validation.Tests;
 
-/// <summary>
-/// Verifies schema set compilation, caching, retrieval, and concurrency behavior of <see cref="XmlSchemaCache"/>.
-/// </summary>
 public sealed class XmlSchemaCacheTests
 {
-
-    // ─── RegisterSchema (string) ───────────────────────────────────────────────
 
     [Fact]
     public void RegisterSchema_String_RegistersAndCanRetrieve()
@@ -94,8 +89,6 @@ public sealed class XmlSchemaCacheTests
         act.Should().Throw<XmlSchemaException>();
     }
 
-    // ─── RegisterSchema (Stream) ───────────────────────────────────────────────
-
     [Fact]
     public void RegisterSchema_Stream_RegistersSuccessfully()
     {
@@ -134,8 +127,6 @@ public sealed class XmlSchemaCacheTests
         var ex = act.Should().Throw<ArgumentNullException>().Which;
         ex.ParamName.Should().Be("targetNamespace");
     }
-
-    // ─── RegisterSchema (ReadOnlySpan<byte>) ──────────────────────────────────
 
     [Fact]
     public void RegisterSchema_Utf8Span_RegistersSuccessfully()
@@ -183,8 +174,6 @@ public sealed class XmlSchemaCacheTests
             // Expected: Empty span causes underlying reader to throw XmlException as documented in IXmlSchemaCache
         }
     }
-
-    // ─── RegisterSchemaFile ───────────────────────────────────────────────────
 
     [Fact]
     public void RegisterSchemaFile_NonExistentFile_ThrowsFileNotFoundException()
@@ -313,8 +302,6 @@ public sealed class XmlSchemaCacheTests
         var ex = act.Should().Throw<ArgumentNullException>().Which;
         ex.ParamName.Should().Be("searchPattern");
     }
-
-    // ─── RegisterSchemasFromDirectory ─────────────────────────────────────────
 
     [Fact]
     public void RegisterSchemasFromDirectory_NonExistentDirectory_ThrowsDirectoryNotFoundException()
@@ -508,8 +495,6 @@ public sealed class XmlSchemaCacheTests
         }
     }
 
-    // ─── TryGetSchemaSet ──────────────────────────────────────────────────────
-
     [Fact]
     public void TryGetSchemaSet_RegisteredSchema_ReturnsTrueAndSchemaSet()
     {
@@ -544,8 +529,6 @@ public sealed class XmlSchemaCacheTests
         ex.ParamName.Should().Be("targetNamespace");
     }
 
-    // ─── ContainsSchema ───────────────────────────────────────────────────────
-
     [Fact]
     public void ContainsSchema_RegisteredNamespace_ReturnsTrue()
     {
@@ -573,8 +556,6 @@ public sealed class XmlSchemaCacheTests
         var ex = act.Should().Throw<ArgumentNullException>().Which;
         ex.ParamName.Should().Be("targetNamespace");
     }
-
-    // ─── Count & Clear ────────────────────────────────────────────────────────
 
     [Fact]
     public void Count_EmptyCache_IsZero()
@@ -604,8 +585,6 @@ public sealed class XmlSchemaCacheTests
 
         act.Should().NotThrow();
     }
-
-    // ─── Thread-Safety (Concurrency) ──────────────────────────────────────────
 
     [Fact]
     public void RegisterSchema_ConcurrentReads_AllSucceed()
@@ -930,8 +909,6 @@ public sealed class XmlSchemaCacheTests
             if (Directory.Exists(tempDir)) Directory.Delete(tempDir, true);
         }
     }
-
-    // ─── IsRootElementDeclared & Defensive Resolver Neutralization ────────────
 
     [Fact]
     public void IsRootElementDeclared_DeclaredElement_ReturnsTrue()

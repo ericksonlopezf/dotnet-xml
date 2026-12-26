@@ -1,7 +1,9 @@
 // Copyright © Erickson Lopez. MIT License.
 using System;
 using System.IO;
+using System.Text.Json;
 using System.Threading.Tasks;
+using EricksonLopez.Xml.Showcase.Support;
 using EricksonLopez.Xml.Validation;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -9,10 +11,6 @@ using Microsoft.Extensions.Options;
 
 namespace EricksonLopez.Xml.Showcase.Levels;
 
-/// <summary>
-/// Demonstrates dependency injection integration, logging configuration, validation options tuning,
-/// and the full configuration surface of XmlValidationOptions including all five configurable properties.
-/// </summary>
 public static class Level02FullConfiguration
 {
     private const string TargetNamespace = "https://ericksonlopez.dev/schemas/appconfig";
@@ -42,17 +40,12 @@ public static class Level02FullConfiguration
         </AppConfiguration>
         """;
 
-    /// <summary>
-    /// Executes the full configuration showcase demonstration asynchronously.
-    /// </summary>
-    /// <returns>A task representing the asynchronous operation.</returns>
     public static Task RunAsync()
     {
         Console.WriteLine("\n================================================================================");
         Console.WriteLine("  LEVEL 02: FULL CONFIGURATION AND DEPENDENCY INJECTION");
         Console.WriteLine("================================================================================\n");
 
-        // ── Step 1 ────────────────────────────────────────────────────────────────
         // AddXmlValidation(Action<XmlValidationOptions>) — custom configuration delegate
         Console.WriteLine("[1] AddXmlValidation(Action<XmlValidationOptions>) — custom configuration delegate:");
         Console.WriteLine("    Registering IXmlSchemaCache + IXmlSchemaValidator as Singletons with custom options...");
@@ -82,7 +75,6 @@ public static class Level02FullConfiguration
 
         using var serviceProvider = services.BuildServiceProvider();
 
-        // ── Step 2 ────────────────────────────────────────────────────────────────
         // Verifying service registrations and Singleton lifecycle guarantee
         Console.WriteLine("\n[2] Verifying Singleton lifecycle guarantee (same instance across DI scopes):");
         using (var scope1 = serviceProvider.CreateScope())
@@ -100,16 +92,14 @@ public static class Level02FullConfiguration
             Console.WriteLine($"    • IXmlSchemaValidator is Singleton across scopes: {sameValidator}");
         }
 
-        // ── Step 3 ────────────────────────────────────────────────────────────────
         // Registering the config schema from disk using RegisterSchemaFile (XmlSchemaCacheExtensions)
-        Console.WriteLine($"\n[3] Registering config.xsd from disk via RegisterSchemasFromDirectory...");
+        Console.WriteLine("\n[3] Registering config.xsd from disk via RegisterSchemaFile...");
         var cache = serviceProvider.GetRequiredService<IXmlSchemaCache>();
         var schemasDir = Path.Combine(AppContext.BaseDirectory, "Schemas");
         cache.RegisterSchemaFile(TargetNamespace, Path.Combine(schemasDir, "config.xsd"));
         var hasRoot = cache.IsRootElementDeclared(TargetNamespace, "AppConfiguration", TargetNamespace);
         Console.WriteLine($"    Schema registered. Total schemas in cache: {cache.Count}, IsRootElementDeclared: {hasRoot}");
 
-        // ── Step 4 ────────────────────────────────────────────────────────────────
         // Validation against the full on-disk config.xsd schema
         Console.WriteLine("\n[4] Validating conforming AppConfiguration document (all fields including LogLevel and FeatureToggles):");
         var validator = serviceProvider.GetRequiredService<IXmlSchemaValidator>();
@@ -124,7 +114,6 @@ public static class Level02FullConfiguration
             Console.WriteLine($"    Detail: {invalidResult.Error.Description}");
         }
 
-        // ── Step 5 ────────────────────────────────────────────────────────────────
         // AddXmlValidation() — no-argument overload using IOptions<XmlValidationOptions>
         Console.WriteLine("\n[5] AddXmlValidation() — no-argument overload with IOptions<XmlValidationOptions> pipeline:");
         Console.WriteLine("    When called without a delegate, options are resolved from the DI Options pipeline.");
@@ -150,9 +139,8 @@ public static class Level02FullConfiguration
         var resultB = validatorB.Validate(ValidConfigXml, TargetNamespace);
         Console.WriteLine($"    Validation result: IsSuccess={resultB.IsSuccess}");
 
-        // ── Step 6 ────────────────────────────────────────────────────────────────
-        // Complete XmlValidationOptions surface documentation
-        Console.WriteLine("\n[6] Complete XmlValidationOptions configuration surface (5 properties):");
+        // Complete XmlValidationOptions surface documentation & Native AOT JsonSerializerContext
+        Console.WriteLine("\n[6] Complete XmlValidationOptions configuration surface (5 properties) & Native AOT JSON:");
         Console.WriteLine("    • IncludeWarnings = true|false  : Captures XSD warnings with '[Warning]' prefix. Default: false.");
         Console.WriteLine("                                      If TreatWarningsAsErrors=true, always returns true (no silent drop).");
         Console.WriteLine("    • TreatWarningsAsErrors = true  : Any XSD schema warning becomes a validation failure. Default: false.");
@@ -160,6 +148,21 @@ public static class Level02FullConfiguration
         Console.WriteLine("    • MaxErrors = N                 : Max errors + warnings collected. Prevents memory exhaustion. Default: 100.");
         Console.WriteLine("    • ProcessInlineSchema = false   : Prohibit inline schemas by default (schema poisoning defense). Default: false.");
         Console.WriteLine("                                      Set true ONLY when processing documents with trusted inline schemas.");
+
+        var aotReport = new ValidationReportDto(
+            Level: "Level02",
+            TargetNamespace: TargetNamespace,
+            IsSuccess: resultB.IsSuccess,
+            ErrorCode: resultB.IsFailure ? resultB.Error.Code : null,
+            ErrorDescription: resultB.IsFailure ? resultB.Error.Description : null,
+            Options: new OptionsSnapshotDto(
+                resolvedOptions.IncludeWarnings,
+                resolvedOptions.TreatWarningsAsErrors,
+                resolvedOptions.MaxCharactersInDocument,
+                resolvedOptions.MaxErrors,
+                resolvedOptions.ProcessInlineSchema));
+        string aotJson = JsonSerializer.Serialize(aotReport, ShowcaseJsonContext.Default.ValidationReportDto);
+        Console.WriteLine($"    • Native AOT JsonSerializerContext report: {aotJson}");
 
         Console.WriteLine("\n✔ Level 02 completed successfully.\n");
         return Task.CompletedTask;

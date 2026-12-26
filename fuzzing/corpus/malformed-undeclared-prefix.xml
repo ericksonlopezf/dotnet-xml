@@ -1,0 +1,4 @@
+<inv:Invoice xmlns="http://ericksonlopez.dev/invoice">
+  <inv:Id>INV-UNDECLARED-PREFIX</inv:Id>
+  <Total>100.00</Total>
+</inv:Invoice>

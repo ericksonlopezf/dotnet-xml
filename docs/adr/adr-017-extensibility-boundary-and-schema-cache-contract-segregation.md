@@ -35,7 +35,8 @@ We establish an explicit architectural segregation between public cache manageme
      `"The provided IXmlSchemaCache instance (...) must implement the internal IXmlSchemaSetProvider interface to be used by the validator."`
 
 4. **Extensibility Guidance:**
-   - Consumers wishing to augment caching (e.g., telemetry, logging, metrics) should decorate `IXmlSchemaValidator` or wrap `IXmlSchemaCache` while preserving the standard cache engine, as demonstrated in Showcase Level 08.
+   - Consumers wishing to add cross-cutting concerns (telemetry, logging, metrics, circuit breaking) to the validation pipeline must decorate **`IXmlSchemaValidator`**, as demonstrated in Showcase Level 08 (`AuditingXmlSchemaValidator`).
+   - Because `IXmlSchemaSetProvider` is assembly-`internal`, an external decorator or mock implementing only `IXmlSchemaCache` **cannot** be passed to `XmlSchemaValidator` (doing so throws `InvalidOperationException` at runtime). External `IXmlSchemaCache` wrappers are strictly limited to standalone schema registration/inspection facades outside `XmlSchemaValidator`.
 
 ## Consequences
 

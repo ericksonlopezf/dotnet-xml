@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Invoice xmlns="http://ericksonlopez.dev/invoice" id="INV-CORPUS-COMPLEX-002">
+  <Id>INV-CORPUS-999-XYZ</Id>
+  <Total>145892.50</Total>
+  <!-- Optional metadata or comments -->
+</Invoice>

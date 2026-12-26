@@ -18,11 +18,11 @@ The .NET BCL (`System.Xml.Schema`) is **opt-in secure**: developers must explici
 
 ```csharp
 // Applied unconditionally in XmlSchemaValidator.CreateValidationSettings()
-new XmlReaderSettings
+var settings = new XmlReaderSettings
 {
-    DtdProcessing = DtdProcessing.Prohibit,  // Prohibits <!DOCTYPE ...>
+    DtdProcessing = DtdProcessing.Prohibit,  // Prohibits <!DOCTYPE> declarations
     XmlResolver   = null,                     // Disables external entity resolution
-    // ...
+    MaxCharactersInDocument = options.MaxCharactersInDocument
 };
 
 // Applied unconditionally in XmlSchemaCache when compiling schemas

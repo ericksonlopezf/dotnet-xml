@@ -12,13 +12,8 @@ using static EricksonLopez.Xml.Validation.Tests.Common.XmlTestSamples;
 
 namespace EricksonLopez.Xml.Validation.Tests;
 
-/// <summary>
-/// Verifies dependency injection registration, options configuration, and logging integration
-/// for <see cref="XmlValidationServiceCollectionExtensions"/>.
-/// </summary>
 public sealed class XmlValidationDiTests
 {
-    // ─── Service Registration ─────────────────────────────────────────────────
 
     [Fact]
     public void AddXmlValidation_RegistersIXmlSchemaCache()
@@ -118,8 +113,6 @@ public sealed class XmlValidationDiTests
         configureInvoked.Should().BeFalse();
     }
 
-    // ─── Options Overload ─────────────────────────────────────────────────────
-
     [Fact]
     public void AddXmlValidation_WithConfigure_RegistersValidator()
     {
@@ -176,8 +169,6 @@ public sealed class XmlValidationDiTests
         invalidResult.Error.Code.Should().Be("XmlValidation.SchemaViolation");
     }
 
-    // ─── Logger Integration ───────────────────────────────────────────────────
-
     [Fact]
     public void AddXmlValidation_WithLoggerRegistered_ValidatorReceivesLogger()
     {
@@ -212,8 +203,6 @@ public sealed class XmlValidationDiTests
 
         result.IsSuccess.Should().BeTrue();
     }
-
-    // ─── End-to-End Validation via DI ─────────────────────────────────────────
 
     [Fact]
     public void DI_EndToEnd_WithCustomOptionsAndLogger_ValidatesCorrectly()

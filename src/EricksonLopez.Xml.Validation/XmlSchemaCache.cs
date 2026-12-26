@@ -34,6 +34,11 @@ public sealed class XmlSchemaCache : IXmlSchemaCache, IXmlSchemaSetProvider
         ArgumentNullException.ThrowIfNull(xsdContent);
 
         using var reader = new StringReader(xsdContent);
+        if (reader.Peek() == '\uFEFF')
+        {
+            _ = reader.Read();
+        }
+
         using var xmlReader = XmlReader.Create(reader, CreateSafeReaderSettings());
 
         var schemaSet = new XmlSchemaSet { XmlResolver = null };
@@ -59,7 +64,7 @@ public sealed class XmlSchemaCache : IXmlSchemaCache, IXmlSchemaSetProvider
     }
 
     /// <inheritdoc/>
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Major Vulnerability", "S6640:Avoid using unsafe code blocks", Justification = "UnmanagedMemoryStream over ReadOnlySpan is required for zero-allocation schema compilation.")]
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Major Vulnerability", "S6640:Avoid using unsafe code blocks", Justification = "Pinned UnmanagedMemoryStream over ReadOnlySpan<byte> avoids intermediate managed byte[] payload copy before XmlReader schema compilation.")]
     public unsafe void RegisterSchema(string targetNamespace, ReadOnlySpan<byte> utf8Xsd)
     {
         ArgumentNullException.ThrowIfNull(targetNamespace);
@@ -80,16 +85,21 @@ public sealed class XmlSchemaCache : IXmlSchemaCache, IXmlSchemaSetProvider
     }
 
 
-    bool IXmlSchemaSetProvider.TryGetSchemaSet(string targetNamespace, out XmlSchemaSet? schemaSet)
+    bool IXmlSchemaSetProvider.TryGetSchemaSet(
+        string targetNamespace,
+        out XmlSchemaSet? schemaSet,
+        out HashSet<(string LocalName, string NamespaceUri)>? globalElements)
     {
         ArgumentNullException.ThrowIfNull(targetNamespace);
         if (_cache.TryGetValue(targetNamespace, out var entry))
         {
             schemaSet = entry.SchemaSet;
+            globalElements = entry.GlobalElements;
             return true;
         }
 
         schemaSet = null;
+        globalElements = null;
         return false;
     }
 

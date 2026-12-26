@@ -22,16 +22,16 @@ graph TB
     subgraph CoreEngine ["Validation Engine (EricksonLopez.Xml.Validation)"]
         Validator["IXmlSchemaValidator\n(XmlSchemaValidator - Singleton)"]
         Cache["IXmlSchemaCache\n(XmlSchemaCache - Singleton)"]
-        Dict[("ConcurrentDictionary\n<targetNamespace, XmlSchemaSet>")]
+        Dict[("ConcurrentDictionary\n&lt;targetNamespace, XmlSchemaSet&gt;")]
         SafeSettings["XmlReaderSettings\n(DtdProcessing.Prohibit\nXmlResolver = null)"]
     end
 
     subgraph Observability ["Observability & Diagnostics"]
-        Logger["ILogger<XmlSchemaValidator>\n[LoggerMessage] EventIds 1001-1005"]
+        Logger["ILogger&lt;XmlSchemaValidator&gt;\n[LoggerMessage] EventIds 1001-1005"]
     end
 
     subgraph OutputContract ["Output Contract"]
-        Result["Result<bool>\nSuccess(true) | Failure(Error)"]
+        Result["Result&lt;bool&gt;\nSuccess(true) | Failure(Error)"]
     end
 
     ClientApp -->|"Injects"| Validator
@@ -60,7 +60,7 @@ flowchart TD
 
     CheckCache -- "Yes" --> PrepSettings["Configure XmlReaderSettings:\n• DtdProcessing = Prohibit (Anti-XXE)\n• XmlResolver = null\n• ValidationType = Schema\n• Schemas = XmlSchemaSet\n• MaxCharactersInDocument\n• Attach ValidationEventHandler"]
 
-    PrepSettings --> CreateReader["Create XmlReader over Input\n(String / Stream / ReadOnlySpan<byte>)"]
+    PrepSettings --> CreateReader["Create XmlReader over Input\n(String / Stream / ReadOnlySpan&lt;byte&gt;)"]
     CreateReader --> ReadLoop{"XmlReader.Read()\n/ ReadAsync()"}
 
     ReadLoop -- "XmlException\n(Syntax error, DTD, or DoS limit)" --> RetMalformed["Return Error.Validation\n'XmlValidation.XmlMalformed'\n(EventId 1005)"]
@@ -84,7 +84,7 @@ flowchart TD
     ReadLoop -- "End of Document (EOF)" --> EvaluateErrors{"Errors > 0 OR\n(TreatWarningsAsErrors && Warnings > 0)?"}
 
     EvaluateErrors -- "Yes" --> RetViolation["Return Error.Validation\n'XmlValidation.SchemaViolation'\n(EventId 1002)"]
-    EvaluateErrors -- "No" --> RetSuccess["Return Result<bool>.Success(true)\n(EventId 1003)"]
+    EvaluateErrors -- "No" --> RetSuccess["Return Result&lt;bool&gt;.Success(true)\n(EventId 1003)"]
 
     RetViolation --> Done
     RetSuccess --> Done
@@ -147,37 +147,37 @@ Formal state transitions representing an in-flight validation request:
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Received: Validate(input, ns)
-    Received --> CheckingCache: Query IXmlSchemaCache
+    [*] --> Received: "Validate(input, ns)"
+    Received --> CheckingCache: "Query IXmlSchemaCache"
 
-    CheckingCache --> SchemaNotRegistered: Schema not found in cache
-    SchemaNotRegistered --> [*]: Returns Error.NotFound
+    CheckingCache --> SchemaNotRegistered: "Schema not found in cache"
+    SchemaNotRegistered --> [*]: "Returns Error.NotFound"
 
-    CheckingCache --> InitializingReader: Precompiled SchemaSet resolved
-    InitializingReader --> ParsingNodes: Anti-XXE XmlReaderSettings applied
+    CheckingCache --> InitializingReader: "Precompiled SchemaSet resolved"
+    InitializingReader --> ParsingNodes: "Anti-XXE XmlReaderSettings applied"
 
     state ParsingNodes {
         [*] --> ReadingNode
-        ReadingNode --> AccumulatingErrors: XSD validation error event
-        AccumulatingErrors --> ReadingNode: Continue stream
-        ReadingNode --> EvaluatingWarning: XSD warning event
-        EvaluatingWarning --> AccumulatingWarnings: IncludeWarnings = true
-        EvaluatingWarning --> ReadingNode: IncludeWarnings = false
+        ReadingNode --> AccumulatingErrors: "XSD validation error event"
+        AccumulatingErrors --> ReadingNode: "Continue stream"
+        ReadingNode --> EvaluatingWarning: "XSD warning event"
+        EvaluatingWarning --> AccumulatingWarnings: "IncludeWarnings = true"
+        EvaluatingWarning --> ReadingNode: "IncludeWarnings = false"
         AccumulatingWarnings --> ReadingNode
-        ReadingNode --> Malformed: DTD or syntax violation
-        ReadingNode --> Cancelled: CancellationToken triggered
-        ReadingNode --> Completed: EOF reached
+        ReadingNode --> Malformed: "DTD or syntax violation"
+        ReadingNode --> Cancelled: "CancellationToken triggered"
+        ReadingNode --> Completed: "EOF reached"
     }
 
-    Malformed --> [*]: Returns Error.Validation (XmlMalformed)
-    Cancelled --> [*]: Throws OperationCanceledException
+    Malformed --> [*]: "Returns Error.Validation (XmlMalformed)"
+    Cancelled --> [*]: "Throws OperationCanceledException"
     Completed --> EvaluatingResult
 
-    EvaluatingResult --> ValidationFailed: Errors > 0 or (TreatWarningsAsErrors && Warnings > 0)
-    EvaluatingResult --> ValidationSucceeded: No blocking errors or warnings
+    EvaluatingResult --> ValidationFailed: "Errors > 0 or (TreatWarningsAsErrors && Warnings > 0)"
+    EvaluatingResult --> ValidationSucceeded: "No blocking errors or warnings"
 
-    ValidationFailed --> [*]: Returns Error.Validation (SchemaViolation)
-    ValidationSucceeded --> [*]: Returns Result.Success(true)
+    ValidationFailed --> [*]: "Returns Error.Validation (SchemaViolation)"
+    ValidationSucceeded --> [*]: "Returns Result.Success(true)"
 ```
 
 ---
@@ -210,7 +210,7 @@ graph LR
     end
 
     subgraph ExternalEcosystem ["EricksonLopez Ecosystem"]
-        ResultPkg["EricksonLopez.Result\n(Result<T>, Error)"]
+        ResultPkg["EricksonLopez.Result\n(Result&lt;T&gt;, Error)"]
     end
 
     XmlCache -.->|"Implements"| IXmlCache

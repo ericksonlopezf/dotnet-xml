@@ -85,5 +85,16 @@ bool sameInstance = ReferenceEquals(cache1, cache2); // True
 
 ---
 
+## 5. Native AOT JSON Serialization (`ShowcaseJsonContext`)
+
+To keep diagnostic output 100% compatible with Native AOT and trimming, `Level 02` serializes `OptionsSnapshotDto` and `ValidationReportDto` using a source-generated `JsonSerializerContext`:
+
+```csharp
+string aotJson = JsonSerializer.Serialize(aotReport, ShowcaseJsonContext.Default.ValidationReportDto);
+```
+
+---
+
 ## Code Reference
 - [`Level02FullConfiguration.cs`](https://github.com/ericksonlopezf/dotnet-xml/blob/main/samples/EricksonLopez.Xml.Showcase/Levels/Level02FullConfiguration.cs)
+- [`ShowcaseJsonContext.cs`](https://github.com/ericksonlopezf/dotnet-xml/blob/main/samples/EricksonLopez.Xml.Showcase/Support/ShowcaseJsonContext.cs)

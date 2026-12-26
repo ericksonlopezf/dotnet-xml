@@ -20,15 +20,15 @@ In enterprise ingestion architectures (financial messaging, EDIFACT, invoice exc
 
 ```mermaid
 graph TD
-    Input[Incoming XML Payload: string / Stream / ReadOnlySpan byte] --> Gate[Anti-XXE Security Envelope Gate]
-    Gate --> SchemaLookup[Thread-Safe Precompiled Schema Cache Lookup]
-    SchemaLookup -->|Found| Validator[Stream / Unmanaged Memory Reader Validator]
-    SchemaLookup -->|Not Found| ErrNotFound[Result.Failure: SchemaNotRegistered]
-    Validator --> Parser[Non-Allocating Streaming XmlReader]
-    Parser --> InvariantCheck{Validation Errors or Warnings?}
-    InvariantCheck -->|Valid| Success[Result.Success true]
-    InvariantCheck -->|Malformed XML| ErrMalformed[Result.Failure: XmlMalformed Line/Pos]
-    InvariantCheck -->|Schema Violation| ErrSchema[Result.Failure: SchemaViolation]
+    Input["Incoming XML Payload (string / Stream / ReadOnlySpan&lt;byte&gt;)"] --> Gate["Anti-XXE Security Envelope Gate"]
+    Gate --> SchemaLookup["Thread-Safe Precompiled Schema Cache Lookup"]
+    SchemaLookup -->|"Found"| Validator["Stream / Unmanaged Memory Reader Validator"]
+    SchemaLookup -->|"Not Found"| ErrNotFound["Result.Failure (SchemaNotRegistered)"]
+    Validator --> Parser["Non-Allocating Streaming XmlReader"]
+    Parser --> InvariantCheck{"Validation Errors or Warnings?"}
+    InvariantCheck -->|"Valid"| Success["Result.Success (true)"]
+    InvariantCheck -->|"Malformed XML"| ErrMalformed["Result.Failure (XmlMalformed Line/Pos)"]
+    InvariantCheck -->|"Schema Violation"| ErrSchema["Result.Failure (SchemaViolation)"]
 ```
 
 ---

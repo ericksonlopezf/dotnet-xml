@@ -94,3 +94,4 @@ $RECYCLE.BIN/
 
 # Documentation & Generated Artifacts
 docs/*.html
+.agents/

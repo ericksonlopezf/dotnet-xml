@@ -1,6 +1,5 @@
 // Copyright © Erickson Lopez. MIT License.
 using System.Xml.Schema;
-using EricksonLopez.Xml.Validation;
 
 namespace EricksonLopez.Xml.Validation.Tests.Common;
 
@@ -10,7 +9,7 @@ internal static class XmlSchemaCacheTestExtensions
     {
         if (cache is IXmlSchemaSetProvider provider)
         {
-            return provider.TryGetSchemaSet(targetNamespace, out schemaSet);
+            return provider.TryGetSchemaSet(targetNamespace, out schemaSet, out _);
         }
 
         schemaSet = null;
@@ -21,7 +20,7 @@ internal static class XmlSchemaCacheTestExtensions
     {
         if (cache is IXmlSchemaSetProvider provider)
         {
-            return provider.TryGetSchemaSet(targetNamespace, out schemaSet);
+            return provider.TryGetSchemaSet(targetNamespace, out schemaSet, out _);
         }
 
         schemaSet = null;

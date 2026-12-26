@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Document Prologue Comment -->
+<?xml-stylesheet type="text/xsl" href="invoice.xsl"?>
+<Invoice xmlns="http://ericksonlopez.dev/invoice">
+  <!-- Inner Section Comment -->
+  <Id><![CDATA[INV-CDATA-<12345>&"'special]]></Id>
+  <Total>499.00</Total>
+  <?custom-instruction target="audit"?>
+  <!-- Trailing Comment -->
+</Invoice>

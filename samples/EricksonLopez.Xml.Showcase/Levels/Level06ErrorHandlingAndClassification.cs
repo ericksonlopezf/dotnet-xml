@@ -7,10 +7,6 @@ using EricksonLopez.Xml.Validation;
 
 namespace EricksonLopez.Xml.Showcase.Levels;
 
-/// <summary>
-/// Demonstrates failure taxonomy, structured error classification, Anti-XXE defense mechanisms,
-/// empty-payload detection, and the TreatWarningsAsErrors pathway.
-/// </summary>
 public static class Level06ErrorHandlingAndClassification
 {
     private const string TargetNamespace = "https://ericksonlopez.dev/schemas/orders";
@@ -65,10 +61,6 @@ public static class Level06ErrorHandlingAndClassification
         </ExtensibleMessage>
         """;
 
-    /// <summary>
-    /// Executes the error handling and security defenses showcase demonstration asynchronously.
-    /// </summary>
-    /// <returns>A task representing the asynchronous operation.</returns>
     public static Task RunAsync()
     {
         Console.WriteLine("\n================================================================================");
@@ -81,7 +73,6 @@ public static class Level06ErrorHandlingAndClassification
 
         var validator = new XmlSchemaValidator(cache);
 
-        // ── Error 1: XmlValidation.SchemaNotRegistered ────────────────────────────
         Console.WriteLine("[1] Error: Unregistered schema ('XmlValidation.SchemaNotRegistered')");
         var notFoundResult = validator.Validate("<Root />", "https://unregistered-namespace.org");
         Console.WriteLine($"    • IsFailure: {notFoundResult.IsFailure}");
@@ -89,21 +80,18 @@ public static class Level06ErrorHandlingAndClassification
         Console.WriteLine($"    • Code: {notFoundResult.Error.Code}");
         Console.WriteLine($"    • Description: {notFoundResult.Error.Description}\n");
 
-        // ── Error 2: XmlValidation.SchemaViolation ────────────────────────────────
         Console.WriteLine("[2] Error: Schema constraint violation ('XmlValidation.SchemaViolation')");
         var violationResult = validator.Validate(SchemaViolationXml, TargetNamespace);
         Console.WriteLine($"    • IsFailure: {violationResult.IsFailure}");
         Console.WriteLine($"    • Code: {violationResult.Error.Code}");
         Console.WriteLine($"    • Line/Column Detail: {violationResult.Error.Description}\n");
 
-        // ── Error 3: XmlValidation.XmlMalformed (syntactically broken document) ──
         Console.WriteLine("[3] Error: Syntactically malformed XML ('XmlValidation.XmlMalformed')");
         var malformedResult = validator.Validate(MalformedXml, TargetNamespace);
         Console.WriteLine($"    • IsFailure: {malformedResult.IsFailure}");
         Console.WriteLine($"    • Code: {malformedResult.Error.Code}");
         Console.WriteLine($"    • Detail: {malformedResult.Error.Description}\n");
 
-        // ── Error 4: XmlValidation.XmlMalformed (empty UTF-8 span) ───────────────
         Console.WriteLine("[4] Error: Empty UTF-8 payload ('XmlValidation.XmlMalformed' — ReadOnlySpan<byte>.Empty path)");
         Console.WriteLine("    Validate(ReadOnlySpan<byte>) returns XmlMalformed immediately when span is empty.");
         Console.WriteLine("    This prevents forwarding empty buffers from network pipelines to the XML parser.");
@@ -113,7 +101,6 @@ public static class Level06ErrorHandlingAndClassification
         Console.WriteLine($"    • Code: {emptyResult.Error.Code}");
         Console.WriteLine($"    • Detail: {emptyResult.Error.Description}\n");
 
-        // ── Security: XXE Injection (DTD + external entity) ──────────────────────
         Console.WriteLine("[5] Security: XXE Injection Attempt with DTD Definition");
         var xxeResult = validator.Validate(XxePayloadXml, TargetNamespace);
         Console.WriteLine($"    • Attack Neutralized: {xxeResult.IsFailure}");
@@ -121,7 +108,6 @@ public static class Level06ErrorHandlingAndClassification
         Console.WriteLine($"    • Security Message: {xxeResult.Error.Description}");
         Console.WriteLine("      (DtdProcessing.Prohibit immediately blocked DTD processing prior to entity resolution)\n");
 
-        // ── DoS Limit: MaxCharactersInDocument ───────────────────────────────────
         Console.WriteLine("[6] Demonstrating DoS Defense — MaxCharactersInDocument + MaxErrors:");
         var strictOptions = new XmlValidationOptions
         {
@@ -139,7 +125,6 @@ public static class Level06ErrorHandlingAndClassification
         Console.WriteLine($"      Assigned Code: {dosResult.Error.Code}");
         Console.WriteLine($"      Defense Detail: {dosResult.Error.Description}");
 
-        // ── TreatWarningsAsErrors pathway ─────────────────────────────────────────
         Console.WriteLine("\n[7] TreatWarningsAsErrors = true — using warnings.xsd (xs:any lax model):");
         Console.WriteLine("    The warnings.xsd schema uses xs:any with processContents='lax',");
         Console.WriteLine("    which may emit schema warnings on certain validators. This step configures");
@@ -169,20 +154,29 @@ public static class Level06ErrorHandlingAndClassification
             Console.WriteLine("      The TreatWarningsAsErrors pathway is still active and would fail if a warning were emitted.");
         }
 
-        // Demonstrate IncludeWarnings without TreatWarningsAsErrors (warnings captured but not fatal)
-        Console.WriteLine("\n[8] IncludeWarnings=true (without TreatWarningsAsErrors): warnings are informational only:");
+        // Demonstrate IncludeWarnings without TreatWarningsAsErrors (warnings captured on failure, non-fatal when valid)
+        Console.WriteLine("\n[8] IncludeWarnings=true (without TreatWarningsAsErrors): warnings are non-fatal on valid XML and appended on failure:");
         var infoOptions = new XmlValidationOptions
         {
             IncludeWarnings = true,
             TreatWarningsAsErrors = false
         };
-        Console.WriteLine($"    • IncludeWarnings={infoOptions.IncludeWarnings}, TreatWarningsAsErrors={infoOptions.TreatWarningsAsErrors}");
-        Console.WriteLine("""
-            Schema warnings are captured in the Error.Description with '[Warning]' prefix,
-              but IsFailure remains false — document is still considered valid.
-            """);
+        var infoValidator = new XmlSchemaValidator(cache, infoOptions);
+        var warningOnlyInfoResult = infoValidator.Validate(ExtensibleMessageXml, WarningsNamespace);
+        Console.WriteLine($"    • Warning-only document: IsSuccess={warningOnlyInfoResult.IsSuccess} (non-fatal warning does not fail validation)");
 
-        // ── File System Error: RegisterSchemaFile (FileNotFoundException) ─────────
+        const string warningPlusErrorXml = """
+            <?xml version="1.0" encoding="utf-8"?>
+            <ExtensibleMessage xmlns="https://ericksonlopez.dev/schemas/warnings">
+              <Payload>
+                <AnyElement xmlns="https://custom-extension.example">ExtensionData</AnyElement>
+              </Payload>
+            </ExtensibleMessage>
+            """;
+        var mixedInfoResult = infoValidator.Validate(warningPlusErrorXml, WarningsNamespace);
+        Console.WriteLine($"    • Mixed error + warning document: IsFailure={mixedInfoResult.IsFailure}");
+        Console.WriteLine($"      Description: {mixedInfoResult.Error.Description}");
+
         Console.WriteLine("\n[9] File System Errors — RegisterSchemaFile + RegisterSchemasFromDirectory:");
         Console.WriteLine("    XmlSchemaCacheExtensions throw typed BCL exceptions for missing paths (not Result<T>).");
         Console.WriteLine("    These exceptions occur at schema registration time (startup), not at validation time.");

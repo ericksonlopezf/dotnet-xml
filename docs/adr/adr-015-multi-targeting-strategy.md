@@ -1,30 +1,31 @@
-# ADR-015: Multi-Targeting Strategy (.NET 8.0, 9.0, 10.0)
+# ADR-015: Pure `.NET 10 LTS` (`net10.0`) Runtime Floor Strategy
 
-- **Status:** Accepted
-- **Date:** 2026-09-02
+- **Status:** Accepted (Amended for v2.0.0)
+- **Date:** 2026-09-02 (Amended: 2026-12-20)
 - **Deciders:** EricksonLopez.Xml.Validation Architecture Team
 
 ---
 
 ## Context
 
-Enterprise consumers adopt .NET Long Term Support (LTS) and Standard Term Support (STS) versions at differing cadences. Restricting the library exclusively to .NET 10 prevents adoption by enterprise teams still standardized on .NET 8 LTS or .NET 9.
+In `v1.0.0`, the library supported multiple runtime targets. Beginning with `v2.0.0`, the entire `EricksonLopez.*` ecosystem standardizes exclusively on `.NET 10 LTS` (`net10.0`) as a unified modern Long Term Support runtime floor to eliminate legacy conditional compilation branches, minimize build matrix complexity, and leverage C# 14 and `.NET 10` BCL primitives without polyfills.
 
 ## Decision
 
-The core library multi-targets:
+The core library and all verification suites target `.NET 10 LTS` exclusively:
 ```xml
-<TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+<TargetFramework>net10.0</TargetFramework>
 ```
-- All language features leverage C# latest (`<LangVersion>latest</LangVersion>`).
-- Package validation (`<EnablePackageValidation>true</EnablePackageValidation>`) ensures API surface symmetry across all target frameworks.
-- Test suites run across all target frameworks in CI.
+- All language features leverage C# 14 (`<LangVersion>14.0</LangVersion>`) and `<AnalysisLevel>10.0-recommended</AnalysisLevel>`.
+- Package validation (`<EnablePackageValidation>true</EnablePackageValidation>`) and deterministic builds ensure strict binary reproducibility.
+- Test, Native AOT smoke, and benchmark suites execute deterministically on `net10.0` in CI.
 
 ## Consequences
 
 ### Positive
-- Broad ecosystem compatibility across active .NET versions.
-- Ensures consumers on .NET 8 LTS benefit from modern memory safety and Anti-XXE protections without upgrading the entire host runtime.
+- Zero legacy polyfills or `#if` conditional runtime forks.
+- Faster, deterministic single-TFM CI, coverage, and mutation verification pipelines.
+- Full access to `.NET 10 LTS` runtime, JIT, and Native AOT optimizations.
 
 ### Negative
-- CI matrix build and test times increase proportionally to the number of target frameworks.
+- Consumers remaining on legacy pre-`.NET 10` runtimes continue using the `v1.x` release line until upgrading to `.NET 10 LTS`.

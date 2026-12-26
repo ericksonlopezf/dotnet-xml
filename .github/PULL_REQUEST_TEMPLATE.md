@@ -26,8 +26,8 @@ Briefly describe the motivation and context for this change. Include any relevan
 ## Quality Gates & Verification Checklist
 
 - [ ] **Build**: `dotnet build EricksonLopez.Xml.slnx -c Release` completes with 0 errors and 0 warnings (`TreatWarningsAsErrors` enabled).
-- [ ] **Automated Tests**: `dotnet test EricksonLopez.Xml.slnx -c Release` passes across .NET 8.0, 9.0, and 10.0.
-- [ ] **Architecture Rules**: NetArchTest suite passes (`EricksonLopez.Xml.Validation.ArchitectureTests`).
+- [ ] **Automated Tests**: `dotnet test EricksonLopez.Xml.slnx -c Release` passes on `.NET 10.0 LTS` (`net10.0`).
+- [ ] **Architecture Rules**: BCL `System.Reflection` architecture suite passes (`EricksonLopez.Xml.Validation.ArchitectureTests`).
 - [ ] **Native AOT & Trimming**: No trimming warnings; AOT smoke test publishes cleanly (`tests/EricksonLopez.Xml.Validation.AotTest`).
 - [ ] **Security & Anti-XXE**: `DtdProcessing.Prohibit` and `XmlResolver = null` maintained across all code paths.
 - [ ] **Error Handling**: Uses `Result<T>` from `EricksonLopez.Result` (zero exceptions for validation control flow).

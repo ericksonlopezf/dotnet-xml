@@ -51,14 +51,19 @@ Decorators are wired via factory delegates in `IServiceCollection`:
 ```csharp
 services.AddXmlValidation();
 
-// Wrap singleton validator with auditing decorator
+// Wrap singleton validator with auditing decorator while preserving IOptions and ILogger
 services.AddSingleton<IXmlSchemaValidator>(sp =>
 {
     var cache = sp.GetRequiredService<IXmlSchemaCache>();
-    var coreValidator = new XmlSchemaValidator(cache);
+    var options = sp.GetService<IOptions<XmlValidationOptions>>()?.Value ?? new XmlValidationOptions();
+    var logger = sp.GetService<ILogger<XmlSchemaValidator>>();
+    var coreValidator = new XmlSchemaValidator(cache, options, logger);
     return new AuditingXmlSchemaValidator(coreValidator);
 });
 ```
+
+> [!IMPORTANT]
+> **Architectural Segregation (`ADR-017` / `XML-API-001`):** `XmlSchemaValidator` requires its `IXmlSchemaCache` dependency to implement the assembly-`internal` `IXmlSchemaSetProvider` interface so precompiled `XmlSchemaSet` instances cannot be retrieved and mutated externally. External decorators for telemetry, caching, or resilience must wrap **`IXmlSchemaValidator`** (as shown above), because an external wrapper implementing only `IXmlSchemaCache` cannot be passed to `XmlSchemaValidator`.
 
 ---
 

@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<!DOCTYPE Invoice [<!ENTITY xxe SYSTEM "file:///c:/windows/win.ini">]>
+<Invoice xmlns="http://ericksonlopez.dev/invoice">
+  <Id>&xxe;</Id>
+  <Total>100</Total>
+</Invoice>

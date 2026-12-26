@@ -17,12 +17,12 @@ All diagnostic logging throughout `XmlSchemaValidator` uses the Roslyn compile-t
 ```csharp
 [LoggerMessage(EventId = 1001, Level = LogLevel.Debug,
     Message = "Schema not registered for namespace '{Namespace}'")]
-private static partial void LogSchemaNotRegistered(ILogger logger, string @namespace);
+private static partial void LogSchemaNotRegistered(ILogger logger, string Namespace);
 
 [LoggerMessage(EventId = 1005, Level = LogLevel.Debug,
     Message = "Malformed XML at Line {LineNumber}, Position {LinePosition} for namespace '{Namespace}': {XmlMessage}")]
 private static partial void LogMalformedXml(
-    ILogger logger, string @namespace, int lineNumber, int linePosition, string xmlMessage);
+    ILogger logger, string Namespace, int lineNumber, int linePosition, string xmlMessage);
 ```
 
 ## Consequences

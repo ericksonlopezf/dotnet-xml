@@ -1,7 +1,7 @@
 # Public API Inventory — EricksonLopez.Xml.Validation
 
-> **Version:** 1.0.0 | **Supported Frameworks:** .NET 8.0, 9.0, 10.0 | **Native AOT:** Verified (`IsAotCompatible=true`)  
-> **Source of Truth:** `src/EricksonLopez.Xml.Validation/` | **Last Sync:** 2026-09-23
+> **Version:** 2.0.0 | **Supported Framework:** .NET 10.0 LTS (`net10.0`) | **Native AOT:** Verified (`IsAotCompatible=true`)  
+> **Source of Truth:** `src/EricksonLopez.Xml.Validation/` | **Last Sync:** 2026-12-13
 
 This document provides the authoritative and exhaustive inventory of the public API surface for `EricksonLopez.Xml.Validation`. Per repository governance and architectural invariants, this inventory is the **single source of truth** for all code, tests, documentation, cookbooks, and the executable Showcase reference implementation.
 
@@ -71,7 +71,10 @@ public sealed class XmlSchemaCache : IXmlSchemaCache, IXmlSchemaSetProvider
 // internally without exposing mutable schema handles to consumer code.
 // internal interface IXmlSchemaSetProvider
 // {
-//     bool TryGetSchemaSet(string targetNamespace, out XmlSchemaSet? schemaSet);
+//     bool TryGetSchemaSet(
+//         string targetNamespace,
+//         out XmlSchemaSet? schemaSet,
+//         out HashSet<(string LocalName, string NamespaceUri)>? globalElements);
 // }
 ```
 
@@ -99,7 +102,7 @@ public static class XmlSchemaCacheExtensions
 | Member | Kind | Signature | Return | Documented Exceptions | Showcase Level |
 |---|---|---|---|---|---|
 | `RegisterSchemaFile` | Extension Method | `(this IXmlSchemaCache cache, string targetNamespace, string filePath)` | `void` | `ArgumentNullException`, `FileNotFoundException`, `XmlException`, `XmlSchemaException` | Level 3 |
-| `RegisterSchemasFromDirectory` | Extension Method | `(this IXmlSchemaCache cache, string directoryPath, string searchPattern = "*.xsd")` | `int` | `ArgumentNullException`, `DirectoryNotFoundException`, `XmlException`, `XmlSchemaException` | Levels 4, 5, 6 |
+| `RegisterSchemasFromDirectory` | Extension Method | `(this IXmlSchemaCache cache, string directoryPath, string searchPattern = "*.xsd")` | `int` | `ArgumentNullException`, `DirectoryNotFoundException`, `XmlException`, `XmlSchemaException` | Levels 4, 5, 6, 11 |
 
 ---
 
@@ -167,7 +170,7 @@ public sealed class XmlValidationOptions
 | `TreatWarningsAsErrors` | `bool` | `false` | When `true`, any schema warning causes validation failure (`result.IsFailure == true`). | Levels 2, 6 |
 | `MaxCharactersInDocument` | `long` | `10_000_000` | Maximum character limit permitted in the document to mitigate DoS attacks. `0` = unlimited. Requires `>= 0`. | Levels 2, 6 |
 | `MaxErrors` | `int` | `100` | Maximum number of errors and warnings collected before truncating to prevent memory exhaustion. Requires `> 0`. | Levels 2, 6 |
-| `ProcessInlineSchema` | `bool` | `false` | Indicates whether inline schemas encountered in the XML document are processed. Defaults to `false` to prevent schema poisoning attacks. | Level 2 |
+| `ProcessInlineSchema` | `bool` | `false` | Indicates whether inline schemas encountered in the XML document are processed. Defaults to `false` to prevent schema poisoning attacks. | Levels 2, 11 |
 
 ---
 
@@ -186,7 +189,7 @@ public static class XmlValidationServiceCollectionExtensions
 | Member | Kind | Signature | Return | DI Registration Behavior | Showcase Level |
 |---|---|---|---|---|---|
 | `AddXmlValidation` | Extension Method | `(this IServiceCollection services)` | `IServiceCollection` | Registers `IXmlSchemaCache` as `XmlSchemaCache` (Singleton) and `IXmlSchemaValidator` as `XmlSchemaValidator` (Singleton) with default options. | Levels 2, 8 |
-| `AddXmlValidation` | Extension Method | `(this IServiceCollection services, Action<XmlValidationOptions>? configure)` | `IServiceCollection` | Registers singletons applying the options configuration delegate and resolving `ILogger<XmlSchemaValidator>` automatically. | Level 2 |
+| `AddXmlValidation` | Extension Method | `(this IServiceCollection services, Action<XmlValidationOptions>? configure)` | `IServiceCollection` | Registers singletons applying the options configuration delegate and resolving `ILogger<XmlSchemaValidator>` automatically. | Levels 2, 11 |
 
 ---
 

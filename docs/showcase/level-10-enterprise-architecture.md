@@ -2,7 +2,7 @@
 
 ## Overview
 
-In zero-trust enterprise environments (e.g., government tax engines like DGII e-CF, banking ISO 20022 gateways, or EDI supply chain systems), unvalidated payloads must **never** reach domain models or deserializers.
+In zero-trust enterprise environments (e.g., e-invoicing clearinghouses, banking ISO 20022 gateways, or EDI supply chain systems), unvalidated payloads must **never** reach domain models or deserializers.
 
 ---
 
@@ -37,23 +37,33 @@ public sealed class EnterpriseXmlIngestionPipeline
         _validator = validator;
     }
 
-    public async Task<PipelineResponse> ExecuteAsync(string rawXml, string targetNamespace)
+    public PipelineResponse Execute(string rawXml, string targetNamespace)
     {
         // Perimeter Firewall: Enforce XSD schema and Anti-XXE protection
         var validationResult = _validator.Validate(rawXml, targetNamespace);
 
         if (validationResult.IsFailure)
         {
+            var (httpStatus, title) = validationResult.Error.Code switch
+            {
+                "XmlValidation.XmlMalformed" => (400, "Bad Request"),
+                "XmlValidation.SchemaViolation" => (422, "Unprocessable Content"),
+                "XmlValidation.SchemaNotRegistered" => (422, "Unprocessable Content (Unsupported Namespace)"),
+                _ => (500, "Internal Server Error")
+            };
+
             // Defensive short-circuit: Abort before domain deserializers are invoked
             return new PipelineResponse(
+                HttpStatusCode: httpStatus,
                 Status: "REJECTED_AT_PERIMETER",
-                Message: $"XML rejected: {validationResult.Error.Description}");
+                Message: $"[{httpStatus} {title}] {validationResult.Error.Description}");
         }
 
         // Domain Core: Ingestion permitted with verified contract integrity
         return new PipelineResponse(
+            HttpStatusCode: 200,
             Status: "ACCEPTED_AND_PROCESSED",
-            Message: "XML verified and processed into domain core.");
+            Message: "[200 OK] XML verified and processed into domain core.");
     }
 }
 ```

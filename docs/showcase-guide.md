@@ -6,7 +6,7 @@ Instructions for building, executing, and exploring the official **Showcase** re
 
 ## 1. What is the Showcase Project?
 
-The Showcase is the **official executable documentation** for `EricksonLopez.Xml.Validation`. Structured as an 11-level progressive curriculum, it guides developers from core conceptual foundations and threat modeling through to enterprise defensive perimeter pipelines.
+The Showcase is the **official executable documentation** for `EricksonLopez.Xml.Validation`. Structured as a 12-level progressive curriculum (`Level 00` through `Level 11`), it guides developers from core conceptual foundations and threat modeling through enterprise defensive perimeter pipelines and a 100% public API coverage gate.
 
 Every level runs real code against real XSD schemas, demonstrating **only actual public APIs** of the library.
 
@@ -22,6 +22,7 @@ Every level runs real code against real XSD schemas, demonstrating **only actual
 - [Level 08: Customization & Extensibility via Decorators](showcase/level-08-customization-and-extensibility.md)
 - [Level 09: Architectural Boundaries & Consumer Integration](showcase/level-09-architectural-boundaries-and-consumers.md)
 - [Level 10: Enterprise Architecture & Defensive Perimeter Pipeline](showcase/level-10-enterprise-architecture.md)
+- [Level 11: Comprehensive Public API Coverage Gate](showcase/level-11-comprehensive-api-gate.md)
 
 ---
 
@@ -30,10 +31,10 @@ Every level runs real code against real XSD schemas, demonstrating **only actual
 From the root of the repository:
 
 ```bash
-dotnet run --project samples/EricksonLopez.Xml.Showcase/EricksonLopez.Xml.Showcase.csproj
+dotnet run --project samples/EricksonLopez.Xml.Showcase/EricksonLopez.Xml.Showcase.csproj -- --all
 ```
 
-This sequentially executes Levels 00 through 10, printing diagnostic telemetry, throughput benchmarks, and validation summaries to the console.
+This sequentially executes Levels 00 through 11 non-interactively (also supports `-a` or `all`), printing diagnostic telemetry, throughput benchmarks, Native AOT JSON reports, and validation summaries to the console.
 
 ---
 
@@ -74,6 +75,9 @@ dotnet run --project samples/EricksonLopez.Xml.Showcase/EricksonLopez.Xml.Showca
 
 # Level 10: Enterprise Perimeter Defensive Pipeline
 dotnet run --project samples/EricksonLopez.Xml.Showcase/EricksonLopez.Xml.Showcase.csproj -- 10
+
+# Level 11: Comprehensive Public API Coverage Gate
+dotnet run --project samples/EricksonLopez.Xml.Showcase/EricksonLopez.Xml.Showcase.csproj -- 11
 ```
 
 ---
@@ -83,7 +87,10 @@ dotnet run --project samples/EricksonLopez.Xml.Showcase/EricksonLopez.Xml.Showca
 ```text
 samples/EricksonLopez.Xml.Showcase/
 ├── EricksonLopez.Xml.Showcase.csproj
-├── Program.cs                                  # Interactive console entry point and level dispatcher
+├── ILevel.cs                                   # Canonical showcase level contract
+├── Program.cs                                  # Dual-mode (--all / interactive) entry point
+├── Support/
+│   └── ShowcaseJsonContext.cs                  # Native AOT JsonSerializerContext & report DTOs
 ├── Schemas/                                    # XSD schema catalog (simplified for demonstration)
 │   ├── orders.xsd
 │   ├── invoice.xsd                             # Simplified schema inspired by UBL 2.1 Invoice (demo only — not the full standard)
@@ -93,7 +100,7 @@ samples/EricksonLopez.Xml.Showcase/
 └── Levels/
     ├── Level00Conceptual.cs                    # Level 0: Philosophy, trade-offs, and Anti-XXE
     ├── Level01QuickStart.cs                    # Level 1: Basic standalone usage
-    ├── Level02FullConfiguration.cs             # Level 2: DI, options, and logging
+    ├── Level02FullConfiguration.cs             # Level 2: DI, options, logging, and AOT JSON
     ├── Level03RealWorldUseCases.cs             # Level 3: UBL invoice & ISO 20022 payments
     ├── Level04AdvancedIntegration.cs           # Level 4: Bulk registration & 4 input modes
     ├── Level05ProcessingAndConcurrency.cs      # Level 5: 200 concurrent tasks & cancellation
@@ -101,5 +108,6 @@ samples/EricksonLopez.Xml.Showcase/
     ├── Level07ScalabilityAndThroughput.cs      # Level 7: Zero-allocation throughput benchmarks
     ├── Level08CustomizationAndExtensibility.cs # Level 8: IXmlSchemaValidator decorators
     ├── Level09ArchitecturalBoundariesAndConsumers.cs # Level 9: Queue consumers and boundaries
-    └── Level10EnterpriseArchitecture.cs        # Level 10: Perimeter defensive pipeline
+    ├── Level10EnterpriseArchitecture.cs        # Level 10: Perimeter defensive pipeline
+    └── Level11ComprehensiveApiGate.cs          # Level 11: Comprehensive public API coverage gate
 ```

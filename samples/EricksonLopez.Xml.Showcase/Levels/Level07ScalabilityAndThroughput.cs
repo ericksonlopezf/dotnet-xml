@@ -9,9 +9,6 @@ using EricksonLopez.Xml.Validation;
 
 namespace EricksonLopez.Xml.Showcase.Levels;
 
-/// <summary>
-/// Demonstrates throughput benchmarks and memory efficiency using UTF-8 byte spans and precompiled schemas.
-/// </summary>
 public static class Level07ScalabilityAndThroughput
 {
     private const string TargetNamespace = "https://ericksonlopez.dev/schemas/orders";
@@ -41,10 +38,6 @@ public static class Level07ScalabilityAndThroughput
         </Order>
         """;
 
-    /// <summary>
-    /// Executes the scalability and throughput showcase demonstration asynchronously.
-    /// </summary>
-    /// <returns>A task representing the asynchronous operation.</returns>
     public static Task RunAsync()
     {
         Console.WriteLine("\n================================================================================");
@@ -52,35 +45,42 @@ public static class Level07ScalabilityAndThroughput
         Console.WriteLine("================================================================================\n");
 
         const int iterations = 1000;
-        Console.WriteLine($"[1] Comparative Benchmark ({iterations} iterations):");
+        Console.WriteLine($"[1] Comparative End-to-End Validation Benchmark ({iterations} iterations):");
 
-        // Traditional BCL approach: Ad-hoc compilation of XmlSchemaSet on every request
-        var swUncached = Stopwatch.StartNew();
-        for (int i = 0; i < iterations; i++)
-        {
-            using var reader = new StringReader(OrderXsd);
-            using var xmlReader = XmlReader.Create(reader);
-            var set = new System.Xml.Schema.XmlSchemaSet { XmlResolver = null };
-            set.Add(TargetNamespace, xmlReader);
-            set.Compile(); // Massive hot-path compilation overhead
-        }
-        swUncached.Stop();
-        Console.WriteLine($"    • Ad-hoc compilation (No Cache):      {swUncached.ElapsedMilliseconds,6} ms (Total)");
-
-        // EricksonLopez approach: Precompiled IXmlSchemaCache
+        // Precompiled approach setup + JIT warmup for both paths
         var cache = new XmlSchemaCache();
         cache.RegisterSchema(TargetNamespace, OrderXsd);
         var validator = new XmlSchemaValidator(cache);
+        _ = validator.Validate(SampleXml, TargetNamespace);
 
+        // Uncached approach: Ad-hoc schema compilation + validation on every request (Anti-XXE enforced)
+        {
+            var warmAdHocCache = new XmlSchemaCache();
+            warmAdHocCache.RegisterSchema(TargetNamespace, OrderXsd);
+            _ = new XmlSchemaValidator(warmAdHocCache).Validate(SampleXml, TargetNamespace);
+        }
+
+        var swUncached = Stopwatch.StartNew();
+        for (int i = 0; i < iterations; i++)
+        {
+            var adHocCache = new XmlSchemaCache();
+            adHocCache.RegisterSchema(TargetNamespace, OrderXsd);
+            var adHocValidator = new XmlSchemaValidator(adHocCache);
+            _ = adHocValidator.Validate(SampleXml, TargetNamespace);
+        }
+        swUncached.Stop();
+        Console.WriteLine($"    • Ad-hoc compile + validate (No Cache): {swUncached.Elapsed.TotalMilliseconds,7:F2} ms (Total)");
+
+        // EricksonLopez approach: Precompiled IXmlSchemaCache + validate
         var swCached = Stopwatch.StartNew();
         for (int i = 0; i < iterations; i++)
         {
             _ = validator.Validate(SampleXml, TargetNamespace);
         }
         swCached.Stop();
-        Console.WriteLine($"    • Precompiled with IXmlSchemaCache:   {swCached.ElapsedMilliseconds,6} ms (Total)");
+        Console.WriteLine($"    • Precompiled with IXmlSchemaCache:     {swCached.Elapsed.TotalMilliseconds,7:F2} ms (Total)");
 
-        double speedup = (double)swUncached.ElapsedMilliseconds / Math.Max(1, swCached.ElapsedMilliseconds);
+        double speedup = swUncached.Elapsed.TotalMilliseconds / Math.Max(0.001, swCached.Elapsed.TotalMilliseconds);
         Console.WriteLine($"    ✔ Speedup Factor: ~{speedup:F1}x faster via precompiled schema cache.\n");
 
         // 2. Memory efficiency: UTF-8 ReadOnlySpan<byte>

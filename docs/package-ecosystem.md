@@ -8,26 +8,24 @@ Comprehensive packaging, dependency graph, runtime compatibility matrix, and eco
 
 The solution [`EricksonLopez.Xml.slnx`](../EricksonLopez.Xml.slnx) contains 6 projects, producing exactly one published NuGet package:
 
-| Project Path | Project Type | Target Frameworks | Packable | Package ID / Output |
+| Project Path | Project Type | Target Framework | Packable | Package ID / Output |
 |---|---|---|---|---|
-| [`src/EricksonLopez.Xml.Validation/EricksonLopez.Xml.Validation.csproj`](../src/EricksonLopez.Xml.Validation/EricksonLopez.Xml.Validation.csproj) | Library | `net8.0;net9.0;net10.0` | **`true`** | [`EricksonLopez.Xml.Validation`](https://www.nuget.org/packages/EricksonLopez.Xml.Validation) |
-| [`samples/EricksonLopez.Xml.Showcase/EricksonLopez.Xml.Showcase.csproj`](../samples/EricksonLopez.Xml.Showcase/EricksonLopez.Xml.Showcase.csproj) | Console App (Sample) | `net10.0` | `false` | Interactive 11-level showcase application |
-| [`tests/EricksonLopez.Xml.Validation.Tests/EricksonLopez.Xml.Validation.Tests.csproj`](../tests/EricksonLopez.Xml.Validation.Tests/EricksonLopez.Xml.Validation.Tests.csproj) | Test Suite | `net8.0;net9.0;net10.0` | `false` | 193 unique unit, integration, and concurrency tests (579 passes) |
-| [`tests/EricksonLopez.Xml.Validation.ArchitectureTests/EricksonLopez.Xml.Validation.ArchitectureTests.csproj`](../tests/EricksonLopez.Xml.Validation.ArchitectureTests/EricksonLopez.Xml.Validation.ArchitectureTests.csproj) | Architecture Tests | `net8.0;net9.0;net10.0` | `false` | 6 NetArchTest structural and design rule tests (18 passes) |
-| [`tests/EricksonLopez.Xml.Validation.AotTest/EricksonLopez.Xml.Validation.AotTest.csproj`](../tests/EricksonLopez.Xml.Validation.AotTest/EricksonLopez.Xml.Validation.AotTest.csproj) | Native AOT Test | `net10.0` | `false` | Ahead-of-Time executable smoke test harness (20 passes) |
+| [`src/EricksonLopez.Xml.Validation/EricksonLopez.Xml.Validation.csproj`](../src/EricksonLopez.Xml.Validation/EricksonLopez.Xml.Validation.csproj) | Library | `net10.0` | **`true`** | [`EricksonLopez.Xml.Validation`](https://www.nuget.org/packages/EricksonLopez.Xml.Validation) |
+| [`samples/EricksonLopez.Xml.Showcase/EricksonLopez.Xml.Showcase.csproj`](../samples/EricksonLopez.Xml.Showcase/EricksonLopez.Xml.Showcase.csproj) | Console App (Sample) | `net10.0` | `false` | Interactive 12-level showcase application (`Level 00`–`Level 11`) |
+| [`tests/EricksonLopez.Xml.Validation.Tests/EricksonLopez.Xml.Validation.Tests.csproj`](../tests/EricksonLopez.Xml.Validation.Tests/EricksonLopez.Xml.Validation.Tests.csproj) | Test Suite | `net10.0` | `false` | 265 unit, integration, concurrency, security, corpus, and property tests |
+| [`tests/EricksonLopez.Xml.Validation.ArchitectureTests/EricksonLopez.Xml.Validation.ArchitectureTests.csproj`](../tests/EricksonLopez.Xml.Validation.ArchitectureTests/EricksonLopez.Xml.Validation.ArchitectureTests.csproj) | Architecture Tests | `net10.0` | `false` | 9 BCL `System.Reflection` structural and design rule tests |
+| [`tests/EricksonLopez.Xml.Validation.AotTest/EricksonLopez.Xml.Validation.AotTest.csproj`](../tests/EricksonLopez.Xml.Validation.AotTest/EricksonLopez.Xml.Validation.AotTest.csproj) | Native AOT Test | `net10.0` | `false` | Ahead-of-Time executable smoke test harness (39 assertions) |
 | [`benchmarks/EricksonLopez.Xml.Validation.Benchmarks/EricksonLopez.Xml.Validation.Benchmarks.csproj`](../benchmarks/EricksonLopez.Xml.Validation.Benchmarks/EricksonLopez.Xml.Validation.Benchmarks.csproj) | Benchmark App | `net10.0` | `false` | BenchmarkDotNet micro-benchmarks with regression gates |
 
 ---
 
 ## 2. Runtime & Framework Compatibility Matrix
 
-`EricksonLopez.Xml.Validation` is multi-targeted for `.NET 8.0` (LTS), `.NET 9.0` (STS), and `.NET 10.0` (Current/LTS).
+`EricksonLopez.Xml.Validation` targets `.NET 10.0` (`net10.0` Modern LTS).
 
 | Target Framework | Windows (x64/x86/arm64) | Linux (x64/arm64) | macOS (x64/arm64) | Native AOT | Trimming Safe | Support Lifecycle |
 |---|---|---|---|---|---|---|
-| **`.NET 8.0`** | Supported | Supported | Supported | Verified | Verified | Active LTS |
-| **`.NET 9.0`** | Supported | Supported | Supported | Verified | Verified | Active STS |
-| **`.NET 10.0`** | Supported | Supported | Supported | Verified | Verified | Active Current |
+| **`.NET 10.0`** | Supported | Supported | Supported | Verified | Verified | Active LTS |
 
 ### Binary Invariants
 - **Platform Independence:** Pure managed C# code; no native OS P/Invoke calls.
@@ -42,33 +40,32 @@ All package dependencies are managed centrally via [`Directory.Packages.props`](
 
 ```mermaid
 graph TD
-    Consumer["Application / Service"] --> Pkg["EricksonLopez.Xml.Validation\n(1.0.0)"]
+    Consumer["Application / Service"] --> Pkg["EricksonLopez.Xml.Validation\n(2.0.0)"]
 
-    Pkg --> Result["EricksonLopez.Result\n(2.0.0)"]
-    Pkg --> DI["Microsoft.Extensions.DependencyInjection.Abstractions\n(10.0.11)"]
-    Pkg --> Logging["Microsoft.Extensions.Logging.Abstractions\n(10.0.11)"]
-    Pkg --> Options["Microsoft.Extensions.Options\n(10.0.11)"]
+    Pkg --> Result["EricksonLopez.Result\n(4.0.0)"]
+    Pkg --> DI["Microsoft.Extensions.DependencyInjection.Abstractions\n(10.0.12)"]
+    Pkg --> Logging["Microsoft.Extensions.Logging.Abstractions\n(10.0.12)"]
+    Pkg --> Options["Microsoft.Extensions.Options\n(10.0.12)"]
 ```
 
 ### Dependency Versions Matrix
 
 | Dependency | Scope | Version | License | Justification |
 |---|---|---|---|---|
-| `EricksonLopez.Result` | Direct (Production) | `2.0.0` | MIT | Strongly-typed Railway-Oriented error handling (`Result<bool>`) |
-| `Microsoft.Extensions.DependencyInjection.Abstractions` | Direct (Production) | `10.0.11` | MIT | `IServiceCollection` extension methods |
-| `Microsoft.Extensions.Logging.Abstractions` | Direct (Production) | `10.0.11` | MIT | High-performance `[LoggerMessage]` structured diagnostics |
-| `Microsoft.Extensions.Options` | Direct (Production) | `10.0.11` | MIT | `XmlValidationOptions` configuration pattern |
-| `Microsoft.Extensions.DependencyInjection` | Transitive / Tests / Showcase | `10.0.11` | MIT | Full DI container provider for integration and samples |
-| `Microsoft.Extensions.Logging` | Tests / Showcase | `10.0.11` | MIT | Logging provider factory |
-| `Microsoft.Extensions.Logging.Console` | Showcase | `10.0.11` | MIT | Console logging provider for showcase |
-| `Microsoft.NET.Test.Sdk` | Tests | `18.9.0` | MIT | Test runner infrastructure |
+| `EricksonLopez.Result` | Direct (Production) | `4.0.0` | MIT | Strongly-typed Railway-Oriented error handling (`Result<bool>`) |
+| `Microsoft.Extensions.DependencyInjection.Abstractions` | Direct (Production) | `10.0.12` | MIT | `IServiceCollection` extension methods |
+| `Microsoft.Extensions.Logging.Abstractions` | Direct (Production) | `10.0.12` | MIT | High-performance `[LoggerMessage]` structured diagnostics |
+| `Microsoft.Extensions.Options` | Direct (Production) | `10.0.12` | MIT | `XmlValidationOptions` configuration pattern |
+| `Microsoft.Extensions.DependencyInjection` | Transitive / Tests / Showcase | `10.0.12` | MIT | Full DI container provider for integration and samples |
+| `Microsoft.Extensions.Logging` | Tests / Showcase | `10.0.12` | MIT | Logging provider factory |
+| `Microsoft.Extensions.Logging.Console` | Showcase | `10.0.12` | MIT | Console logging provider for showcase |
+| `Microsoft.NET.Test.Sdk` | Tests | `18.10.1` | MIT | Test runner infrastructure |
 | `xunit` | Tests | `2.9.3` | Apache-2.0 | Unit test framework |
 | `xunit.runner.visualstudio` | Tests | `4.0.0` | Apache-2.0 | Visual Studio / `dotnet test` test runner adapter |
 | `AwesomeAssertions` | Tests | `9.6.0` | Apache-2.0 | Fluent assertion library |
-| `NetArchTest.Rules` | Architecture Tests | `1.3.2` | MIT | Architecture and structural rule verification |
 | `coverlet.collector` | Tests | `10.0.1` | MIT | Cross-platform code coverage collector |
 | `BenchmarkDotNet` | Benchmarks | `0.15.8` | MIT | Performance benchmarking and allocation diagnoser |
-| `Microsoft.SourceLink.GitHub` | Build / Packaging | `10.0.400` | MIT | SourceLink integration for source debugging |
+| `Microsoft.SourceLink.GitHub` | Build / Packaging | `10.0.401` | MIT | SourceLink integration for source debugging |
 
 ---
 
@@ -103,8 +100,8 @@ The library adheres strictly to [Semantic Versioning 2.0.0](https://semver.org/)
    - Re-registering the same `targetNamespace` overwrites the pre-existing compiled schema in the cache (ADR-003). For bulk directory loading, schemas sharing the same target namespace are compiled together into a single `XmlSchemaSet` (ADR-014).
 3. **Structured `Result<bool>` Contract:**
    - Methods on `IXmlSchemaValidator` do not throw exceptions for malformed XML or schema violations, returning typed `Error` values instead (ADR-002).
-4. **Binary Compatibility Across Target Frameworks:**
-   - Public API signatures and behavior are identical across `net8.0`, `net9.0`, and `net10.0`.
+4. **Pure `.NET 10 LTS` Binary Determinism:**
+   - Public API signatures and behavior target `net10.0` exclusively with deterministic builds and package validation enabled.
 
 ---
 
@@ -114,7 +111,7 @@ The repository includes an interactive executable reference implementation in [`
 
 - **Target Framework:** `net10.0`
 - **Output:** Executable console application (`Program.cs`)
-- **Coverage:** 11 progressive learning levels demonstrating all 4 input modalities, Microsoft DI, structured logging, real-world schemas (UBL 2.1 Invoice, ISO 20022 `pain.001`), concurrency, decorators, and perimeter defense.
+- **Coverage:** 12 progressive learning levels (`Level 00`–`Level 11`) demonstrating all 4 input modalities, Microsoft DI, structured logging, Native AOT `JsonSerializerContext`, real-world schemas (UBL 2.1 Invoice, ISO 20022 `pain.001`), concurrency, decorators, queue boundaries, perimeter defense, and a comprehensive public API coverage gate.
 
 ```bash
 # Execute the full showcase

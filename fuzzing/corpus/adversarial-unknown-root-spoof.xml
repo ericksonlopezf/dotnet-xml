@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CompletelyUnknownRoot xmlns="http://completely-unknown.org">
+  <Payload>Attacker tries to bypass validation via unregistered root</Payload>
+</CompletelyUnknownRoot>

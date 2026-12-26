@@ -9,11 +9,9 @@ assignees: ""
 ### Affected Package & Version
 
 - **Package**: `EricksonLopez.Xml.Validation`
-- **Version**: (e.g., `1.0.0`)
+- **Version**: (e.g., `2.0.0`)
 - **Target Framework**:
-  - [ ] .NET 8.0
-  - [ ] .NET 9.0
-  - [ ] .NET 10.0
+  - [x] .NET 10.0 (`net10.0`)
 - **Runtime Environment**:
   - OS: (Windows, Linux, macOS)
   - Native AOT: [ ] Yes / [ ] No

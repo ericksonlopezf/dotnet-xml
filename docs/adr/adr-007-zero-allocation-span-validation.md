@@ -28,7 +28,7 @@ Internally, this implementation uses **fixed pointer pinning** and `UnmanagedMem
 fixed (byte* ptr = utf8Xml)
 {
     using var memoryStream = new UnmanagedMemoryStream(ptr, utf8Xml.Length, utf8Xml.Length, FileAccess.Read);
-    return ValidateStreamInternal(memoryStream, targetNamespace);
+    return ValidateStreamCore(memoryStream, targetNamespace, schemaSet, globalElements);
 }
 ```
 
@@ -48,4 +48,4 @@ This ensures:
 ### Negative & Trade-Offs
 - Requires `AllowUnsafeBlocks=true` in the project configuration to support the pinned pointer constructor of `UnmanagedMemoryStream`.
 - Synchronous-only execution: `ReadOnlySpan<byte>` cannot cross asynchronous yield points, so async streaming continues to utilize standard `Stream`.
-- The underlying BCL `XmlReader` allocates internal parsing and decoding state buffers on the Gen 0 heap (~2.16 KB per operation). While intermediate managed string allocations and payload buffer duplications are strictly 0 B, total operation memory is constrained by BCL parser internals.
+- The underlying BCL `XmlReader` (`Async = false` on synchronous paths) allocates internal parsing and decoding state buffers on the Gen 0 heap (~6.2 KB per small-document operation on .NET 10, compared to ~13.6 KB for `Validate(string)`). While intermediate managed string allocations and payload buffer duplications are strictly 0 B, total operation memory is bounded by BCL parser internals.

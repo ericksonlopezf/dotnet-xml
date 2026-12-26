@@ -11,7 +11,7 @@ The testing layer is organized into segregated projects adhering to the Testing 
 | Project | Type | Purpose | Key Frameworks & Tools |
 |---|---|---|---|
 | [`EricksonLopez.Xml.Validation.Tests`](./EricksonLopez.Xml.Validation.Tests) | Unit & Integration | Functional correctness, Anti-XXE enforcement, error mapping, concurrency, and DI lifecycle. | xUnit, AwesomeAssertions, Coverlet |
-| [`EricksonLopez.Xml.Validation.ArchitectureTests`](./EricksonLopez.Xml.Validation.ArchitectureTests) | Architectural | Boundary isolation, sealed classes, namespace invariants, zero `[Obsolete]` APIs. | NetArchTest.Rules, AwesomeAssertions |
+| [`EricksonLopez.Xml.Validation.ArchitectureTests`](./EricksonLopez.Xml.Validation.ArchitectureTests) | Architectural | Boundary isolation, sealed classes, namespace invariants, zero `[Obsolete]` APIs. | BCL `System.Reflection`, `System.Reflection.Metadata`, AwesomeAssertions |
 | [`EricksonLopez.Xml.Validation.AotTest`](./EricksonLopez.Xml.Validation.AotTest) | Smoke Test (Native AOT) | Native ahead-of-time compilation and trimming safety verification on runtime executables. | .NET Native AOT CLI |
 | [`EricksonLopez.Xml.Validation.Benchmarks`](../benchmarks/EricksonLopez.Xml.Validation.Benchmarks) | Performance | Microbenchmarks assessing allocations and throughput across string, stream, and span validation. | BenchmarkDotNet |
 
@@ -53,7 +53,7 @@ Sequential execution across collections guarantees full deterministic compatibil
 ## 3. Running Tests Locally
 
 ### 3.1 Complete Test Suite Execution
-Execute all unit and architecture tests across all target frameworks (`net8.0`, `net9.0`, `net10.0`):
+Execute all unit and architecture tests on `.NET 10 LTS` (`net10.0`):
 ```bash
 dotnet test --configuration Release
 ```

@@ -1,0 +1,4 @@
+<Invoice xmlns="http://ericksonlopez.dev/invoice" id="1" id="2">
+  <Id>INV-DUP-ATTR</Id>
+  <Total>100.00</Total>
+</Invoice>

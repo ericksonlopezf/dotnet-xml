@@ -10,8 +10,8 @@ Document Type Definitions (DTDs) are the primary vector for **XML External Entit
 ---
 
 ## 2. How should schemas with `<xs:include>` and `<xs:import>` be handled?
-- **`<xs:include>` within the same `targetNamespace`:** The library compiles schemas on a per-file basis. If your schema is split across multiple files for the same target namespace, consolidate them into a single file before registration, or register the root XSD that locally includes the auxiliary files.
-- **`<xs:import>` across different namespaces:** Download all imported external schemas and register them individually in `IXmlSchemaCache` before registering the root dependent schema.
+- **`<xs:include>` within the same `targetNamespace`:** Because `XmlResolver = null` is strictly enforced during compilation, individual `RegisterSchema(...)` calls cannot resolve external `<xs:include schemaLocation="..."/>` URIs. Instead, either consolidate definitions for the same target namespace into a single XSD, or place the split `.xsd` files in a directory and call `cache.RegisterSchemasFromDirectory(...)` on `XmlSchemaCache`, which automatically merges all `.xsd` files sharing the same `targetNamespace` into one compiled `XmlSchemaSet`.
+- **`<xs:import>` across different namespaces:** Pre-load all imported local schemas into `IXmlSchemaCache` (or supply them together via `RegisterSchemasFromDirectory(...)`) without relying on remote network resolution.
 
 ---
 

@@ -12,10 +12,6 @@ using static EricksonLopez.Xml.Validation.Tests.Common.XmlTestSamples;
 
 namespace EricksonLopez.Xml.Validation.Tests;
 
-/// <summary>
-/// Verifies asynchronous schema validation paths of <see cref="XmlSchemaValidator"/>,
-/// including cancellation handling and edge cases.
-/// </summary>
 public sealed class XmlSchemaValidatorAsyncTests
 {
     private static XmlSchemaCache BuildCacheWithSchema()
@@ -27,8 +23,6 @@ public sealed class XmlSchemaValidatorAsyncTests
 
     private static MemoryStream ToStream(string xml)
         => new(Encoding.UTF8.GetBytes(xml));
-
-    // ─── Happy Path ────────────────────────────────────────────────────────────
 
     [Fact]
     public async Task ValidateAsync_ValidXml_ReturnsSuccess()
@@ -66,8 +60,6 @@ public sealed class XmlSchemaValidatorAsyncTests
         stream.CanRead.Should().BeTrue();
     }
 
-    // ─── Schema Violations ────────────────────────────────────────────────────
-
     [Fact]
     public async Task ValidateAsync_MissingRequiredElement_ReturnsSchemaViolation()
     {
@@ -97,8 +89,6 @@ public sealed class XmlSchemaValidatorAsyncTests
         result.Error.Description.Should().Contain("Pos ");
     }
 
-    // ─── Schema Not Registered ────────────────────────────────────────────────
-
     [Fact]
     public async Task ValidateAsync_UnregisteredSchema_ReturnsNotFoundError()
     {
@@ -122,8 +112,6 @@ public sealed class XmlSchemaValidatorAsyncTests
         result.IsFailure.Should().BeTrue();
         result.Error.Description.Should().Contain("http://my.special.ns");
     }
-
-    // ─── Malformed XML ────────────────────────────────────────────────────────
 
     [Fact]
     public async Task ValidateAsync_MalformedXml_ReturnsMalformedError()
@@ -163,8 +151,6 @@ public sealed class XmlSchemaValidatorAsyncTests
         result.Error.Code.Should().Be("XmlValidation.XmlMalformed");
     }
 
-    // ─── Anti-XXE ─────────────────────────────────────────────────────────────
-
     [Fact]
     public async Task ValidateAsync_DtdXml_ProhibitedAntiXxeFailsSafely()
     {
@@ -176,8 +162,6 @@ public sealed class XmlSchemaValidatorAsyncTests
         result.IsFailure.Should().BeTrue();
         result.Error.Code.Should().Be("XmlValidation.XmlMalformed");
     }
-
-    // ─── Cancellation ─────────────────────────────────────────────────────────
 
     [Fact]
     public async Task ValidateAsync_AlreadyCancelledToken_ThrowsOperationCancelledBeforeReading()
@@ -220,8 +204,6 @@ public sealed class XmlSchemaValidatorAsyncTests
         await act.Should().ThrowAsync<OperationCanceledException>();
     }
 
-    // ─── Argument Validation ──────────────────────────────────────────────────
-
     [Fact]
     public async Task ValidateAsync_NullStream_ThrowsArgumentNullException()
     {
@@ -257,8 +239,6 @@ public sealed class XmlSchemaValidatorAsyncTests
         var ex = await act.Should().ThrowAsync<ArgumentNullException>();
         ex.Which.ParamName.Should().Be("targetNamespace");
     }
-
-    // ─── Options Integration ──────────────────────────────────────────────────
 
     [Fact]
     public async Task ValidateAsync_WithIncludeWarnings_ValidXml_StillSucceeds()

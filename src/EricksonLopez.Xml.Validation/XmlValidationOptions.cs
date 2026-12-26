@@ -8,7 +8,9 @@ namespace EricksonLopez.Xml.Validation;
 /// </summary>
 /// <remarks>
 /// Instances are configured when registering XML validation services via
-/// <see cref="XmlValidationServiceCollectionExtensions.AddXmlValidation(Microsoft.Extensions.DependencyInjection.IServiceCollection, Action{XmlValidationOptions})"/>.
+/// <see cref="XmlValidationServiceCollectionExtensions.AddXmlValidation(Microsoft.Extensions.DependencyInjection.IServiceCollection, Action{XmlValidationOptions})"/>
+/// or passed directly to <see cref="XmlSchemaValidator(IXmlSchemaCache, XmlValidationOptions, Microsoft.Extensions.Logging.ILogger{XmlSchemaValidator}?)"/>.
+/// <see cref="XmlSchemaValidator"/> captures an immutable snapshot of these values during construction.
 /// </remarks>
 public sealed class XmlValidationOptions
 {
@@ -20,6 +22,7 @@ public sealed class XmlValidationOptions
     /// </summary>
     /// <value>
     /// <see langword="true"/> if warnings are included in validation results; otherwise, <see langword="false"/>.
+    /// The default value is <see langword="false"/>.
     /// </value>
     /// <remarks>
     /// When <see langword="false"/> (default), only schema errors are reported unless <see cref="TreatWarningsAsErrors"/> is enabled.
@@ -37,6 +40,7 @@ public sealed class XmlValidationOptions
     /// </summary>
     /// <value>
     /// <see langword="true"/> if schema warnings cause validation to fail; otherwise, <see langword="false"/>.
+    /// The default value is <see langword="false"/>.
     /// </value>
     /// <remarks>
     /// Setting this to <see langword="true"/> ensures schema warnings cause validation failure, and automatically includes warnings in the result.
@@ -54,12 +58,16 @@ public sealed class XmlValidationOptions
     /// Gets or sets the maximum number of characters allowed in the XML document to defend against denial of service.
     /// </summary>
     /// <value>
-    /// The maximum allowed characters, or <c>0</c> if unlimited. The default is 10,000,000.
+    /// The maximum allowed character count, or <c>0</c> if unlimited. The default value is <c>10,000,000</c> characters.
     /// </value>
     /// <remarks>
     /// Set to <c>0</c> for unlimited character count. Values must be greater than or equal to zero.
+    /// <para>
+    /// Security warning (CWE-400): Setting <c>0</c> disables document length enforcement completely and should only be used
+    /// for trusted internal batch pipelines where upstream transport limits are strictly enforced.
+    /// </para>
     /// </remarks>
-    /// <exception cref="ArgumentOutOfRangeException"><paramref name="value"/> is less than zero</exception>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="value"/> is less than zero.</exception>
     public long MaxCharactersInDocument
     {
         get => _maxCharactersInDocument;
@@ -77,12 +85,12 @@ public sealed class XmlValidationOptions
     /// Gets or sets the maximum number of validation errors and warnings collected before truncating further additions.
     /// </summary>
     /// <value>
-    /// The maximum number of validation errors and warnings to collect. The default is 100.
+    /// The maximum number of validation errors and warnings to collect. The default value is <c>100</c> entries.
     /// </value>
     /// <remarks>
     /// Enforces an upper limit on collected diagnostic messages to defend against memory exhaustion on malformed inputs.
     /// </remarks>
-    /// <exception cref="ArgumentOutOfRangeException"><paramref name="value"/> is less than or equal to zero</exception>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="value"/> is less than or equal to zero.</exception>
     public int MaxErrors
     {
         get => _maxErrors;
@@ -100,7 +108,7 @@ public sealed class XmlValidationOptions
     /// Gets or sets a value indicating whether inline schemas encountered in the XML document are processed.
     /// </summary>
     /// <value>
-    /// <see langword="true"/> if inline schemas are processed; otherwise, <see langword="false"/>. The default is <see langword="false"/>.
+    /// <see langword="true"/> if inline schemas are processed; otherwise, <see langword="false"/>. The default value is <see langword="false"/>.
     /// </value>
     /// <remarks>
     /// The default is <see langword="false"/> to defend against inline schema poisoning on untrusted input.

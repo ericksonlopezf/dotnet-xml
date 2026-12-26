@@ -6,10 +6,6 @@ using System.Threading.Tasks;
 
 namespace EricksonLopez.Xml.Validation.Tests.Common;
 
-/// <summary>
-/// A memory stream decorator that deterministically triggers cancellation upon the first async read,
-/// guaranteeing reliable, non-flaky testing of cooperative cancellation loops.
-/// </summary>
 public sealed class SlowAsyncStream : MemoryStream
 {
     private readonly CancellationTokenSource _cts;

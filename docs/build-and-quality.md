@@ -19,7 +19,7 @@ flowchart TD
     subgraph CIOrchestration ["2. GitHub Actions CI & Quality Gates"]
         Trigger["Triggers: push / pull_request / tags / dispatch"]
         CompGate["Compliance Gate\n(scripts/verify-compliance.ps1)"]
-        BuildTest["Build & Test Reusable Workflow\n(Multi-TFM: net8.0, net9.0, net10.0)"]
+        BuildTest["Build & Test Reusable Workflow\n(Pure net10.0 LTS)"]
         AotSmoke["NativeAOT Smoke Test\n(Linux x64 native binary execution)"]
         StrykerGate["Mutation Testing Gate\n(Stryker.NET >= 95% threshold)"]
         BenchGate["Benchmark Regression Gate\n(0 B heap allocation, <= 5% latency delta)"]
@@ -45,13 +45,13 @@ Every project across the repository inherits unified compilation rules from [`Di
 
 | MSBuild Property | Configured Value | Architectural Rationale |
 |---|---|---|
-| `<TargetFrameworks>` | `net8.0;net9.0;net10.0` | Multi-targets active Long Term Support (LTS) and Standard Term Support (STS) .NET runtimes. |
-| `<LangVersion>` | `latest` | Enables contemporary C# 12/13/14 language features across all build targets. |
+| `<TargetFramework>` | `net10.0` | Pure `.NET 10 LTS` runtime floor with zero legacy polyfills. |
+| `<LangVersion>` | `14.0` | Pins C# 14 language features deterministically across all build targets. |
 | `<Nullable>` | `enable` | Enforces non-nullable reference types and Roslyn static nullability analysis. |
-| `<ImplicitUsings>` | `enable` | Enables standard BCL implicit namespace imports consistently across all projects. |
+| `<ImplicitUsings>` | `disable` | Enforces explicit namespace imports across all C# files for deterministic symbol resolution. |
 | `<TreatWarningsAsErrors>` | `true` | Zero-tolerance compiler policy: any warning immediately fails the build. |
 | `<WarningLevel>` | `5` | Enables highest standard Roslyn compiler diagnostic level. |
-| `<AnalysisLevel>` | `latest-recommended` | Enforces recommended .NET code quality and style analyzers. |
+| `<AnalysisLevel>` | `10.0-recommended` | Pins .NET 10 recommended code quality and style analyzers deterministically. |
 | `<IsAotCompatible>` | `true` | Validates Native AOT readiness during Roslyn compilation. |
 | `<EnableTrimAnalyzer>` | `true` | Analyzes code paths for intermediate language (IL) trimming compatibility. |
 | `<GenerateDocumentationFile>` | `true` | Emits XML documentation comments (`.xml`) for IDE IntelliSense on library projects. |
@@ -80,7 +80,7 @@ sequenceDiagram
     MSBuild->>CPM: Resolve pinned dependency versions
     Dev->>MSBuild: dotnet build EricksonLopez.Xml.slnx -c Release
     MSBuild->>Snk: Cryptographically sign assemblies (if key exists)
-    MSBuild-->>Dev: Compiled binaries (net8.0, net9.0, net10.0)
+    MSBuild-->>Dev: Compiled binaries (net10.0)
     Dev->>Tests: dotnet test EricksonLopez.Xml.slnx -c Release --collect:"XPlat Code Coverage"
     Tests-->>Dev: trx test results + opencover/cobertura coverage
     Dev->>MSBuild: dotnet pack src/EricksonLopez.Xml.Validation -c Release
@@ -126,15 +126,15 @@ The repository configures 10 specialized GitHub Actions workflows located in `.g
 | # | Workflow File | Workflow Name | Trigger(s) | Primary Purpose |
 |---|---|---|---|---|
 | 1 | [`ci.yml`](../.github/workflows/ci.yml) | `CI` | `push`, `pull_request` (branches: `main`, `develop`) | Master CI pipeline executing compliance, build/test, and AOT smoke gates. |
-| 2 | [`dotnet-build-test.yml`](../.github/workflows/dotnet-build-test.yml) | `Reusable — .NET Build & Test` | `workflow_call` | Reusable multi-TFM compilation, test execution, SonarCloud analysis, and Codecov upload. |
+| 2 | [`dotnet-build-test.yml`](../.github/workflows/dotnet-build-test.yml) | `Reusable — .NET Build & Test` | `workflow_call` | Reusable `net10.0` compilation, test execution, SonarCloud analysis, and Codecov upload. |
 | 3 | [`publish.yml`](../.github/workflows/publish.yml) | `Publish to NuGet` | `push` (tags: `v*.*.*`), `workflow_dispatch` | Release pipeline with mutation gate, Sigstore attestation, NuGet OIDC publishing, and GitHub Release. |
-| 4 | [`aot-smoke-test.yml`](../.github/workflows/aot-smoke-test.yml) | `NativeAOT Smoke Test` | `workflow_call`, `push`, `pull_request` (`main`, `develop`), `workflow_dispatch` | Publishes and executes native Linux binary to verify IL trimming and AOT runtime invariants. |
+| 4 | [`aot-smoke-test.yml`](../.github/workflows/aot-smoke-test.yml) | `NativeAOT Smoke Test` | `workflow_call`, `workflow_dispatch` | Publishes and executes native Linux binary (called by `ci.yml`) to verify IL trimming and AOT runtime invariants. |
 | 5 | [`mutation-testing.yml`](../.github/workflows/mutation-testing.yml) | `Mutation Testing (Stryker)` | `workflow_call`, `push`/`pull_request` (`main`), cron (`0 3 * * 0`), `workflow_dispatch` | Evaluates test suite mutation score via Stryker.NET (enforces $\ge 95\%$ quality gate). |
 | 6 | [`benchmarks.yml`](../.github/workflows/benchmarks.yml) | `Benchmarks` | `workflow_call`, `workflow_dispatch` | On-demand BenchmarkDotNet execution with markdown step summaries and artifact persistence. |
 | 7 | [`benchmark-regression-gate.yml`](../.github/workflows/benchmark-regression-gate.yml) | `Benchmark Regression Gate` | `pull_request` (`main`, `develop`), `workflow_dispatch` | Enforces zero-allocation (0 B) heap invariant and $\le 5\%$ latency regression gate against baseline. |
-| 8 | [`weekly-benchmarks.yml`](../.github/workflows/weekly-benchmarks.yml) | `Weekly Benchmarks (Deep Review)` | cron (`0 2 * * 0` — Sundays 02:00 UTC), `workflow_dispatch` | Deep multi-framework (.NET 8, 9, 10) performance benchmarking. |
+| 8 | [`weekly-benchmarks.yml`](../.github/workflows/weekly-benchmarks.yml) | `Weekly Benchmarks (Deep Review)` | cron (`0 2 * * 0` — Sundays 02:00 UTC), `workflow_dispatch` | Deep scheduled .NET 10 performance and memory benchmarking. |
 | 9 | [`release-please.yml`](../.github/workflows/release-please.yml) | `Release Please` | `push` (`main`) | Automates semantic version bumps, CHANGELOG generation, and triggers `publish.yml` on release. |
-| 10 | [`repo-compliance.yml`](../.github/workflows/repo-compliance.yml) | `Repository Compliance & Quality Gate` | `push`, `pull_request` (`main`, `develop`), `workflow_dispatch` | Standalone validation of repository compliance, build diagnostics, test execution, and packing. |
+| 10 | [`repo-compliance.yml`](../.github/workflows/repo-compliance.yml) | `Repository Compliance & Quality Gate` | `workflow_dispatch` | On-demand standalone validation of repository compliance, build diagnostics, test execution, and packing. |
 
 ---
 
@@ -161,7 +161,7 @@ The repository configures 10 specialized GitHub Actions workflows located in `.g
 - **Secrets:** `SNK_KEY` (optional), `CODECOV_TOKEN` (optional), `SONAR_TOKEN` (optional).
 - **Steps:**
   1. Checkout with full history (`fetch-depth: 0`).
-  2. Multi-.NET SDK setup: `8.0.x`, `9.0.x`, `10.0.x`.
+  2. .NET SDK setup: `10.0.x`.
   3. Restore `EricksonLopez.snk` from base64 secret `SNK_KEY`.
   4. Restore dependencies for `EricksonLopez.Xml.slnx`.
   5. Setup Java 17 Zulu and install `dotnet-sonarscanner`.
@@ -198,7 +198,7 @@ The repository configures 10 specialized GitHub Actions workflows located in `.g
 - **File:** [`.github/workflows/aot-smoke-test.yml`](../.github/workflows/aot-smoke-test.yml)
 - **Triggers:** `workflow_call`, `push`/`pull_request` (`main`, `develop`), `workflow_dispatch`.
 - **Steps:**
-  1. Setup .NET SDKs (8.0, 9.0, 10.0) and restore `EricksonLopez.snk`.
+  1. Setup .NET SDK `10.0.x` and restore `EricksonLopez.snk`.
   2. Install Linux native build prerequisites: `clang`, `lld`, `zlib1g-dev`.
   3. Compile solution in `Release` mode.
   4. Publish `tests/EricksonLopez.Xml.Validation.AotTest/` using `dotnet publish -c Release -r linux-x64 --self-contained -p:TreatWarningsAsErrors=true -o ./aot-output`.
@@ -221,7 +221,7 @@ The repository configures 10 specialized GitHub Actions workflows located in `.g
 - **File:** [`.github/workflows/benchmark-regression-gate.yml`](../.github/workflows/benchmark-regression-gate.yml)
 - **Triggers:** `pull_request` (`main`, `develop`) affecting `src/**` or `benchmarks/**`, `workflow_dispatch`.
 - **Steps:**
-  1. Setup multi-.NET SDKs and restore dependencies.
+  1. Setup .NET SDK `10.0.x` and restore dependencies.
   2. Compile solution in `Release` configuration.
   3. Run benchmarks on PR head:
      ```bash
@@ -230,13 +230,13 @@ The repository configures 10 specialized GitHub Actions workflows located in `.g
      ```
   4. Evaluate gate via `pwsh ./scripts/verify-benchmark-gate.ps1`:
      - Baseline comparison against `benchmarks/results/baseline.json`.
-     - Zero-allocation verification: hot-path span operations must allocate exactly **0 B**.
+     - Zero-allocation verification: hot-path cache lookup operations (`CacheLookupContainsSchema`) must allocate **0 B**.
      - Mean latency regression must not exceed **5%** vs. baseline.
   5. Upload benchmark results artifact (`retention-days: 30`).
 
 ### 5.7 `benchmarks.yml` & `weekly-benchmarks.yml`
 - **`benchmarks.yml`:** On-demand runner accepting `benchmark-filter` input. Emits markdown summaries directly into `$GITHUB_STEP_SUMMARY` and uploads artifact bundle.
-- **`weekly-benchmarks.yml`:** Scheduled Sunday 02:00 UTC execution performing cross-TFM deep evaluation across .NET 8, 9, and 10 runtimes.
+- **`weekly-benchmarks.yml`:** Scheduled Sunday 02:00 UTC execution performing deep performance and allocation evaluation on the `.NET 10 LTS` runtime.
 
 ### 5.8 `release-please.yml` (Automated Versioning)
 - **File:** [`.github/workflows/release-please.yml`](../.github/workflows/release-please.yml)
@@ -262,14 +262,14 @@ The repository configures 10 specialized GitHub Actions workflows located in `.g
 | Quality Gate | Tool / Engine | Config File | Threshold / Standard | Action on Violation |
 |---|---|---|---|---|
 | **Repository Governance** | Custom PowerShell Verifier | [`scripts/verify-compliance.ps1`](../scripts/verify-compliance.ps1) | 0 violations (naming, links, boundary, CPM) | Job fails |
-| **Compiler Diagnostics** | Roslyn / MSBuild | [`Directory.Build.props`](../Directory.Build.props) | WarningLevel 5, AnalysisLevel latest-recommended, TreatWarningsAsErrors | Compilation fails |
-| **Unit & Integration Tests** | xUnit 2.9.3 + AwesomeAssertions 9.6.0 | [`tests/EricksonLopez.Xml.Validation.Tests/`](../tests/EricksonLopez.Xml.Validation.Tests/) | 100% pass across net8.0, net9.0, net10.0 (360 passes) | Build fails |
-| **Architectural Rules** | NetArchTest.Rules 1.3.2 | [`tests/EricksonLopez.Xml.Validation.ArchitectureTests/`](../tests/EricksonLopez.Xml.Validation.ArchitectureTests/) | 100% pass across net8.0, net9.0, net10.0 (15 passes) | Build fails |
-| **Code Coverage** | Coverlet 10.0.1 + Codecov | [`.codecov.yml`](../.codecov.yml) | Minimum **80%** line coverage target (90% aspirational) | PR warning / CI failure |
-| **Mutation Testing** | Stryker.NET | [`stryker-config.json`](../stryker-config.json) | High: 100%, Low: 98%, Break: **$\ge 95\%$** | Pipeline break |
-| **Static Code Analysis** | SonarCloud Scanner | [`.github/workflows/dotnet-build-test.yml`](../.github/workflows/dotnet-build-test.yml) | Sonar Way Quality Gate | PR check failure |
-| **Native AOT Trimming** | .NET Native AOT Compiler | [`tests/EricksonLopez.Xml.Validation.AotTest/`](../tests/EricksonLopez.Xml.Validation.AotTest/) | Binary executes successfully, 0 trim warnings | AOT job fails |
-| **Allocation Invariant** | BenchmarkDotNet + Verifier | [`scripts/verify-benchmark-gate.ps1`](../scripts/verify-benchmark-gate.ps1) | **0 B** heap allocation on span operations | PR gate fails |
+| **Compiler Diagnostics** | Roslyn / MSBuild | [`Directory.Build.props`](../Directory.Build.props) | WarningLevel 5, AnalysisLevel `10.0-recommended`, TreatWarningsAsErrors | Compilation fails |
+| **Unit & Integration Tests** | xUnit 2.9.3 + AwesomeAssertions 9.6.0 | [`tests/EricksonLopez.Xml.Validation.Tests/`](../tests/EricksonLopez.Xml.Validation.Tests/) | 100% pass on `net10.0` (265 passes) | Build fails |
+| **Architectural Rules** | BCL `System.Reflection` + `System.Reflection.Metadata` | [`tests/EricksonLopez.Xml.Validation.ArchitectureTests/`](../tests/EricksonLopez.Xml.Validation.ArchitectureTests/) | 100% pass on `net10.0` (9 passes) | Build fails |
+| **Code Coverage** | Coverlet 10.0.1 + Codecov | [`coverlet.runsettings`](../coverlet.runsettings) / [`.codecov.yml`](../.codecov.yml) | **100.00%** line, branch, and method coverage verified by Coverlet | PR warning / CI failure |
+| **Mutation Testing** | Stryker.NET | [`stryker-config.json`](../stryker-config.json) | High: 100%, Low: 98%, Break: **$\ge 95\%$** (100.00% verified) | Pipeline break |
+| **Static Code Analysis** | SonarCloud Scanner | [`.github/workflows/dotnet-build-test.yml`](../.github/workflows/dotnet-build-test.yml) | Sonar Way Quality Gate (conditional when `SONAR_TOKEN` is configured) | PR check failure |
+| **Native AOT Trimming** | .NET Native AOT Compiler | [`tests/EricksonLopez.Xml.Validation.AotTest/`](../tests/EricksonLopez.Xml.Validation.AotTest/) | Binary executes 39 runtime assertions with 0 trim/AOT warnings | AOT job fails |
+| **Allocation Invariant** | BenchmarkDotNet + Verifier | [`scripts/verify-benchmark-gate.ps1`](../scripts/verify-benchmark-gate.ps1) | **0 B** heap allocation on hot-path cache lookups (`CacheLookupContainsSchema`) | PR gate fails |
 | **Latency Regression** | BenchmarkDotNet + Verifier | [`benchmarks/results/baseline.json`](../benchmarks/results/baseline.json) | Mean latency regression **$\le 5\%$** vs baseline | PR gate fails |
 | **Dependency Scanning** | GitHub Dependabot | [`.github/dependabot.yml`](../.github/dependabot.yml) | Weekly checks on `nuget` and `github-actions` | Auto-generated security PR |
 
@@ -328,9 +328,9 @@ flowchart TD
     
     subgraph PRVerification ["Pull Request Verification"]
         GateComp["Repository Compliance Gate\n(verify-compliance.ps1)"]
-        MatrixBuild["Build Solution Release\n(net8.0, net9.0, net10.0)"]
-        UnitTests["Run 120 Tests (360 Passes)\n(Collect Coverage)"]
-        ArchTests["Run 5 Architecture Tests (15 Passes)\n(NetArchTest.Rules)"]
+        MatrixBuild["Build Solution Release\n(net10.0)"]
+        UnitTests["Run 265 Tests\n(Collect Coverage)"]
+        ArchTests["Run 9 Architecture Tests\n(BCL System.Reflection)"]
         AotSmokeTest["Run Native AOT Binary\n(Linux x64)"]
         BenchGateCheck["Benchmark Regression Check\n(0 B alloc, <= 5% latency delta)"]
         SonarCheck["SonarCloud Quality Gate\n(Static Analysis)"]

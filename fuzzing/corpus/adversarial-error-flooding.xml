@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Invoice xmlns="http://ericksonlopez.dev/invoice">
+  <!-- Flooding with dozens of schema-violating elements to test MaxErrors cap -->
+  <InvalidElement1>Error1</InvalidElement1>
+  <InvalidElement2>Error2</InvalidElement2>
+  <InvalidElement3>Error3</InvalidElement3>
+  <InvalidElement4>Error4</InvalidElement4>
+  <InvalidElement5>Error5</InvalidElement5>
+  <InvalidElement6>Error6</InvalidElement6>
+  <InvalidElement7>Error7</InvalidElement7>
+  <InvalidElement8>Error8</InvalidElement8>
+  <InvalidElement9>Error9</InvalidElement9>
+  <InvalidElement10>Error10</InvalidElement10>
+  <InvalidElement11>Error11</InvalidElement11>
+  <InvalidElement12>Error12</InvalidElement12>
+  <InvalidElement13>Error13</InvalidElement13>
+  <InvalidElement14>Error14</InvalidElement14>
+  <InvalidElement15>Error15</InvalidElement15>
+  <Total>not_a_number</Total>
+</Invoice>

@@ -6,9 +6,6 @@ using System.Xml.Schema;
 
 namespace EricksonLopez.Xml.Validation.Tests.Common;
 
-/// <summary>
-/// Diagnostic reflection helpers for testing internal invariants of System.Xml types.
-/// </summary>
 internal static class XmlSchemaTestHelper
 {
     private static readonly FieldInfo? ReaderSettingsField =
@@ -19,11 +16,6 @@ internal static class XmlSchemaTestHelper
         typeof(XmlReaderSettings).GetField("_xmlResolver", BindingFlags.Instance | BindingFlags.NonPublic)
         ?? typeof(XmlReaderSettings).GetField("xmlResolver", BindingFlags.Instance | BindingFlags.NonPublic);
 
-    /// <summary>
-    /// Reads the internal XmlResolver of an XmlSchemaSet (stored in its internal _readerSettings)
-    /// to verify Anti-XXE invariants.
-    /// In standard BCL XmlSchemaSet, XmlResolver only exposes a 'set' accessor, necessitating field inspection.
-    /// </summary>
     public static XmlResolver? GetXmlResolver(this XmlSchemaSet schemaSet)
     {
         ArgumentNullException.ThrowIfNull(schemaSet);

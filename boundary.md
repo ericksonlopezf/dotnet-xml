@@ -18,6 +18,6 @@
 
 ## 3. Explicit Boundary Exclusions
 
-- **No Schematron / RelaxNG Support**: Confined strictly to W3C XML Schema Definition (XSD) standards (see ADR-005).
-- **No In-Place DOM Mutation**: Focuses purely on schema validation and integrity verification, not document generation or XPath transformation.
-- **No Legacy Serialization**: Does not replace or depend on `XmlSerializer` or `DataContractSerializer`.
+- **No Schematron / RelaxNG / W3C XSD 1.1 / XML 1.1 Support**: Confined strictly to W3C XML 1.0 (Fifth Edition) and W3C XML Schema Definition Language (XSD) 1.0 Part 1 & Part 2 supported by `System.Xml.Schema` (see ADR-005). XSD 1.1 constructs (`xs:assert`, `xs:alternative`, `xs:openContent`) are not supported by the .NET BCL XSD engine.
+- **No In-Place DOM Mutation or XSLT**: Focuses purely on forward-only pull-streaming schema validation (`XmlReader` with `CloseInput = false`), not `XmlDocument`/`XDocument` manipulation, XPath querying, or `XslCompiledTransform` execution.
+- **No XML Cryptography (XMLDSig / C14N / XAdES) or Object Serialization**: Does not sign, canonicalize, or deserialize XML payloads (`SignedXml`, `XmlSerializer`, `DataContractSerializer`); operates as a non-destructive read-only perimeter validator upstream of application deserializers.

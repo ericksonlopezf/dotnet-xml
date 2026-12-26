@@ -13,13 +13,8 @@ using static EricksonLopez.Xml.Validation.Tests.Common.XmlTestSamples;
 
 namespace EricksonLopez.Xml.Validation.Tests;
 
-/// <summary>
-/// Verifies synchronous XML schema validation paths, Anti-XXE enforcement,
-/// and error mapping of <see cref="XmlSchemaValidator"/>.
-/// </summary>
 public sealed class XmlSchemaValidatorTests
 {
-    // ─── Happy Path ────────────────────────────────────────────────────────────
 
     [Fact]
     public void Validate_ValidXml_ReturnsSuccess()
@@ -62,8 +57,6 @@ public sealed class XmlSchemaValidatorTests
         stream.CanRead.Should().BeTrue();
     }
 
-    // ─── Schema Violations ────────────────────────────────────────────────────
-
     [Fact]
     public void Validate_MissingRequiredElement_ReturnsValidationError()
     {
@@ -95,8 +88,6 @@ public sealed class XmlSchemaValidatorTests
         result.Error.Description.Should().Contain("Pos ");
     }
 
-    // ─── Schema Not Registered ────────────────────────────────────────────────
-
     [Fact]
     public void Validate_UnregisteredSchema_ReturnsNotFoundError()
     {
@@ -120,8 +111,6 @@ public sealed class XmlSchemaValidatorTests
         result.IsFailure.Should().BeTrue();
         result.Error.Description.Should().Contain("http://my.namespace");
     }
-
-    // ─── Malformed XML ────────────────────────────────────────────────────────
 
     [Fact]
     public void Validate_MalformedXml_ReturnsMalformedError()
@@ -201,8 +190,6 @@ public sealed class XmlSchemaValidatorTests
         result.IsSuccess.Should().BeTrue();
     }
 
-    // ─── Anti-XXE ─────────────────────────────────────────────────────────────
-
     [Fact]
     public void Validate_DtdDeclared_ProhibitedAntiXxeFailsSafely()
     {
@@ -223,8 +210,6 @@ public sealed class XmlSchemaValidatorTests
         result.IsFailure.Should().BeTrue();
         result.Error.Code.Should().Be("XmlValidation.XmlMalformed");
     }
-
-    // ─── UTF-8 Bytes / Span ───────────────────────────────────────────────────
 
     [Fact]
     public void Validate_Utf8Span_ValidXml_ReturnsSuccess()
@@ -260,8 +245,6 @@ public sealed class XmlSchemaValidatorTests
         result.IsFailure.Should().BeTrue();
         result.Error.Code.Should().Be("XmlValidation.SchemaViolation");
     }
-
-    // ─── Argument Validation ──────────────────────────────────────────────────
 
     [Fact]
     public void Validate_NullXml_ThrowsArgumentNullException()
@@ -317,8 +300,6 @@ public sealed class XmlSchemaValidatorTests
         var ex = act.Should().Throw<ArgumentNullException>().Which;
         ex.ParamName.Should().Be("options");
     }
-
-    // ─── Warning Reporting ────────────────────────────────────────────────────
 
     [Fact]
     public void Validate_WithWarningsDisabled_WarningsAreIgnored()
@@ -764,8 +745,6 @@ public sealed class XmlSchemaValidatorTests
         result.IsFailure.Should().BeTrue();
         logger.LoggedMessages.Should().Contain(m => m.Contains("Malformed XML"));
     }
-
-    // ─── Regression Tests (Mega-Audit Remediation) ──────────────────────────
 
     [Fact]
     public void Validate_EmptySpan_ReturnsMalformedError()

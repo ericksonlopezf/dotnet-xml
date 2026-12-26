@@ -9,7 +9,7 @@ Enterprise systems frequently exchange critical documents based on global standa
 This level demonstrates how `EricksonLopez.Xml.Validation` loads these complex schemas from physical files and validates documents with precise constraint violation diagnostics.
 
 > [!NOTE]
-> The schemas included in `Schemas/` for this showcase are simplified demonstration models containing representative subsets of elements for each standard.
+> The schemas included in `Schemas/` for this showcase (`invoice.xsd`, `payment.xsd`) are **self-contained, single-namespace demonstration profiles** inspired by OASIS UBL 2.1 and ISO 20022 `pain.001.001.03`. They are not full multi-file `xs:import` schema distributions.
 
 ---
 
@@ -72,7 +72,7 @@ var result = validator.Validate(invalidUblXml, "urn:oasis:names:specification:ub
 // result.IsFailure == true
 // result.Error.Code == "XmlValidation.SchemaViolation"
 // result.Error.Description includes line, position, and expected elements:
-// "Line 6, Pos 4: The element 'Invoice' ... has invalid child element ... List of possible elements expected: 'InvoiceTypeCode' ..."
+// "Line 6, Pos 4: The element 'Invoice' in namespace 'urn:oasis:names:specification:ubl:schema:xsd:Invoice-2' has invalid child element 'LegalMonetaryTotal'. List of possible elements expected: 'InvoiceTypeCode'."
 ```
 
 ---

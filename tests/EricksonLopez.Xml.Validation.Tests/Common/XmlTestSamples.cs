@@ -2,10 +2,6 @@
 
 namespace EricksonLopez.Xml.Validation.Tests.Common;
 
-/// <summary>
-/// Centralized test fixtures, schemas, and XML payloads for the validation test suite.
-/// Eliminates copy-pasted string constants across individual test classes.
-/// </summary>
 public static class XmlTestSamples
 {
     public const string TargetNamespace = "http://ericksonlopez.dev/invoice";

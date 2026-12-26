@@ -18,6 +18,6 @@ This directory documents the foundational architectural, security, and performan
 | [ADR-012](adr-012-error-taxonomy-code-structure.md) | Structured Error Taxonomy and Diagnostic Error Codes | Accepted | 2026-09-02 |
 | [ADR-013](adr-013-thread-safe-precompiled-schema-cache.md) | Thread-Safe Precompiled Schema Cache Architecture | Accepted | 2026-09-02 |
 | [ADR-014](adr-014-benchmark-regression-policy.md) | Continuous Benchmark Regression Policy | Accepted | 2026-09-02 |
-| [ADR-015](adr-015-multi-targeting-strategy.md) | Multi-Targeting Strategy (.NET 8.0, 9.0, 10.0) | Accepted | 2026-09-02 |
+| [ADR-015](adr-015-multi-targeting-strategy.md) | Pure `.NET 10 LTS` (`net10.0`) Runtime Floor Strategy | Accepted (Amended) | 2026-12-20 |
 | [ADR-016](adr-016-architecture-testing-and-ci-cd-quality-gates.md) | Architecture Testing Suite and CI/CD Quality Gate Standardization | Accepted | 2026-09-03 |
 | [ADR-017](adr-017-extensibility-boundary-and-schema-cache-contract-segregation.md) | Extensibility Boundary and Schema Cache Contract Segregation | Accepted | 2026-09-13 |

@@ -10,7 +10,8 @@ Security fixes and patches are applied to the following active versions:
 
 | Version | Status | Supported .NET Runtimes | Notes |
 |---|---|---|---|
-| **1.0.x** | **Supported** | `.NET 8.0`, `.NET 9.0`, `.NET 10.0` | Active release line (`VersionPrefix=1.0.0`) |
+| **2.0.x** | **Prepared Candidate (Unreleased)** | `.NET 10.0 LTS` (`net10.0`) | Prepared candidate major line (`VersionPrefix=2.0.0`, `EricksonLopez.Result` `4.0.0`) |
+| **1.0.x** | **Supported (Published NuGet Baseline)** | `.NET 8.0`, `.NET 9.0`, `.NET 10.0` | Published NuGet release line (`EricksonLopez.Result` `3.0.0`) |
 | < 1.0.0 | Unsupported | N/A | Pre-release or legacy versions |
 
 ---
@@ -52,16 +53,18 @@ If you discover a security vulnerability or potential threat within this codebas
 - Schemas cannot dynamically fetch external schemas over HTTP/HTTPS during compilation. All imported or included schemas must be supplied locally.
 
 ### 3.3 Resource Exhaustion Mitigations
-- Documents containing recursive entity expansions ("Billion Laughs" attack) are intercepted by the underlying parser before expansion occurs.
-- Asynchronous validation (`ValidateAsync`) supports `CancellationToken` to terminate processing of excessively large streams.
+- Documents containing recursive entity expansions ("Billion Laughs" attack) are intercepted by the underlying parser before expansion occurs (`DtdProcessing.Prohibit`).
+- Document length is bounded by `XmlValidationOptions.MaxCharactersInDocument` (default `10,000,000` characters; setting `0` disables the limit and should only be used on trusted internal streams).
+- Diagnostic accumulation is bounded by `XmlValidationOptions.MaxErrors` (default `100` total messages across errors and warnings), and `ProcessInlineSchema` defaults to `false` to prevent inline schema poisoning.
+- Asynchronous validation (`ValidateAsync`) supports cooperative `CancellationToken` checks before and after every asynchronous XML node read.
 
 ---
 
 ## 4. Supply Chain Security
 
-- **Sigstore Provenance Attestation:** Production package artifacts (`.nupkg`) are cryptographically attested using GitHub's build provenance attestation (`actions/attest-build-provenance` v2.2.3) powered by Sigstore, establishing verifiable origin from the official repository workflow.
-- **NuGet Trusted Publishing (OIDC):** Package publishing to NuGet.org uses OpenID Connect (OIDC) token exchange via `NuGet/login@v1`. No permanent static NuGet API keys are stored as repository secrets.
-- **Strong Naming:** Assemblies are cryptographically signed with the project Strong Name Key (`EricksonLopez.snk`, `PublicKeyToken=f3a287785b2818a1`), enabling consumers with strict signing policies to verify binary identity.
-- **Central Package Management (CPM):** All dependencies are centrally declared and pinned in [`Directory.Packages.props`](Directory.Packages.props) to prevent transitive dependency hijacking or version drift.
+- **Sigstore Provenance Attestation:** Production package artifacts (`.nupkg`) are cryptographically attested using GitHub's build provenance attestation (`actions/attest-build-provenance` v2.4.0) powered by Sigstore, establishing verifiable origin from the official repository workflow.
+- **NuGet Trusted Publishing (OIDC):** Package publishing to NuGet.org uses OpenID Connect (OIDC) token exchange via `NuGet/login` v1.2.0. No permanent static NuGet API keys are stored as repository secrets.
+- **Strong Naming:** Assemblies are signed with the repository Strong Name Key (`EricksonLopez.snk`, `PublicKeyToken=f3a287785b2818a1`) for binary identity compatibility in strong-named .NET ecosystems; cryptographic supply-chain provenance is provided by Sigstore OIDC attestations rather than the public OSS `.snk` file.
+- **Central Package Management (CPM) & Source Mapping:** All dependencies are centrally pinned in [`Directory.Packages.props`](Directory.Packages.props) and restricted to `nuget.org` via `packageSourceMapping` in [`nuget.config`](nuget.config).
 - **Deterministic Builds & SourceLink:** Builds are reproducible with `<Deterministic>true</Deterministic>` and provide verified source auditing through `Microsoft.SourceLink.GitHub`.
 - **Trim & Native AOT Compatibility:** Analyzer flags `<IsAotCompatible>true</IsAotCompatible>` and `<EnableTrimAnalyzer>true</EnableTrimAnalyzer>` ensure that IL code undergoes strict static analysis without dynamic reflection vulnerabilities.

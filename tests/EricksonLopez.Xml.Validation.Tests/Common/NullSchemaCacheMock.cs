@@ -1,16 +1,20 @@
 // Copyright © Erickson Lopez. MIT License.
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Xml.Schema;
 
 namespace EricksonLopez.Xml.Validation.Tests.Common;
 
-/// <summary>
-/// A test stub for <see cref="IXmlSchemaCache"/> that simulates a cache returning true
-/// but with a null <see cref="XmlSchemaSet"/> output, testing defensive validation handling.
-/// </summary>
 public sealed class NullSchemaCacheMock : IXmlSchemaCache, IXmlSchemaSetProvider
 {
+    private readonly XmlSchemaSet? _schemaSet;
+
+    public NullSchemaCacheMock(XmlSchemaSet? schemaSet = null)
+    {
+        _schemaSet = schemaSet;
+    }
+
     public int Count => 1;
     public bool ContainsSchema(string targetNamespace) => true;
     public bool IsRootElementDeclared(string targetNamespace, string localName, string namespaceUri) => false;
@@ -19,9 +23,13 @@ public sealed class NullSchemaCacheMock : IXmlSchemaCache, IXmlSchemaSetProvider
     public void RegisterSchema(string targetNamespace, ReadOnlySpan<byte> utf8Xsd) { }
     public void Clear() { }
 
-    public bool TryGetSchemaSet(string targetNamespace, out XmlSchemaSet? schemaSet)
+    public bool TryGetSchemaSet(
+        string targetNamespace,
+        out XmlSchemaSet? schemaSet,
+        out HashSet<(string LocalName, string NamespaceUri)>? globalElements)
     {
-        schemaSet = null;
+        schemaSet = _schemaSet;
+        globalElements = null;
         return true;
     }
 }

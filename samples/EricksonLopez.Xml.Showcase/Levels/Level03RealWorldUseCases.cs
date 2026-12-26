@@ -6,17 +6,6 @@ using EricksonLopez.Xml.Validation;
 
 namespace EricksonLopez.Xml.Showcase.Levels;
 
-/// <summary>
-/// Demonstrates enterprise schema validation patterns using namespaces and document structures
-/// inspired by UBL 2.1 e-Invoice and ISO 20022 pain.001 standards.
-/// </summary>
-/// <remarks>
-/// <strong>Important:</strong> The XSD schemas used in this level are <em>simplified demonstration schemas</em>
-/// that share the official namespace URIs but contain only a subset of elements.
-/// They are <em>not</em> the complete, normative UBL 2.1 or ISO 20022 schema definitions.
-/// For production use against real-world documents, obtain the official schemas from
-/// OASIS (UBL 2.1) and ISO 20022.org (pain.001) respectively.
-/// </remarks>
 public static class Level03RealWorldUseCases
 {
     // NOTE: The following namespace URIs are the official standard URIs.
@@ -100,10 +89,6 @@ public static class Level03RealWorldUseCases
         </Document>
         """;
 
-    /// <summary>
-    /// Executes the real-world use cases showcase demonstration asynchronously.
-    /// </summary>
-    /// <returns>A task representing the asynchronous operation.</returns>
     public static Task RunAsync()
     {
         Console.WriteLine("\n================================================================================");
@@ -118,10 +103,13 @@ public static class Level03RealWorldUseCases
         var invoiceXsdPath = Path.Combine(schemasDir, "invoice.xsd");
         var paymentXsdPath = Path.Combine(schemasDir, "payment.xsd");
 
-        Console.WriteLine("[1] Registering UBL 2.1 schema (invoice.xsd)...");
+        Console.WriteLine("  Note: invoice.xsd and payment.xsd are self-contained single-namespace demonstration profiles");
+        Console.WriteLine("        inspired by OASIS UBL 2.1 and ISO 20022 pain.001.001.03 (not full multi-file xs:import distributions).\n");
+
+        Console.WriteLine("[1] Registering self-contained UBL 2.1 profile (invoice.xsd)...");
         cache.RegisterSchemaFile(UblNamespace, invoiceXsdPath);
 
-        Console.WriteLine("[2] Registering ISO 20022 pain.001 schema (payment.xsd)...");
+        Console.WriteLine("[2] Registering self-contained ISO 20022 pain.001 profile (payment.xsd)...");
         cache.RegisterSchemaFile(IsoPaymentNamespace, paymentXsdPath);
 
         // Scenario A: Valid UBL 2.1 electronic invoice

@@ -14,9 +14,9 @@ All contributors and maintainers are expected to abide by our [Code of Conduct](
 
 To build, test, and run the projects in this repository, you will need:
 
-- **.NET SDK:** .NET 10.0 SDK (`10.0.100` pinned in [`global.json`](global.json)), with .NET 8.0 and .NET 9.0 runtimes installed locally for cross-TFM execution. (Library targets `net8.0;net9.0;net10.0`).
+- **.NET SDK:** .NET 10.0 SDK (`10.0.100` pinned in [`global.json`](global.json)). (Library targets pure `.NET 10 LTS` / `net10.0`).
 - **Operating System:** Windows, Linux, or macOS.
-- **IDE:** Visual Studio 2022+ (v17.12+) / VS Code / JetBrains Rider (2024.3+).
+- **IDE:** Visual Studio 2026, JetBrains Rider, or VS Code with C# Dev Kit.
 
 ---
 
@@ -27,12 +27,12 @@ The repository solution is defined in [`EricksonLopez.Xml.slnx`](EricksonLopez.X
 ```text
 dotnet-xml/
 ├── src/
-│   └── EricksonLopez.Xml.Validation/                   # Core library package (packable, net8.0;net9.0;net10.0)
+│   └── EricksonLopez.Xml.Validation/                   # Core library package (packable, net10.0)
 ├── samples/
-│   └── EricksonLopez.Xml.Showcase/                     # 11-level reference implementation (net10.0)
+│   └── EricksonLopez.Xml.Showcase/                     # 12-level reference implementation (net10.0)
 ├── tests/
-│   ├── EricksonLopez.Xml.Validation.Tests/             # Unit and integration test suite (net8.0;net9.0;net10.0)
-│   ├── EricksonLopez.Xml.Validation.ArchitectureTests/ # NetArchTest architecture guardrail suite (net8.0;net9.0;net10.0)
+│   ├── EricksonLopez.Xml.Validation.Tests/             # Unit and integration test suite (net10.0)
+│   ├── EricksonLopez.Xml.Validation.ArchitectureTests/ # BCL System.Reflection architecture guardrail suite (net10.0)
 │   └── EricksonLopez.Xml.Validation.AotTest/           # Native AOT smoke verification project (net10.0)
 ├── benchmarks/
 │   └── EricksonLopez.Xml.Validation.Benchmarks/        # BenchmarkDotNet performance and allocation suite (net10.0)
@@ -126,10 +126,10 @@ powershell -ExecutionPolicy Bypass -File ./scripts/verify-compliance.ps1
 
 ### 4.7 Run the Interactive Showcase
 
-Run all 11 progressive levels of the showcase:
+Run all 12 progressive levels (`Level 00`–`Level 11`) of the showcase:
 
 ```bash
-dotnet run --project samples/EricksonLopez.Xml.Showcase/EricksonLopez.Xml.Showcase.csproj
+dotnet run --project samples/EricksonLopez.Xml.Showcase/EricksonLopez.Xml.Showcase.csproj -c Release -- --all
 ```
 
 Or run an individual showcase level (e.g., Level 3 for enterprise schemas):
@@ -177,8 +177,8 @@ All commit messages must follow the [Conventional Commits](https://www.conventio
 Before submitting a pull request, ensure the following quality checklist is satisfied:
 
 - [ ] **Build**: `dotnet build EricksonLopez.Xml.slnx -c Release` completes with 0 errors and 0 warnings (`TreatWarningsAsErrors` enabled).
-- [ ] **Automated Tests**: `dotnet test EricksonLopez.Xml.slnx -c Release` passes across .NET 8.0, 9.0, and 10.0.
-- [ ] **Architecture Rules**: NetArchTest suite passes (`EricksonLopez.Xml.Validation.ArchitectureTests`).
+- [ ] **Automated Tests**: `dotnet test EricksonLopez.Xml.slnx -c Release` passes on `.NET 10.0 LTS` (`net10.0`).
+- [ ] **Architecture Rules**: BCL `System.Reflection` architecture suite passes (`EricksonLopez.Xml.Validation.ArchitectureTests`).
 - [ ] **Native AOT & Trimming**: No trimming warnings; AOT smoke test publishes and runs cleanly (`tests/EricksonLopez.Xml.Validation.AotTest`).
 - [ ] **Security & Anti-XXE**: `DtdProcessing.Prohibit` and `XmlResolver = null` maintained across all code paths.
 - [ ] **Error Handling**: Uses `Result<T>` from `EricksonLopez.Result` (zero exceptions for validation control flow).

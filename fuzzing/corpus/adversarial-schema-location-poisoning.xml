@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Invoice xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://ericksonlopez.dev/invoice http://127.0.0.1:44444/malicious.xsd"
+         xmlns="http://ericksonlopez.dev/invoice">
+  <Id>INV-SCHEMA-POISON</Id>
+  <Total>99.99</Total>
+</Invoice>

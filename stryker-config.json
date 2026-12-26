@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/stryker-mutator/stryker-net/master/src/Stryker.Core/Stryker.Core/StrykerConfig.schema.json",
   "stryker-config": {
-    "project": "src/EricksonLopez.Xml.Validation/EricksonLopez.Xml.Validation.csproj",
+    "project": "EricksonLopez.Xml.Validation.csproj",
     "test-projects": [
-      "tests/EricksonLopez.Xml.Validation.Tests/EricksonLopez.Xml.Validation.Tests.csproj"
+      "EricksonLopez.Xml.Validation.Tests.csproj"
     ],
     "target-framework": "net10.0",
     "concurrency": 2,

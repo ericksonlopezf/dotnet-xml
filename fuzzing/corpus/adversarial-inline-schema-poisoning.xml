@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RootWithSchema xmlns="http://ericksonlopez.dev/invoice">
+  <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://ericksonlopez.dev/invoice">
+    <!-- Malicious inline schema attempting to relax constraints -->
+    <xs:element name="Invoice" type="xs:anyType" />
+  </xs:schema>
+  <Invoice>
+    <ArbitraryUnvalidatedContent />
+  </Invoice>
+</RootWithSchema>

@@ -6,7 +6,7 @@ Thank you for using `EricksonLopez.Xml.Validation`. This document explains the a
 
 ## 1. Documentation and Self-Service Resources
 
-Before opening an issue or asking for support, please review our comprehensive documentation:
+Before opening an issue or asking for support, please review the official portal ([ericksonlopez.dev/libraries/xml/](https://ericksonlopez.dev/libraries/xml/)) or our comprehensive repository documentation:
 
 - [Quick Start Guide](docs/quick-start.md) — 5-minute setup and basic validation examples.
 - [Getting Started](docs/getting-started.md) — Step-by-step developer guide.
@@ -16,14 +16,14 @@ Before opening an issue or asking for support, please review our comprehensive d
 - [Architecture Guide](docs/architecture-guide.md) — Architectural invariants, boundaries, and design principles.
 - [Architecture & Flow](docs/architecture-flow.md) — Visual Mermaid sequence, state, and pipeline diagrams.
 - [Best Practices](docs/best-practices.md) — Security, performance, lifecycle, and diagnostic guidelines.
-- [Performance Guide](docs/performance-guide.md) — Benchmarks, memory allocation, and Native AOT throughput.
-- [Migration Guide](docs/migration-guide.md) — Migrating from raw BCL `System.Xml.Schema` boilerplate.
+- [Performance Guide](docs/performance.md) — Benchmarks, memory allocation, and Native AOT throughput.
+- [Migration Guide (v2.0.0 & BCL)](docs/migration-v2.md) — Upgrading from v1.0.0 and migrating from raw BCL `System.Xml.Schema` boilerplate.
 - [FAQ](docs/faq.md) — Answers to frequently asked questions.
 - [Troubleshooting](docs/troubleshooting.md) — Solutions for common error codes and edge cases.
 - [Showcase Guide](docs/showcase-guide.md) — Running the interactive reference implementation (`samples/EricksonLopez.Xml.Showcase`).
 - [Build & Quality](docs/build-and-quality.md) — MSBuild settings, CPM, Roslyn analyzers, Coverlet, and Native AOT.
 - [Package Specification](docs/package-ecosystem.md) — Compatibility matrix, target frameworks, and dependency graph.
-- [Architecture Decision Records (ADRs)](docs/adr/) — Formal records for core architectural choices.
+- [Architecture Decision Records (ADRs)](docs/adr/readme.md) — Formal records for core architectural choices.
 
 ---
 
@@ -39,7 +39,7 @@ For questions, design discussions, and community sharing, use [GitHub Discussion
 For reproducible bugs and verified feature requests:
 - Check existing issues before opening a new one.
 - Provide a minimal reproducible example (code snippet and sample XSD/XML).
-- Specify the .NET SDK and runtime version (`net8.0`, `net9.0`, or `net10.0`).
+- Specify the .NET SDK and runtime version (`net10.0`).
 
 ---
 

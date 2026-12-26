@@ -21,7 +21,7 @@ public Task<Result<bool>> ValidateAsync(
     CancellationToken cancellationToken = default);
 ```
 
-The implementation configures `XmlReaderSettings.Async = true` and performs cooperative cancellation checks during reader advancement.
+The implementation configures `XmlReaderSettings.Async = true` exclusively on `ValidateAsync` (keeping `Async = false` on synchronous `Validate` overloads to avoid allocating 64 KB async reader buffers) and performs cooperative cancellation checks before schema lookup and after each `await xmlReader.ReadAsync().ConfigureAwait(false)` iteration. Note that while `XmlReader.ReadAsync()` itself does not accept a `CancellationToken` in the .NET BCL, callers reading untrusted network sockets should pair `CancellationToken` with transport-level read timeouts (e.g., Kestrel request body data-rate limits).
 
 ## Consequences
 

@@ -8,12 +8,11 @@ using System.Threading.Tasks;
 using EricksonLopez.Result;
 using EricksonLopez.Xml.Validation;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 
 namespace EricksonLopez.Xml.Showcase.Levels;
 
-/// <summary>
-/// Demonstrates validator customization and extensibility through decorator patterns.
-/// </summary>
 public static class Level08CustomizationAndExtensibility
 {
     private const string TargetNamespace = "https://ericksonlopez.dev/schemas/orders";
@@ -40,10 +39,6 @@ public static class Level08CustomizationAndExtensibility
         </Order>
         """;
 
-    /// <summary>
-    /// Executes the customization and decorator showcase demonstration asynchronously.
-    /// </summary>
-    /// <returns>A task representing the asynchronous operation.</returns>
     public static async Task RunAsync()
     {
         Console.WriteLine("\n================================================================================");
@@ -56,10 +51,13 @@ public static class Level08CustomizationAndExtensibility
         services.AddXmlValidation();
 
         // 2. Decorating IXmlSchemaValidator to incorporate auditing and telemetry (100% Trim-Safe / AOT-Friendly)
+        //    Forwarding IOptions<XmlValidationOptions> and ILogger<XmlSchemaValidator> preserves full host configuration.
         services.AddSingleton<IXmlSchemaValidator>(sp =>
         {
             var innerCache = sp.GetRequiredService<IXmlSchemaCache>();
-            var inner = new XmlSchemaValidator(innerCache);
+            var options = sp.GetService<IOptions<XmlValidationOptions>>()?.Value ?? new XmlValidationOptions();
+            var logger = sp.GetService<ILogger<XmlSchemaValidator>>();
+            var inner = new XmlSchemaValidator(innerCache, options, logger);
             return new AuditingXmlSchemaValidator(inner);
         });
 
@@ -112,20 +110,26 @@ public static class Level08CustomizationAndExtensibility
         Console.WriteLine($"    Schemas after Clear(): {auditingCache.Count}");
         Console.WriteLine($"    ContainsSchema after Clear(): {auditingCache.ContainsSchema(TargetNamespace)}");
 
-        Console.WriteLine("\n[4] Architectural Boundary Note (XML-API-001):");
+        Console.WriteLine("\n[4] Architectural Boundary Note (XML-API-001 / ADR-017):");
         Console.WriteLine("    • IXmlSchemaCache defines the public contract for registration and inspection.");
-        Console.WriteLine("    • XmlSchemaValidator internally requires IXmlSchemaSetProvider to retrieve compiled XmlSchemaSets.");
-        Console.WriteLine("    • This encapsulation prevents external consumers from mutating the precompiled schema sets.");
-        Console.WriteLine("    • AddXmlValidation() (no-arg overload) was used in [1] — AddXmlValidation follows the IServiceCollection");
-        Console.WriteLine("      TryAdd pattern, so subsequent service registration can override the defaults (decorator pattern above).");
+        Console.WriteLine("    • XmlSchemaValidator internally requires the assembly-internal IXmlSchemaSetProvider interface");
+        Console.WriteLine("      so compiled XmlSchemaSet instances cannot be retrieved and mutated by external callers.");
+        Console.WriteLine("    • Therefore, external IXmlSchemaCache wrappers (such as AuditingXmlSchemaCache) are for standalone");
+        Console.WriteLine("      registration/inspection facades only and CANNOT be passed to XmlSchemaValidator:");
+        try
+        {
+            var unsupportedValidator = new XmlSchemaValidator(auditingCache);
+            _ = unsupportedValidator.Validate(ValidXml, TargetNamespace);
+        }
+        catch (InvalidOperationException ex)
+        {
+            Console.WriteLine($"    ✔ Enforced at runtime: {ex.Message}");
+        }
+        Console.WriteLine("    • For validation telemetry, resilience, or metrics in DI, always decorate IXmlSchemaValidator as shown in [1].");
 
         Console.WriteLine("\n✔ Level 08 completed successfully.\n");
     }
 
-    /// <summary>
-    /// Demonstrative custom implementation of <see cref="IXmlSchemaCache"/> for telemetry and registration auditing.
-    /// Encapsulated privately inside Level08 to enforce One-Type-Per-File.
-    /// </summary>
     private sealed class AuditingXmlSchemaCache : IXmlSchemaCache
     {
         private readonly IXmlSchemaCache _inner;
@@ -171,10 +175,6 @@ public static class Level08CustomizationAndExtensibility
         }
     }
 
-    /// <summary>
-    /// Nested decorator for <see cref="IXmlSchemaValidator"/> to measure and log schema validation duration.
-    /// Encapsulated privately inside Level08 to enforce One-Type-Per-File.
-    /// </summary>
     private sealed class AuditingXmlSchemaValidator : IXmlSchemaValidator
     {
         private readonly IXmlSchemaValidator _inner;

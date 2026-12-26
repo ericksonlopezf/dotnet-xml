@@ -8,9 +8,6 @@ using EricksonLopez.Xml.Validation;
 
 namespace EricksonLopez.Xml.Validation.Benchmarks;
 
-/// <summary>
-/// Defines performance benchmarks for XML schema validation and cache lookup operations.
-/// </summary>
 [MemoryDiagnoser]
 [ShortRunJob]
 public class XmlValidationBenchmarks : IDisposable
@@ -48,9 +45,6 @@ public class XmlValidationBenchmarks : IDisposable
     private byte[] _validXmlBytes = null!;
     private MemoryStream _validXmlStream = null!;
 
-    /// <summary>
-    /// Initializes benchmark state, schema cache, and input buffers.
-    /// </summary>
     [GlobalSetup]
     public void Setup()
     {
@@ -61,9 +55,6 @@ public class XmlValidationBenchmarks : IDisposable
         _validXmlStream = new MemoryStream(_validXmlBytes);
     }
 
-    /// <summary>
-    /// Releases the stream resources used by the benchmark instance.
-    /// </summary>
     [GlobalCleanup]
     public void Dispose()
     {
@@ -71,20 +62,12 @@ public class XmlValidationBenchmarks : IDisposable
         GC.SuppressFinalize(this);
     }
 
-    /// <summary>
-    /// Measures performance of validating an XML document from a string.
-    /// </summary>
-    /// <returns>A <see cref="Result{T}"/> containing the validation result.</returns>
     [Benchmark(Baseline = true)]
     public Result<bool> ValidateFromString()
     {
         return _validator.Validate(ValidXmlString, TargetNamespace);
     }
 
-    /// <summary>
-    /// Measures performance of validating an XML document from a readable stream.
-    /// </summary>
-    /// <returns>A <see cref="Result{T}"/> containing the validation result.</returns>
     [Benchmark]
     public Result<bool> ValidateFromStream()
     {
@@ -92,23 +75,24 @@ public class XmlValidationBenchmarks : IDisposable
         return _validator.Validate(_validXmlStream, TargetNamespace);
     }
 
-    /// <summary>
-    /// Measures performance of validating an XML document from a read-only byte span.
-    /// </summary>
-    /// <returns>A <see cref="Result{T}"/> containing the validation result.</returns>
     [Benchmark]
     public Result<bool> ValidateFromSpan()
     {
         return _validator.Validate(_validXmlBytes.AsSpan(), TargetNamespace);
     }
 
-    /// <summary>
-    /// Measures performance of checking schema presence in the cache.
-    /// </summary>
-    /// <returns><see langword="true"/> if the schema is registered; otherwise, <see langword="false"/>.</returns>
     [Benchmark]
     public bool CacheLookupContainsSchema()
     {
         return _cache.ContainsSchema(TargetNamespace);
+    }
+
+    [Benchmark]
+    public Result<bool> ValidateWithAdHocSchemaCompilation()
+    {
+        var adHocCache = new XmlSchemaCache();
+        adHocCache.RegisterSchema(TargetNamespace, SampleXsd);
+        var adHocValidator = new XmlSchemaValidator(adHocCache);
+        return adHocValidator.Validate(ValidXmlString, TargetNamespace);
     }
 }

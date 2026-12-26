@@ -10,9 +10,6 @@ using EricksonLopez.Xml.Validation;
 
 namespace EricksonLopez.Xml.Showcase.Levels;
 
-/// <summary>
-/// Demonstrates thread-safety guarantees and cooperative cancellation under concurrent validation workloads.
-/// </summary>
 public static class Level05ProcessingAndConcurrency
 {
     private const string TargetNamespace = "https://ericksonlopez.dev/schemas/orders";
@@ -33,10 +30,6 @@ public static class Level05ProcessingAndConcurrency
         </Order>
         """;
 
-    /// <summary>
-    /// Executes the concurrency and cancellation showcase demonstration asynchronously.
-    /// </summary>
-    /// <returns>A task representing the asynchronous operation.</returns>
     public static async Task RunAsync()
     {
         Console.WriteLine("\n================================================================================");

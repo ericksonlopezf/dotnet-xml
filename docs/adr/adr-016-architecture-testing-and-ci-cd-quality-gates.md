@@ -17,7 +17,7 @@ Previously, `dotnet-xml` lacked an independent `ArchitectureTests` project, omit
 ## Decision
 
 1. **Introduce Architecture Testing Project**:
-   - Create `EricksonLopez.Xml.Validation.ArchitectureTests` using `NetArchTest.Rules` and `AwesomeAssertions`.
+   - Create `EricksonLopez.Xml.Validation.ArchitectureTests` using deterministic BCL `System.Reflection`, `System.Reflection.Metadata`, and `AwesomeAssertions` (eliminating external third-party `Mono.Cecil` reflection wrappers).
    - Implement tests asserting:
      - Dependency isolation: zero forbidden dependencies on ORMs (`EntityFrameworkCore`, `Dapper`), message brokers (`RabbitMQ`, `Kafka`), or web frameworks (`AspNetCore`).
      - Concrete service sealing: `XmlSchemaValidator` and `XmlSchemaCache` must be sealed.
@@ -35,7 +35,7 @@ Previously, `dotnet-xml` lacked an independent `ArchitectureTests` project, omit
 
 ### Positive
 - Prevents architectural erosion automatically in PR builds.
-- Enables seamless release publication via `publish.yml` without workflow dispatch failures.
+- Enables deterministic release publication via `publish.yml` without workflow dispatch failures.
 - Ensures total CI/CD governance consistency with Tier-1 repositories (`dotnet-sql-builder`, `dotnet-processes`, `dotnet-outbox`).
 
 ### Negative

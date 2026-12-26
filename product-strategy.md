@@ -89,7 +89,7 @@ EricksonLopez.Xml.Validation =
 ## 5. Adoption & Go-To-Market Roadmap
 
 1. **Developer Trust & Credibility:**
-   - Maintain 100% test pass rate across all supported .NET runtimes (.NET 8.0, 9.0, 10.0).
+   - Maintain 100% test pass rate on `.NET 10.0 LTS` (`net10.0`).
    - Continuous verification of Native AOT trimming via dedicated smoke tests.
 2. **Interactive Onboarding (The Showcase):**
    - Provide an 11-level executable showcase (`samples/EricksonLopez.Xml.Showcase`) demonstrating real enterprise schemas (UBL 2.1, ISO 20022).

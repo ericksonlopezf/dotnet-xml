@@ -33,7 +33,7 @@ function findJsonReports(dir) {
 
 function main() {
   const targetDir = process.argv[2] || 'StrykerOutput/ci';
-  const pkgName = process.argv[3] || 'Result';
+  const pkgName = process.argv[3] || 'Validation';
   const configFile = process.argv[4] || 'stryker-config.json';
 
   const thresholds = loadThresholds(configFile);
@@ -47,7 +47,8 @@ function main() {
     try {
       const data = JSON.parse(fs.readFileSync(jsonFiles[0], 'utf8'));
       if (data.mutationScore !== undefined) {
-        score = Number(data.mutationScore);
+        const parsedScore = Number(data.mutationScore);
+        score = Number.isFinite(parsedScore) ? parsedScore : 0;
       }
       const files = data.files || {};
       for (const f of Object.values(files)) {
@@ -76,10 +77,10 @@ function main() {
   }
 
   const passedGate = score >= thresholds.break && foundReport;
-  let statusLabel = '❌ FAILED';
-  if (score >= thresholds.high) statusLabel = '✅ HIGH';
-  else if (score >= thresholds.low) statusLabel = '🟡 LOW';
-  else if (score >= thresholds.break) statusLabel = '🟠 WARNING';
+  let statusLabel = 'FAILED';
+  if (score >= thresholds.high) statusLabel = 'HIGH';
+  else if (score >= thresholds.low) statusLabel = 'LOW';
+  else if (score >= thresholds.break) statusLabel = 'WARNING';
 
   const sha = process.env.GITHUB_SHA || 'unknown';
   const repo = process.env.GITHUB_REPOSITORY || '';

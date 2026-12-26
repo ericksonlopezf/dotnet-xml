@@ -6,9 +6,6 @@ using EricksonLopez.Xml.Validation;
 
 namespace EricksonLopez.Xml.Showcase.Levels;
 
-/// <summary>
-/// Demonstrates enterprise pipeline architecture incorporating defensive schema validation.
-/// </summary>
 public static class Level10EnterpriseArchitecture
 {
     private const string TargetNamespace = "https://ericksonlopez.dev/schemas/orders";
@@ -44,11 +41,12 @@ public static class Level10EnterpriseArchitecture
         </Order>
         """;
 
-    /// <summary>
-    /// Executes the enterprise architecture pipeline showcase demonstration asynchronously.
-    /// </summary>
-    /// <returns>A task representing the asynchronous operation.</returns>
-    public static async Task RunAsync()
+    private const string MalformedUntrustedXml = """
+        <!DOCTYPE Order [<!ENTITY xxe "blocked">]>
+        <Order xmlns="https://ericksonlopez.dev/schemas/orders"><OrderId>&xxe;</OrderId></Order>
+        """;
+
+    public static Task RunAsync()
     {
         Console.WriteLine("\n================================================================================");
         Console.WriteLine("  LEVEL 10: ENTERPRISE ARCHITECTURE AND DEFENSIVE PERIMETER PIPELINE");
@@ -61,28 +59,26 @@ public static class Level10EnterpriseArchitecture
         var pipeline = new EnterpriseXmlIngestionPipeline(validator);
 
         Console.WriteLine("[1] Processing trusted XML document through enterprise pipeline:");
-        var successResponse = await pipeline.ExecuteAsync(TrustedXml, TargetNamespace);
-        Console.WriteLine($"    • Pipeline Result: {successResponse.Status}");
+        var successResponse = pipeline.Execute(TrustedXml, TargetNamespace);
+        Console.WriteLine($"    • Pipeline Result: {successResponse.Status} (HTTP {successResponse.HttpStatusCode})");
         Console.WriteLine($"    • Message: {successResponse.Message}\n");
 
-        Console.WriteLine("[2] Processing tampered XML document through enterprise pipeline:");
-        var failedResponse = await pipeline.ExecuteAsync(UntrustedTamperedXml, TargetNamespace);
-        Console.WriteLine($"    • Pipeline Result: {failedResponse.Status}");
-        Console.WriteLine($"    • Message: {failedResponse.Message}");
+        Console.WriteLine("[2] Processing structurally invalid XML document (RFC 9457 -> 422 Unprocessable Content):");
+        var failedResponse = pipeline.Execute(UntrustedTamperedXml, TargetNamespace);
+        Console.WriteLine($"    • Pipeline Result: {failedResponse.Status} (HTTP {failedResponse.HttpStatusCode})");
+        Console.WriteLine($"    • Message: {failedResponse.Message}\n");
+
+        Console.WriteLine("[3] Processing malformed / DTD-laden XML document (RFC 9457 -> 400 Bad Request):");
+        var malformedResponse = pipeline.Execute(MalformedUntrustedXml, TargetNamespace);
+        Console.WriteLine($"    • Pipeline Result: {malformedResponse.Status} (HTTP {malformedResponse.HttpStatusCode})");
+        Console.WriteLine($"    • Message: {malformedResponse.Message}");
 
         Console.WriteLine("\n✔ Level 10 completed successfully.\n");
+        return Task.CompletedTask;
     }
 
-    /// <summary>
-    /// Represents the outcome of an enterprise ingestion pipeline operation.
-    /// Encapsulated privately inside Level10 to enforce One-Type-Per-File.
-    /// </summary>
-    private sealed record PipelineResponse(string Status, string Message);
+    private sealed record PipelineResponse(int HttpStatusCode, string Status, string Message);
 
-    /// <summary>
-    /// Coordinates defensive XML validation as a perimeter firewall within an ingestion pipeline.
-    /// Encapsulated privately inside Level10 to enforce One-Type-Per-File.
-    /// </summary>
     private sealed class EnterpriseXmlIngestionPipeline
     {
         private readonly IXmlSchemaValidator _validator;
@@ -92,23 +88,34 @@ public static class Level10EnterpriseArchitecture
             _validator = validator ?? throw new ArgumentNullException(nameof(validator));
         }
 
-        public async Task<PipelineResponse> ExecuteAsync(string rawXml, string targetNamespace)
+        public PipelineResponse Execute(string rawXml, string targetNamespace)
         {
             // Step 1 (Perimeter Firewall): Structural validation and Anti-XXE
             var validationResult = _validator.Validate(rawXml, targetNamespace);
 
             if (validationResult.IsFailure)
             {
+                // RFC 9457 Problem Details status mapping by taxonomy code
+                var (httpStatus, title) = validationResult.Error.Code switch
+                {
+                    "XmlValidation.XmlMalformed" => (400, "Bad Request"),
+                    "XmlValidation.SchemaViolation" => (422, "Unprocessable Content"),
+                    "XmlValidation.SchemaNotRegistered" => (422, "Unprocessable Content (Unsupported Namespace)"),
+                    _ => (500, "Internal Server Error")
+                };
+
                 // Defensive short-circuit: No deserializer or application handler is executed
                 return new PipelineResponse(
+                    HttpStatusCode: httpStatus,
                     Status: "REJECTED_AT_PERIMETER",
-                    Message: $"[400 Bad Request] XML rejected due to XSD contract violation: {validationResult.Error.Description}");
+                    Message: $"[{httpStatus} {title}] {validationResult.Error.Description}");
             }
 
             // Step 2: Safe deserialization and downstream processing guaranteed
-            return await Task.FromResult(new PipelineResponse(
+            return new PipelineResponse(
+                HttpStatusCode: 200,
                 Status: "ACCEPTED_AND_PROCESSED",
-                Message: "[200 OK] XML document verified and processed successfully into the domain core."));
+                Message: "[200 OK] XML document verified and processed successfully into the domain core.");
         }
     }
 }

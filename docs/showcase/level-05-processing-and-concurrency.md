@@ -25,7 +25,7 @@ flowchart TD
     T2 -->|Validate| SingletonValidator
     TN -->|Validate| SingletonValidator
 
-    SingletonValidator -->|Query SchemaSet O(1)| ConcurrentCache
+    SingletonValidator -->|"Query SchemaSet O(1)"| ConcurrentCache
 ```
 
 - **Lock-Free Read-Through**: Precompiled `XmlSchemaSet` instances stored in `ConcurrentDictionary<string, SchemaCacheEntry>` are immutable after compilation and shared concurrently without locking overhead. (`SchemaCacheEntry` is a private sealed record wrapping the compiled `XmlSchemaSet`.)

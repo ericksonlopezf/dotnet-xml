@@ -9,7 +9,10 @@
     <RootNamespace>EricksonLopez.Xml.Showcase</RootNamespace>
     <Description>Official executable reference implementation and interactive showcase for EricksonLopez.Xml.Validation.</Description>
     <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CA1707;IDE1006;CA1848;CA2007;CA1861;CA1859;CA1852;CA1031;CA1303;CA1812</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

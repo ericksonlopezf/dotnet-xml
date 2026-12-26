@@ -4,15 +4,8 @@ using System.Threading.Tasks;
 
 namespace EricksonLopez.Xml.Showcase.Levels;
 
-/// <summary>
-/// Demonstrates the foundational concepts and security architecture of XML schema validation.
-/// </summary>
 public static class Level00Conceptual
 {
-    /// <summary>
-    /// Executes the conceptual foundations showcase asynchronously.
-    /// </summary>
-    /// <returns>A task representing the asynchronous operation.</returns>
     public static Task RunAsync()
     {
         Console.WriteLine("\n================================================================================");
@@ -20,7 +13,7 @@ public static class Level00Conceptual
         Console.WriteLine("================================================================================\n");
 
         Console.WriteLine("1. WHAT IS ERICKSONLOPEZ.XML.VALIDATION?");
-        Console.WriteLine("   It is a high-performance XSD schema validation engine for .NET (net8.0+),");
+        Console.WriteLine("   It is a high-performance XSD schema validation engine for .NET 10 (net10.0),");
         Console.WriteLine("   designed with strict Anti-XXE security by default, thread-safe in-memory caching");
         Console.WriteLine("   of precompiled XmlSchemaSet instances, typed errors via Result<T>, and integration");
         Console.WriteLine("   with Microsoft Dependency Injection and zero-allocation structured logging.\n");
