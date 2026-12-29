@@ -25,9 +25,9 @@ graph TD
 
     subgraph DirectDependencies ["Direct NuGet Dependencies (Central Package Management)"]
         ResultPkg["EricksonLopez.Result (v4.0.0)"]
-        DiAbstractions["Microsoft.Extensions.DependencyInjection.Abstractions (v10.0.12)"]
-        LoggingAbstractions["Microsoft.Extensions.Logging.Abstractions (v10.0.12)"]
-        OptionsPkg["Microsoft.Extensions.Options (v10.0.12)"]
+        DiAbstractions["Microsoft.Extensions.DependencyInjection.Abstractions (v11.0.1)"]
+        LoggingAbstractions["Microsoft.Extensions.Logging.Abstractions (v11.0.1)"]
+        OptionsPkg["Microsoft.Extensions.Options (v11.0.1)"]
     end
 
     Showcase --> Core

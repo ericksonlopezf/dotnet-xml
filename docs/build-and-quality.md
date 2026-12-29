@@ -27,9 +27,9 @@ flowchart TD
 
     subgraph PackagingAndRelease ["3. Packaging & Supply Chain Security"]
         Pack["dotnet pack -c Release\n(Package Generation & XML Documentation)"]
-        Sign["Strong Name Signing\n(EricksonLopez.snk key pair)"]
-        Sigstore["Sigstore Attestation\n(actions/attest-build-provenance)"]
-        Oidc["NuGet OIDC Trusted Publishing\n(NuGet/login@v1 - No static API keys)"]
+        Sign["Strong Name Signing\n(Committed EricksonLopez.snk, PublicSign=false)"]
+        Sigstore["Sigstore Attestation\n(actions/attest-build-provenance v4.2.2)"]
+        Oidc["NuGet OIDC Trusted Publishing\n(NuGet/login v1.2.0 - No static API keys)"]
         GhRel["GitHub Releases\n(Automated tag release & notes)"]
     end
 
@@ -98,24 +98,22 @@ sequenceDiagram
   - Strict warning escalation (`TreatWarningsAsErrors=true`) enforced.
   - Required for packaging, benchmarking, mutation testing, and production deployment.
 
-### 3.3 Strong Name Signing Architecture
+### 3.3 Strong Name Signing Architecture (Standard 2A)
 
-Assemblies are conditionally signed via RSA key pair using properties in [`Directory.Build.props`](../Directory.Build.props):
+Assemblies are strong-name signed using the committed [`EricksonLopez.snk`](../EricksonLopez.snk) key pair (`596` bytes, `PublicKeyToken=f3a287785b2818a1`) governed by [`Directory.Build.props`](../Directory.Build.props):
 
 ```xml
-<SignAssembly Condition="Exists('$(MSBuildThisFileDirectory)EricksonLopez.snk')">true</SignAssembly>
-<AssemblyOriginatorKeyFile Condition="Exists('$(MSBuildThisFileDirectory)EricksonLopez.snk')">$(MSBuildThisFileDirectory)EricksonLopez.snk</AssemblyOriginatorKeyFile>
+<SignAssembly Condition="'$(STRYKER_MUTATION_RUN)' == 'true' or '$(StrykerMutationRun)' == 'true'">false</SignAssembly>
+<SignAssembly Condition="'$(STRYKER_MUTATION_RUN)' != 'true' and '$(StrykerMutationRun)' != 'true' and Exists('$(MSBuildThisFileDirectory)EricksonLopez.snk')">true</SignAssembly>
+<PublicSign>false</PublicSign>
+<AssemblyOriginatorKeyFile Condition="'$(SignAssembly)' == 'true' and Exists('$(MSBuildThisFileDirectory)EricksonLopez.snk')">$(MSBuildThisFileDirectory)EricksonLopez.snk</AssemblyOriginatorKeyFile>
+<AssemblyOriginatorKeyFile Condition="'$(SignAssembly)' != 'true'"></AssemblyOriginatorKeyFile>
 <PublicKey Condition="'$(SignAssembly)' == 'true'">0024000004800000940000000602000000240000525341310004000001000100655c867cb6d2e3a8d53e10d858994a49ea6b428de6e1e2eec19c71f0409345a7bf1649e9208282982347d90153f237f1aef003468e4a913598faa0b96815de53ede401790587fef88c7869884cdbf4372e74a44facf7dd6995e9b832285f8c548f531e1886d6712632139b617cd4f13988021b7cc32b5c3af18f52e19ae2a6cc</PublicKey>
+<PublicKey Condition="'$(SignAssembly)' != 'true'"></PublicKey>
 <DefineConstants Condition="'$(SignAssembly)' == 'true'">$(DefineConstants);SIGN_ASSEMBLY</DefineConstants>
 ```
 
-In CI pipelines, the base64-encoded secret `SNK_KEY` is decoded before compilation:
-```bash
-if [ -n "$SNK_KEY" ]; then
-  echo "$SNK_KEY" | tr -d '\n\r ' | base64 --decode > EricksonLopez.snk
-fi
-```
-This ensures that the public key token remains deterministic across builds while keeping the private key secure.
+No `SNK_KEY` secret decoding step exists in any GitHub Actions workflow (`0` `SNK_KEY` references across `.github/workflows/*.yml`). Under `STRYKER_MUTATION_RUN=true`, strong-name signing is temporarily disabled to avoid Roslyn in-memory compilation failures during mutation analysis, while all standard local and CI builds produce full strong-name signatures (`PublicSign=false`) with deterministic `InternalsVisibleTo` key propagation.
 
 ---
 
@@ -144,10 +142,10 @@ The repository configures 10 specialized GitHub Actions workflows located in `.g
 - **File:** [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)
 - **Triggers:** `push` and `pull_request` to `main` and `develop`.
 - **Jobs:**
-  1. `compliance-gate`: Runs on `ubuntu-latest`. Checks out repository, sets up .NET SDK 10.0.x, and executes `pwsh ./scripts/verify-compliance.ps1`. Fails immediately if any governance, file naming, or boundary violation is detected.
+  1. `compliance-gate`: Runs on `ubuntu-latest`. Checks out repository (`actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1`), sets up .NET SDK `10.0.x` (`actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0`), and executes `pwsh ./scripts/verify-compliance.ps1`. Fails immediately if any governance, file naming, or boundary violation is detected.
   2. `build-and-test`: Depends on `compliance-gate`. Invokes reusable workflow `./.github/workflows/dotnet-build-test.yml` with `artifact-name: test-results`.
   3. `aot-smoke-test`: Depends on `compliance-gate`. Invokes reusable workflow `./.github/workflows/aot-smoke-test.yml`.
-- **Secrets Forwarded:** `SNK_KEY`, `CODECOV_TOKEN`, `SONAR_TOKEN`.
+- **Secrets Forwarded:** `CODECOV_TOKEN`, `SONAR_TOKEN`.
 
 ### 5.2 `dotnet-build-test.yml` (Reusable Build & Test)
 - **File:** [`.github/workflows/dotnet-build-test.yml`](../.github/workflows/dotnet-build-test.yml)
@@ -158,52 +156,51 @@ The repository configures 10 specialized GitHub Actions workflows located in `.g
   - `test-project` (string, default: `""`): Specific test project path.
   - `upload-coverage` (boolean, default: `true`): Whether to upload coverage to Codecov.
   - `artifact-name` (string, default: `"test-results"`): Name for uploaded test artifacts.
-- **Secrets:** `SNK_KEY` (optional), `CODECOV_TOKEN` (optional), `SONAR_TOKEN` (optional).
-- **Steps:**
-  1. Checkout with full history (`fetch-depth: 0`).
-  2. .NET SDK setup: `10.0.x`.
-  3. Restore `EricksonLopez.snk` from base64 secret `SNK_KEY`.
-  4. Restore dependencies for `EricksonLopez.Xml.slnx`.
-  5. Setup Java 17 Zulu and install `dotnet-sonarscanner`.
-  6. Begin SonarCloud analysis (if `SONAR_TOKEN` present) with OpenCover report paths and coverage exclusions.
-  7. Compile solution in `Release` mode (`--no-restore`).
-  8. Execute tests across all runtimes with Cobertura and OpenCover collectors.
-  9. End SonarCloud analysis.
-  10. Upload test results (`test-results.trx`) via `actions/upload-artifact@v4`.
-  11. Upload coverage report to Codecov via `codecov/codecov-action@v5.3.1`.
+- **Secrets:** `CODECOV_TOKEN` (optional), `SONAR_TOKEN` (optional).
+- **Steps (all actions pinned by SHA-40):**
+  1. Checkout with full history (`actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1`, `fetch-depth: 0`).
+  2. .NET SDK setup (`actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0`, `10.0.x`).
+  3. Restore dependencies for `EricksonLopez.Xml.slnx` (strong-name key `EricksonLopez.snk` is committed in-repo).
+  4. Setup Java 17 Zulu (`actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0`) and install `dotnet-sonarscanner` (`10.1.2`) when `SONAR_TOKEN` is configured.
+  5. Begin SonarCloud analysis (if `SONAR_TOKEN` present) with OpenCover report paths and coverage exclusions.
+  6. Compile solution in `Release` mode (`--no-restore`).
+  7. Execute tests on `net10.0` with Cobertura and OpenCover collectors.
+  8. End SonarCloud analysis.
+  9. Upload test results (`test-results.trx`) via `actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2`.
+  10. Upload coverage report to Codecov via `codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1`.
 - **Artifacts Produced:** `./test-results/` (TRX files, `coverage.cobertura.xml`, `coverage.opencover.xml`).
 
 ### 5.3 `publish.yml` (Publish to NuGet & Release)
 - **File:** [`.github/workflows/publish.yml`](../.github/workflows/publish.yml)
 - **Triggers:**
   - `push` with tag pattern `v*.*.*`.
-  - `workflow_dispatch` with optional `version` input (e.g., `1.0.0`).
+  - `workflow_dispatch` with optional `version` input (e.g., `2.0.0`, without `v` prefix).
 - **Permissions:** `id-token: write`, `contents: write`, `attestations: write`, `statuses: read`, `actions: read`.
 - **Jobs:**
-  1. `mutation-gate-check`: Runs `scripts/verify-mutation-gate.js` to evaluate whether the commit on `main` has a verified passing Stryker mutation status. Outputs: `needs_stryker`, `can_proceed`, `evaluated_commit`, `mutation_score`.
+  1. `mutation-gate-check`: Checks out via `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1` and runs `scripts/verify-mutation-gate.js` via `actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0` to evaluate whether the commit on `main` has a verified passing Stryker mutation status. Outputs: `needs_stryker`, `can_proceed`, `evaluated_commit`, `mutation_score`.
   2. `stryker-gate`: Conditional job executed if `needs_stryker == 'true'`. Invokes `mutation-testing.yml` with `full-run: true`.
   3. `publish`: Executes only if mutation quality gates pass. Steps:
-     - Resolve target version from dispatch input, tag name, or `Directory.Build.props`.
-     - Setup .NET SDK 10.0.x and restore Strong Name key.
-     - Restore and build solution in `Release` configuration.
-     - Execute pre-publish test suite and upload coverage report to Codecov.
+     - Resolve target version from dispatch input, tag name, or `Directory.Build.props` (`VersionPrefix` `2.0.0`).
+     - Setup .NET SDK `10.0.x` (`actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0`) and run `./scripts/verify-compliance.ps1`.
+     - Restore and build solution in `Release` configuration (signed via committed `EricksonLopez.snk`, `PublicSign=false`).
+     - Execute pre-publish test suite and upload coverage report via `codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1`.
      - Pack `src/EricksonLopez.Xml.Validation/EricksonLopez.Xml.Validation.csproj` into `./artifacts/`.
-     - Generate cryptographic Sigstore Provenance Attestation via `actions/attest-build-provenance@v2.2.3`.
-     - Authenticate with NuGet.org via OpenID Connect (OIDC) using `NuGet/login@v1`.
+     - Generate cryptographic Sigstore Provenance Attestation via `actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2`.
+     - Authenticate with NuGet.org via OpenID Connect (OIDC) using `NuGet/login@8d196754b4036150537f70ac539e15c2f1028841 # v1.2.0`.
      - Push package via `dotnet nuget push ./artifacts/*.nupkg --source https://api.nuget.org/v3/index.json --skip-duplicate`.
-     - Create official GitHub Release with release notes and attached `.nupkg` via `softprops/action-gh-release@v2.0.8`.
-- **Secrets Used:** `SNK_KEY`, `CODECOV_TOKEN`, `GITHUB_TOKEN`. (NuGet publishing uses OIDC `id-token` without static API keys).
+     - Create official GitHub Release (on tag-triggered runs) with release notes and attached `.nupkg` / `.snupkg` via `softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0`.
+- **Secrets Used:** `CODECOV_TOKEN`, `GITHUB_TOKEN`. (NuGet publishing uses OIDC `id-token` without static API keys, and strong-name signing uses the committed `EricksonLopez.snk`).
 
 ### 5.4 `aot-smoke-test.yml` (Native AOT Smoke Verification)
 - **File:** [`.github/workflows/aot-smoke-test.yml`](../.github/workflows/aot-smoke-test.yml)
-- **Triggers:** `workflow_call`, `push`/`pull_request` (`main`, `develop`), `workflow_dispatch`.
+- **Triggers:** `workflow_call` (invoked by `ci.yml`), `workflow_dispatch`.
 - **Steps:**
-  1. Setup .NET SDK `10.0.x` and restore `EricksonLopez.snk`.
+  1. Setup .NET SDK `10.0.x` (`actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0`).
   2. Install Linux native build prerequisites: `clang`, `lld`, `zlib1g-dev`.
   3. Compile solution in `Release` mode.
-  4. Publish `tests/EricksonLopez.Xml.Validation.AotTest/` using `dotnet publish -c Release -r linux-x64 --self-contained -p:TreatWarningsAsErrors=true -o ./aot-output`.
+  4. Publish `tests/EricksonLopez.Xml.Validation.AotTest/` using `dotnet publish -c Release -r linux-x64 --self-contained -p:TrimmerSingleWarn=false -p:TreatWarningsAsErrors=true -p:WarningLevel=5 --output ./aot-output` (with `DOTNET_EnableAotCompilationWarningsAsErrors=true`).
   5. Execute `./aot-output/EricksonLopez.Xml.Validation.AotTest` directly as a native ELF binary.
-  6. Verifies that Anti-XXE enforcement, synchronous validation, streaming, and span operations succeed without JIT runtime or IL reflection warnings.
+  6. Verifies that Anti-XXE enforcement, synchronous validation, streaming, and span operations succeed across 39 assertions without JIT runtime or IL reflection warnings (uploads `./aot-output/` via `actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2` on failure).
 
 ### 5.5 `mutation-testing.yml` (Stryker.NET Mutation Analysis)
 - **File:** [`.github/workflows/mutation-testing.yml`](../.github/workflows/mutation-testing.yml)
@@ -242,9 +239,9 @@ The repository configures 10 specialized GitHub Actions workflows located in `.g
 - **File:** [`.github/workflows/release-please.yml`](../.github/workflows/release-please.yml)
 - **Trigger:** `push` to `main`.
 - **Mechanism:**
-  - Evaluates conventional commits via `googleapis/release-please-action@v4.1.3`.
-  - Maintains `.release-please-manifest.json` and updates `CHANGELOG.md`.
-  - When a release PR is merged, creates git tag `v*.*.*` and triggers `publish.yml` via GitHub REST API `createWorkflowDispatch`.
+  - Evaluates conventional commits via `googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4.4.1`.
+  - Maintains `.release-please-manifest.json` (currently `2.0.0`) and release configuration in `.release-please-config.json`.
+  - When a release PR is merged, creates git tag `v*.*.*` and triggers `publish.yml` via GitHub REST API `createWorkflowDispatch` (`actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0`).
 
 ### 5.9 `repo-compliance.yml` (Standalone Compliance Gate)
 - **File:** [`.github/workflows/repo-compliance.yml`](../.github/workflows/repo-compliance.yml)
@@ -263,9 +260,9 @@ The repository configures 10 specialized GitHub Actions workflows located in `.g
 |---|---|---|---|---|
 | **Repository Governance** | Custom PowerShell Verifier | [`scripts/verify-compliance.ps1`](../scripts/verify-compliance.ps1) | 0 violations (naming, links, boundary, CPM) | Job fails |
 | **Compiler Diagnostics** | Roslyn / MSBuild | [`Directory.Build.props`](../Directory.Build.props) | WarningLevel 5, AnalysisLevel `10.0-recommended`, TreatWarningsAsErrors | Compilation fails |
-| **Unit & Integration Tests** | xUnit 2.9.3 + AwesomeAssertions 9.6.0 | [`tests/EricksonLopez.Xml.Validation.Tests/`](../tests/EricksonLopez.Xml.Validation.Tests/) | 100% pass on `net10.0` (265 passes) | Build fails |
+| **Unit & Integration Tests** | xUnit 2.9.3 + AwesomeAssertions 9.6.0 | [`tests/EricksonLopez.Xml.Validation.Tests/`](../tests/EricksonLopez.Xml.Validation.Tests/) | 100% pass on `net10.0` (227 AST methods / 265 xUnit runtime cases) | Build fails |
 | **Architectural Rules** | BCL `System.Reflection` + `System.Reflection.Metadata` | [`tests/EricksonLopez.Xml.Validation.ArchitectureTests/`](../tests/EricksonLopez.Xml.Validation.ArchitectureTests/) | 100% pass on `net10.0` (9 passes) | Build fails |
-| **Code Coverage** | Coverlet 10.0.1 + Codecov | [`coverlet.runsettings`](../coverlet.runsettings) / [`.codecov.yml`](../.codecov.yml) | **100.00%** line, branch, and method coverage verified by Coverlet | PR warning / CI failure |
+| **Code Coverage** | Coverlet 10.1.1 + Codecov | [`coverlet.runsettings`](../coverlet.runsettings) / [`.codecov.yml`](../.codecov.yml) | **100.00%** line, branch, and method coverage verified by Coverlet | PR warning / CI failure |
 | **Mutation Testing** | Stryker.NET | [`stryker-config.json`](../stryker-config.json) | High: 100%, Low: 98%, Break: **$\ge 95\%$** (100.00% verified) | Pipeline break |
 | **Static Code Analysis** | SonarCloud Scanner | [`.github/workflows/dotnet-build-test.yml`](../.github/workflows/dotnet-build-test.yml) | Sonar Way Quality Gate (conditional when `SONAR_TOKEN` is configured) | PR check failure |
 | **Native AOT Trimming** | .NET Native AOT Compiler | [`tests/EricksonLopez.Xml.Validation.AotTest/`](../tests/EricksonLopez.Xml.Validation.AotTest/) | Binary executes 39 runtime assertions with 0 trim/AOT warnings | AOT job fails |
@@ -288,7 +285,7 @@ gitGraph
     commit id: "test: architecture tests"
     checkout main
     merge develop id: "PR #12 merged to main"
-    commit id: "chore(main): release 1.1.0" tag: "v1.1.0"
+    commit id: "chore(main): release 2.0.0" tag: "v2.0.0"
 ```
 
 - **`main`**:
@@ -314,8 +311,8 @@ gitGraph
 
 ### 8.2 Supply Chain Security Pillars
 - **Strong Name Signing:** Protects against assembly spoofing and allows consumption in strong-named enterprise environments.
-- **Sigstore Provenance Attestation (`actions/attest-build-provenance`):** Emits cryptographic build attestations linked to GitHub Actions execution identity, satisfying SLSA Level 3 provenance requirements.
-- **NuGet Trusted Publishing (OIDC):** Authenticates directly to NuGet.org via short-lived OpenID Connect JWT tokens (`NuGet/login@v1`), eliminating long-lived, static API keys.
+- **Sigstore Provenance Attestation (`actions/attest-build-provenance` v4.2.2):** Emits cryptographic build attestations linked to GitHub Actions execution identity, satisfying SLSA provenance requirements.
+- **NuGet Trusted Publishing (OIDC):** Authenticates directly to NuGet.org via short-lived OpenID Connect JWT tokens (`NuGet/login` v1.2.0, SHA-40 pinned), eliminating long-lived, static API keys.
 - **Reproducible CPM Builds:** Dependency versions locked centrally in `Directory.Packages.props`, preventing supply chain transitive package hijacking.
 
 ---
@@ -329,7 +326,7 @@ flowchart TD
     subgraph PRVerification ["Pull Request Verification"]
         GateComp["Repository Compliance Gate\n(verify-compliance.ps1)"]
         MatrixBuild["Build Solution Release\n(net10.0)"]
-        UnitTests["Run 265 Tests\n(Collect Coverage)"]
+        UnitTests["Run 227 Test Methods\n(265 xUnit Cases + Coverage)"]
         ArchTests["Run 9 Architecture Tests\n(BCL System.Reflection)"]
         AotSmokeTest["Run Native AOT Binary\n(Linux x64)"]
         BenchGateCheck["Benchmark Regression Check\n(0 B alloc, <= 5% latency delta)"]
@@ -353,8 +350,8 @@ flowchart TD
         RelPlease["Release Please Action\n(Creates Tag v*.*.*)"]
         MutCheck["Verify Mutation Quality Gate\n(Stryker.NET >= 95%)"]
         PackNupkg["dotnet pack -c Release\n(EricksonLopez.Xml.Validation.nupkg)"]
-        Attest["Sigstore Build Attestation\n(attest-build-provenance)"]
-        OidcAuth["NuGet OIDC Login\n(NuGet/login@v1)"]
+        Attest["Sigstore Build Attestation\n(attest-build-provenance v4.2.2)"]
+        OidcAuth["NuGet OIDC Login\n(NuGet/login v1.2.0)"]
         PushNuget["dotnet nuget push\n(api.nuget.org - skip-duplicate)"]
         GhRelease["Create GitHub Release\n(Attach .nupkg + Release Notes)"]
     end

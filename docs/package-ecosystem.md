@@ -12,7 +12,7 @@ The solution [`EricksonLopez.Xml.slnx`](../EricksonLopez.Xml.slnx) contains 6 pr
 |---|---|---|---|---|
 | [`src/EricksonLopez.Xml.Validation/EricksonLopez.Xml.Validation.csproj`](../src/EricksonLopez.Xml.Validation/EricksonLopez.Xml.Validation.csproj) | Library | `net10.0` | **`true`** | [`EricksonLopez.Xml.Validation`](https://www.nuget.org/packages/EricksonLopez.Xml.Validation) |
 | [`samples/EricksonLopez.Xml.Showcase/EricksonLopez.Xml.Showcase.csproj`](../samples/EricksonLopez.Xml.Showcase/EricksonLopez.Xml.Showcase.csproj) | Console App (Sample) | `net10.0` | `false` | Interactive 12-level showcase application (`Level 00`–`Level 11`) |
-| [`tests/EricksonLopez.Xml.Validation.Tests/EricksonLopez.Xml.Validation.Tests.csproj`](../tests/EricksonLopez.Xml.Validation.Tests/EricksonLopez.Xml.Validation.Tests.csproj) | Test Suite | `net10.0` | `false` | 265 unit, integration, concurrency, security, corpus, and property tests |
+| [`tests/EricksonLopez.Xml.Validation.Tests/EricksonLopez.Xml.Validation.Tests.csproj`](../tests/EricksonLopez.Xml.Validation.Tests/EricksonLopez.Xml.Validation.Tests.csproj) | Test Suite | `net10.0` | `false` | 227 AST test methods (221 `[Fact]` / 6 `[Theory]`, expanding to 265 xUnit runtime cases) |
 | [`tests/EricksonLopez.Xml.Validation.ArchitectureTests/EricksonLopez.Xml.Validation.ArchitectureTests.csproj`](../tests/EricksonLopez.Xml.Validation.ArchitectureTests/EricksonLopez.Xml.Validation.ArchitectureTests.csproj) | Architecture Tests | `net10.0` | `false` | 9 BCL `System.Reflection` structural and design rule tests |
 | [`tests/EricksonLopez.Xml.Validation.AotTest/EricksonLopez.Xml.Validation.AotTest.csproj`](../tests/EricksonLopez.Xml.Validation.AotTest/EricksonLopez.Xml.Validation.AotTest.csproj) | Native AOT Test | `net10.0` | `false` | Ahead-of-Time executable smoke test harness (39 assertions) |
 | [`benchmarks/EricksonLopez.Xml.Validation.Benchmarks/EricksonLopez.Xml.Validation.Benchmarks.csproj`](../benchmarks/EricksonLopez.Xml.Validation.Benchmarks/EricksonLopez.Xml.Validation.Benchmarks.csproj) | Benchmark App | `net10.0` | `false` | BenchmarkDotNet micro-benchmarks with regression gates |
@@ -43,9 +43,9 @@ graph TD
     Consumer["Application / Service"] --> Pkg["EricksonLopez.Xml.Validation\n(2.0.0)"]
 
     Pkg --> Result["EricksonLopez.Result\n(4.0.0)"]
-    Pkg --> DI["Microsoft.Extensions.DependencyInjection.Abstractions\n(10.0.12)"]
-    Pkg --> Logging["Microsoft.Extensions.Logging.Abstractions\n(10.0.12)"]
-    Pkg --> Options["Microsoft.Extensions.Options\n(10.0.12)"]
+    Pkg --> DI["Microsoft.Extensions.DependencyInjection.Abstractions\n(11.0.1)"]
+    Pkg --> Logging["Microsoft.Extensions.Logging.Abstractions\n(11.0.1)"]
+    Pkg --> Options["Microsoft.Extensions.Options\n(11.0.1)"]
 ```
 
 ### Dependency Versions Matrix
@@ -53,19 +53,19 @@ graph TD
 | Dependency | Scope | Version | License | Justification |
 |---|---|---|---|---|
 | `EricksonLopez.Result` | Direct (Production) | `4.0.0` | MIT | Strongly-typed Railway-Oriented error handling (`Result<bool>`) |
-| `Microsoft.Extensions.DependencyInjection.Abstractions` | Direct (Production) | `10.0.12` | MIT | `IServiceCollection` extension methods |
-| `Microsoft.Extensions.Logging.Abstractions` | Direct (Production) | `10.0.12` | MIT | High-performance `[LoggerMessage]` structured diagnostics |
-| `Microsoft.Extensions.Options` | Direct (Production) | `10.0.12` | MIT | `XmlValidationOptions` configuration pattern |
-| `Microsoft.Extensions.DependencyInjection` | Transitive / Tests / Showcase | `10.0.12` | MIT | Full DI container provider for integration and samples |
-| `Microsoft.Extensions.Logging` | Tests / Showcase | `10.0.12` | MIT | Logging provider factory |
-| `Microsoft.Extensions.Logging.Console` | Showcase | `10.0.12` | MIT | Console logging provider for showcase |
-| `Microsoft.NET.Test.Sdk` | Tests | `18.10.1` | MIT | Test runner infrastructure |
+| `Microsoft.Extensions.DependencyInjection.Abstractions` | Direct (Production) | `11.0.1` | MIT | `IServiceCollection` extension methods |
+| `Microsoft.Extensions.Logging.Abstractions` | Direct (Production) | `11.0.1` | MIT | High-performance `[LoggerMessage]` structured diagnostics |
+| `Microsoft.Extensions.Options` | Direct (Production) | `11.0.1` | MIT | `XmlValidationOptions` configuration pattern |
+| `Microsoft.Extensions.DependencyInjection` | Transitive / Tests / Showcase | `11.0.1` | MIT | Full DI container provider for integration and samples |
+| `Microsoft.Extensions.Logging` | Tests / Showcase | `11.0.1` | MIT | Logging provider factory |
+| `Microsoft.Extensions.Logging.Console` | Showcase | `11.0.1` | MIT | Console logging provider for showcase |
+| `Microsoft.NET.Test.Sdk` | Tests | `18.13.0` | MIT | Test runner infrastructure |
 | `xunit` | Tests | `2.9.3` | Apache-2.0 | Unit test framework |
-| `xunit.runner.visualstudio` | Tests | `4.0.0` | Apache-2.0 | Visual Studio / `dotnet test` test runner adapter |
+| `xunit.runner.visualstudio` | Tests | `4.0.2` | Apache-2.0 | Visual Studio / `dotnet test` test runner adapter |
 | `AwesomeAssertions` | Tests | `9.6.0` | Apache-2.0 | Fluent assertion library |
-| `coverlet.collector` | Tests | `10.0.1` | MIT | Cross-platform code coverage collector |
+| `coverlet.collector` | Tests | `10.1.1` | MIT | Cross-platform code coverage collector |
 | `BenchmarkDotNet` | Benchmarks | `0.15.8` | MIT | Performance benchmarking and allocation diagnoser |
-| `Microsoft.SourceLink.GitHub` | Build / Packaging | `10.0.401` | MIT | SourceLink integration for source debugging |
+| `Microsoft.SourceLink.GitHub` | Build / Packaging | `11.0.101` | MIT | SourceLink integration for source debugging |
 
 ---
 
